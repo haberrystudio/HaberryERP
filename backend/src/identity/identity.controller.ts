@@ -35,7 +35,14 @@ export class IdentityController {
       member=found;
     } else throw new NotFoundException();
     const raw=random(), maxAge=8*3600000;
-    await db.session.create({data:{memberId:member.id,digest:hash(raw),expires:new Date(Date.now()+maxAge)}});
+    await db.$transaction(async tx=>{
+      await tx.$queryRaw`SELECT id FROM "Member" WHERE id=${member.id} FOR UPDATE`
+      const current=await tx.member.findUnique({where:{id:member.id}})
+      if(!current?.enabled||current.password!==member.password)throw new UnauthorizedException()
+      await tx.session.deleteMany({where:{memberId:member.id,expires:{lte:new Date()}}})
+      await tx.session.create({data:{memberId:member.id,digest:hash(raw),expires:new Date(Date.now()+maxAge)}})
+      await tx.loginRecord.create({data:{memberId:member.id}})
+    })
     res.cookie('erp',raw,{...options,maxAge});
     return {ok:true};
   }

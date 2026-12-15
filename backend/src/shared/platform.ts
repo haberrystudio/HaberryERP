@@ -26,9 +26,13 @@ export async function password(value:string, salt=random()) {
   const key = await derive(value,salt,64) as Buffer;
   return salt+'.'+key.toString('hex');
 }
+const authenticated=new WeakMap<Request,Member>()
 export async function user(req:Request) {
+  const cached=authenticated.get(req)
+  if(cached)return cached
   const session = await db.session.findUnique({where:{digest:hash(token(req))},include:{member:true}});
   if (!session || !session.member.enabled || session.expires <= new Date()) throw new UnauthorizedException();
+  authenticated.set(req,session.member)
   return session.member;
 }
 export function owner(m:Member) {

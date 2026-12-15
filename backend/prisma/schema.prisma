@@ -27,7 +27,16 @@ model Member {
   @@unique([workspaceId,id])
 }
 
+model LoginRecord {
+  id String @id @default(uuid())
+  memberId String
+  created DateTime @default(now())
+  @@index([memberId,created])
+}
+
 model Session {
+  id String @unique @default(uuid())
+  created DateTime @default(now())
   digest String @id
   memberId String
   member Member @relation(fields:[memberId], references:[id])

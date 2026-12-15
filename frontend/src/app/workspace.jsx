@@ -2,14 +2,15 @@
 import { useEffect, useState } from 'react'
 
 import {MyWork,Company,Balance,Payroll,Cash,Receipts} from './business'
-const labels={self:'My work',company:'Company settings',balance:'Trial balance',home:'Overview',project:'Projects',task:'Tasks',payroll:'Payroll',receipts:'Payments',cash:'Cash flow',goal:'Goals',lead:'Leads',client:'Clients',invoice:'Invoices',expense:'Expenses',members:'User accounts',leave:'Leave requests',candidate:'Recruitment',asset:'Equipment',activity:'Audit history'}
+import Security from './security'
+const labels={security:'Account security',self:'My work',company:'Company settings',balance:'Trial balance',home:'Overview',project:'Projects',task:'Tasks',payroll:'Payroll',receipts:'Payments',cash:'Cash flow',goal:'Goals',lead:'Leads',client:'Clients',invoice:'Invoices',expense:'Expenses',members:'User accounts',leave:'Leave requests',candidate:'Recruitment',asset:'Equipment',activity:'Audit history'}
 Object.assign(labels,{department:'Departments',team:'Teams',position:'Positions',employee:'Employee profiles',holiday:'Holidays',appointment:'Appointments',interview:'Interviews',shift:'Shifts',initiative:'Initiatives',milestone:'Milestones',comment:'Task comments',vendor:'Vendors',product:'Inventory',estimate:'Estimates',proposal:'Proposals',income:'Income',document:'Documents',policy:'Policies',tag:'Tags',article:'Help articles',contract:'Contracts',expensePlan:'Recurring expenses',timesheet:'Timesheets',purchase:'Purchase orders',review:'Reviews',eventType:'Event types',employmentType:'Employment types',level:'Employee levels',reports:'Reports'})
 const groups={
  Workspace:['home','self','project','task','milestone','comment','timesheet','goal','initiative','reports'],
  Sales:['lead','client','proposal','estimate','contract','appointment','eventType'],
  Accounting:['balance','cash','invoice','receipts','income','expense','expensePlan','purchase'],
  Employees:['payroll','members','employee','department','team','position','level','employmentType','candidate','interview','review','leave','shift','holiday'],
- Resources:['company','asset','vendor','product','document','policy','tag','article','activity']
+ Resources:['security','company','asset','vendor','product','document','policy','tag','article','activity']
 }
 const money=value=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format(value/100)
 async function request(path,body,method=body?'POST':'GET'){
@@ -38,7 +39,7 @@ export default function Page(){
     <button type="button" className="plain" onClick={()=>{toggle(!register);fail('')}}>{register?'Use an existing account':'Create your first workspace'}</button>
     <output>{error}</output></form></div>
   const admin=me.role==='owner'
-  const allowed=k=>admin||['home','self','payroll'].includes(k)||me.read.includes(k)||(me.role==='finance'&&['balance','cash','receipts'].includes(k))
+  const allowed=k=>admin||['home','self','payroll','security'].includes(k)||me.read.includes(k)||(me.role==='finance'&&['balance','cash','receipts'].includes(k))
   function navigate(k){fail('');go(k)}
   return <div className="shell"><aside><strong>haberry<em>.</em> ERP</strong>
     {Object.entries(groups).map(([name,keys])=>keys.some(allowed)&&<details key={name} open={keys.includes(kind)}><summary>{name}</summary><nav>
@@ -46,7 +47,7 @@ export default function Page(){
     <button onClick={()=>run(async()=>{await request('auth/logout',{});location.reload()})}>Sign out ↗</button></aside>
     <main><header><b>{me.workspace.name}</b><select value={kind} aria-label="Go to page" onChange={e=>navigate(e.target.value)}>{Object.keys(labels).filter(allowed).map(key=><option key={key} value={key}>{labels[key]}</option>)}</select><span>{me.email} · {me.role}</span></header>
     <h1>{labels[kind]}</h1><output role="alert">{error}</output>
-    {kind==='self'?<MyWork {...{request,fail,navigate,run,busy}}/>:kind==='company'?<Company {...{me,request,busy,run}}/>:kind==='balance'?<Balance {...{request,fail}}/>:kind==='payroll'?<Payroll {...{request,me,busy,run,fail}}/>:kind==='cash'?<Cash {...{request,fail}}/>:kind==='receipts'?<Receipts {...{request,fail}}/>:<Panel key={kind} {...{me,kind,admin,navigate,busy,run,fail}}/>}</main></div>
+    {kind==='security'?<Security {...{request,run,busy,fail}}/>:kind==='self'?<MyWork {...{request,fail,navigate,run,busy}}/>:kind==='company'?<Company {...{me,request,busy,run}}/>:kind==='balance'?<Balance {...{request,fail}}/>:kind==='payroll'?<Payroll {...{request,me,busy,run,fail}}/>:kind==='cash'?<Cash {...{request,fail}}/>:kind==='receipts'?<Receipts {...{request,fail}}/>:<Panel key={kind} {...{me,kind,admin,navigate,busy,run,fail}}/>}</main></div>
 }
 function Panel({me,kind:k,admin,navigate,busy,run,fail}){
   const [data,set]=useState(null),[page,turn]=useState(1),[version,reload]=useState(0),[open,show]=useState(false),[parents,options]=useState([])
