@@ -1,32 +1,35 @@
-# Architecture
+# System architecture
 
-## Runtime topology
+One NestJS process, one PostgreSQL database and one Next.js application. The browser uses /api through a same-origin Next.js rewrite. The API binds to 127.0.0.1:4000. No worker, desktop agent, browser telemetry or Redis service is required.
 
-The browser sends same-origin JSON requests to Next.js. The rewrite in frontend/next.config.mjs forwards /api/* to the NestJS process on loopback port 4000. Only the web process needs an external listener. This assumes both processes share a network namespace. For separate containers, change the API bind address, restrict ingress to the web service and set API_ORIGIN at build time.
+## NestJS composition
 
-The API is a single Nest module in backend/src/main.ts. The Prisma client uses one process-level connection pool. There is no Redis, worker, persistent browser store or polling service. The trade-off is that other users' changes appear on navigation or refresh. The dashboard currently makes four independent list requests. Replace them with an aggregate endpoint before large deployments.
+backend/src/main.ts registers the modules and HTTP middleware. Each domain folder owns its Nest module and controller. Payroll also has a dedicated injectable service. Controllers still contain application logic in the other modules. There is no separate deployment per domain.
 
-## Data model
+|Folder|Responsibility|
+|---|---|
+|identity|Sign-in, opaque sessions, registration, directory and user creation|
+|company|Company metadata and user access changes|
+|hr|Employee self-service projections|
+|records|Common register writes, field checks, scoped lists, status transitions and leave approval|
+|crm|Atomic conversion of won leads and accepted estimates|
+|payroll|Salary calculation and approval lifecycle|
+|finance|Invoice collections, cash flow and derived trial balance|
+|reports|Dashboard counts, all-time records summary and business audit history|
+|shared|Prisma connection, parsing, session checks, role capabilities and common errors|
 
-- Workspace owns members and entries. A member belongs to exactly one workspace. Email is globally unique and normalized to lowercase.
-- Session stores the SHA-256 digest of a random opaque token and an absolute eight-hour expiry. Sign-out revokes that token. Passwords use Node scrypt with a per-account random salt.
-- Entry carries kind, title, optional notes, status, creator, timestamps, optional parent and an integer amount. It is a register for simple workflows. It cannot represent journals, line items, payroll or stock movements.
-- Event records the actor, workspace, entry ID, action and server timestamp for each successful entry mutation. Member management and authentication events are outside this log. It is not tamper-proof.
+catalog.ts defines the shared register vocabulary. Adding a register requires explicit states, access, parent rules, typed attributes, UI navigation, tests and documentation. Do not put confidential salary fields in shared tasks or project notes.
 
-## Integrity decisions
+## Data boundaries
 
-Workspace identity comes from the session. The API checks the kind allowlist, applies role restrictions and builds the workspace filter before each record query. Staff can see team projects, goals and tasks. Time and leave are private to staff authors and visible to the owner. Project and task notes must therefore be appropriate for the whole team.
+Workspace identity is derived from the session. Record access is checked in records/access.ts. A composite foreign key guards parent and author references. Member IDs inside JSON metadata require explicit application validation. Shared tasks are visible throughout the workspace. Only owners and assignees change task content and status. Sales and HR cannot query company reports through the dashboard.
 
-The migration adds composite foreign keys for creator and parent, preventing cross-company references even when IDs are known. The parent kind is checked in the API. PostgreSQL enforces a partial unique index on running timers per author, including concurrent requests. Preserve the custom SQL constraints in future migrations.
+PostgreSQL keeps member roles, opaque session digests, entries, events, payslips and receipts. Entry revision is incremented on mutation. Updates with stale revisions fail. Receipt insertion and balance update share a transaction. Active salary periods have a partial unique index so cancelled drafts can be replaced. Employee profiles have one linked account per workspace when an account is supplied. Leave approval serializes on the applicant member row to check overlap before changing status.
 
-A status change reads the original state and updates only a row still in that state. A competing change can yield 409. The write and activity event commit together. There is no retry key on POST. After a network failure, inspect the list before resubmitting.
+Migration SQL includes indexes and checks outside the Prisma schema. Review schema diffs before generating new migrations. Earlier timer data is retained for migration safety. No timer endpoint is registered in the current catalog.
 
-## Frontend
+## Web client
 
-The server layout loads a single stylesheet. A client component owns session state and mounts a new panel on navigation. The API supplies status choices and parent types. Authorization remains on the server. The current page is held in memory, so a reload resets navigation. Row lists use 50 records per page. Parent pickers fetch all available pages when opened. Replace this with server-side search for large organisations.
+frontend/src/app/page.jsx controls authentication, role-aware navigation, generic field forms, search, pagination and CRM actions. business.jsx contains cash, payroll, employee, company and balance panels. One dashboard request returns counts and five tasks. Privileged users also fetch a monthly cash summary. Lists page by 50. Parent directories, payroll and receipts still need bounded pagination for large deployments.
 
-The timer display calculates elapsed time in the browser from server timestamps. Closing the page does not stop a timer. Stopped duration uses updated minus created. Add explicit start and stop fields before introducing editable time records.
-
-## Next refactor
-
-Extract identity, membership, projects, time and billing services with independent DTOs and integration tests. Backfill dedicated financial tables and reconcile amounts before switching reads. Retain the shared entry IDs for event history. Measure the baseline before adding queues or caches.
+The design uses the public [Gauzy overview](https://docs.gauzy.co/overview.png) as a layout reference. The implementation uses original Haberry components. No upstream UI code, styles or brand assets are bundled.

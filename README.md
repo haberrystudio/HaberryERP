@@ -1,21 +1,21 @@
 # Haberry ERP
 
-A self-hosted agency workspace built with Next.js, NestJS, Prisma and PostgreSQL. Early development. No production deployment or full Gauzy compatibility is claimed.
+Web-based company management for agencies. Next.js App Router in frontend/src/app, NestJS modular monolith in backend/src and PostgreSQL migrations under prisma/migrations. This is development software. Use synthetic data until CI, browser checks and accounting review have passed.
 
-## Walkthrough
+## First walkthrough
 
-1. Create a workspace with an owner account. Add a staff account under Team.
-2. Create a client, link a project to it and create a task under that project.
-3. In a second browser session, sign in as staff, start a timer against that task and stop it through Move to.
-4. As owner, open Time tracker to see the session. Create an invoice for the client and move it from Draft to Sent to Paid. Status updates are manual.
-5. Inspect Activity to see the record history.
+1. Create a workspace. In Company settings enter the company address, registration and fiscal start month.
+2. Under User accounts create separate HR, sales, finance and staff accounts. HR can link an employee profile to a user, then add a shift for that profile.
+3. Use the owner account to assign a task. Sign in as staff to work through My work, request leave and review published payslips.
+4. Sign in as sales, mark a lead Won and convert it into a client. Create an estimate and mark it Accepted. Finance can convert it to an invoice, mark it Sent and add partial receipts.
+5. Have HR prepare a monthly payslip. Review as owner and approve. Record an external payment reference as finance. Inspect the monthly cash view and all-time trial balance.
 
-## Engineering guide
+## Documentation
 
-- [Architecture and implementation decisions](docs/architecture.md)
-- [HTTP API, examples and permissions](docs/api.md)
-- [Operations, configuration and verification](docs/operations.md)
-- [Coverage and release gates](docs/coverage.md)
-- [GitHub Actions](../../actions)
+- [Backend modules and integrity boundaries](docs/architecture.md)
+- [HTTP endpoints and examples](docs/api.md)
+- [Roles, HR, payroll and financial interpretation](docs/workflows.md)
+- [Operations and GitHub verification](docs/operations.md)
+- [Coverage and remaining gaps](docs/coverage.md)
 
-No upstream Gauzy source or brand assets were imported. This implementation has its own interface and API. Use synthetic data until the release gates are met.
+No desktop client, employee monitoring or AI features. Manual timesheets are submitted by users. The audit history records business changes. No bank transfers or automatic email delivery occur.

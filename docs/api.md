@@ -1,88 +1,112 @@
-# HTTP API v1 development contract
+# Backend HTTP contract
 
-Base path /api. Send application/json for all writes, including an empty JSON object for logout. Read requests use GET. A browser receives an HttpOnly cookie named erp. It expires after eight hours, uses SameSite Strict and requires HTTPS in production. No bearer tokens. No client-supplied workspace selector.
+Use /api as the prefix. Example GET /api/me. JSON bodies require Content-Type application/json. All GET and PATCH successes use 200. POST succeeds with 201. Send the erp HttpOnly cookie returned by registration or login. It expires after eight hours, uses SameSite Strict and is Secure when NODE_ENV=production. Supply no workspace ID in request bodies.
 
-## Identity
+## Accounts and company
 
-|Method and path|Body|Success|
-|---|---|---|
-|GET /health|None, public|200 {"ok":true} after a database query|
-|POST /auth/register|email, password, workspace|201 creates workspace and owner, sets cookie|
-|POST /auth/login|email, password|201 sets cookie|
-|POST /auth/logout|{}|201 clears cookie, idempotent|
-|GET /me|None|200 id, email, role, workspace {id,name}, flows, parents|
-|GET /members|Owner only|200 array of {id,email,role}|
-|POST /members|Owner supplies email and password|201 {id,email,role} for a staff account|
-|GET /activity|Owner only|200 latest 100 events in descending order|
+|Method and path|Input and response|
+|---|---|
+|GET /health|Public database probe. Returns ok|
+|POST /auth/register|email, password, workspace. Creates owner and session|
+|POST /auth/login|email and password. Returns ok and session cookie|
+|POST /auth/logout|Empty JSON object. Revokes current token|
+|GET /me|id, email, role, workspace, flows, transitions, fields, choices, parents, required, read, write and moneyKinds|
+|GET /members|Owner. List user IDs, emails, roles and enabled flags|
+|POST /members|Owner. email, password, optional role. Defaults to staff|
+|GET /directory|Owner, HR or finance. Same directory shape|
+|PATCH /company|Owner. Replace name, address, registration, phone, email, fiscalStart. Supply empty strings for unused contact fields. Fiscal start is a two-digit month|
+|PATCH /company/members/:id|Owner. Supply role and boolean enabled. Owner accounts excluded. Revokes existing sessions|
+|GET /hr/self|Own linked employee profile, open assigned tasks, shifts and leave requests|
 
-Auth writes return {"ok":true}. Email must be valid and at most 254 characters. Password length is 12–128 characters. Workspace and record titles are trimmed and must contain 1–160 characters. Credentials must never be written to application logs. Staff provisioning currently sets a password directly. Replace it with expiring invitations before real onboarding.
+Email addresses are normalized globally. Password length is 12–128 characters. Workspace names are 1–160 characters. Choose hr, finance, sales or staff for additional users. Do not send real passwords in issue reports.
 
-## Records
+## Common records
 
-|Method and path|Input|Success|
-|---|---|---|
-|GET /entries/:kind?page=1|Integer 1–100000|200 {items,total,page}, newest first, 50 per page|
-|POST /entries/:kind|title, optional details, parentId and amount|201 complete new entry|
-|PATCH /entries/:kind/:id|Only status|200 complete updated entry|
+|Endpoint|Contract|
+|---|---|
+|GET /entries/:kind|Optional page (1–100000), q (title substring), parentId and status. Returns items, total and page. Page size 50, newest first|
+|POST /entries/:kind|Required title, optional details, parentId, attributes and amount. Returns created record|
+|PATCH /entries/:kind/:id|Body contains only status. Returns updated record|
+|PATCH /entries/:kind/:id/content|Replace title, details and attributes with current revision. Amount and parent cannot change. Returns updated record|
 
-Entry shape includes id, workspaceId, authorId, kind, title, details, status, parentId (nullable), amount, created and updated. Dates are ISO timestamps. Event fields are id, workspaceId, actor, entry, action and created. Unknown request body keys are rejected for credentials, record creation and status changes. Omit unused parentId rather than passing null. Notes allow up to 2000 characters.
+GET /me defines parent types and field types. All attributes are strings. Dates use YYYY-MM-DD, datetime-local uses YYYY-MM-DDTHH:mm. Omit unused optional fields. Integers inside attributes are digit strings. Amount is a JSON integer in INR paise and must be positive only for invoice, income, expense, purchase, estimate and expensePlan. Title length is 1–160. Notes allow 2000 characters. A record includes id, workspaceId, authorId, kind, status, revision, created, updated, received, convertedId and the submitted fields.
 
-## Status and access matrix
+|Kind|States, first is initial|
+|---|---|
+|lead|New, Qualified, Won, Lost, Converted via CRM|
+|client|Active, Archived|
+|project|Planned, Active, Completed|
+|task|To do, In progress, Done|
+|leave|Requested, Approved, Rejected|
+|candidate|Applied, Interview, Hired, Rejected|
+|invoice|Draft, Sent, Paid|
+|expense|Recorded|
+|asset|Available, Assigned|
+|goal|Open, Achieved|
+|department|Active, Archived|
+|team|Active, Archived|
+|position|Open, Closed|
+|employee|Onboarding, Active, Offboarded|
+|holiday|Scheduled, Cancelled|
+|appointment|Scheduled, Completed, Cancelled|
+|interview|Scheduled, Passed, Rejected|
+|shift|Scheduled, Completed, Missed|
+|initiative|Planned, Active, Done|
+|milestone|Open, Completed|
+|comment|Posted|
+|vendor|Active, Archived|
+|product|Active, Archived|
+|estimate|Draft, Sent, Accepted, Declined, Converted via CRM|
+|proposal|Draft, Sent, Accepted, Declined|
+|income|Recorded|
+|document|Draft, Published, Archived|
+|policy|Draft, Active, Retired|
+|tag|Active, Archived|
+|article|Draft, Published, Archived|
+|contract|Draft, Signed, Expired|
+|expensePlan|Active, Paused, Closed|
+|timesheet|Submitted, Approved, Rejected|
+|purchase|Draft, Ordered, Received|
+|review|Scheduled, Completed|
+|eventType|Active, Archived|
+|employmentType|Active, Archived|
+|level|Active, Archived|
 
-Owners can read and create every kind. Only a timer's author can stop it. Staff rights appear below. First state is the default. Unless restricted in the final column, changes between different listed states are allowed.
+Use transitions returned by /me for status changes. The server also enforces author and role checks. Timesheets, leave, income, expenses and comments do not have content editing. Non-owner task creation assigns the caller. An assignee editing a task must preserve the assignee field. Leave and timesheet decisions are terminal. Sent invoices close through receipts only. A converted record cannot change.
 
-|Kind|States|Parent|Staff|Restrictions|
-|---|---|---|---|---|
-|lead|New, Qualified, Won, Lost|None|None|Manual|
-|client|Active, Archived|None|None|Manual|
-|project|Planned, Active, Completed|Optional client|Read|Manual|
-|task|To do, In progress, Done|Optional project|Read, create, change all|Manual|
-|time|Running, Stopped|Optional task|Own only|One running, stop once|
-|leave|Requested, Approved, Rejected|None|Create and read own|Owner decides once|
-|candidate|Applied, Interview, Hired, Rejected|None|None|Manual|
-|invoice|Draft, Sent, Paid|Required client|None|Exactly one step forward|
-|expense|Recorded|Optional project|None|No changes|
-|asset|Available, Assigned|None|None|Manual|
-|goal|Open, Achieved|None|Read|Manual|
+Example POST /api/entries/task (owner)
 
-Invoices and expenses require a positive integer amount in INR paise, maximum 2147483647. All other kinds accept zero or omission. Sent does not send an email. Paid does not charge a card or verify settlement.
-
-## Example session
-
-Send these requests in order using the same cookie jar. Replace the example password and the client UUID with actual values.
-
-```http
-POST /api/auth/register
-Content-Type: application/json
-
-{"workspace":"Studio","email":"owner@example.org","password":"replace-this-example"}
-
-POST /api/entries/client
-Content-Type: application/json
-
-{"title":"Cedar","details":"Website launch"}
-
-POST /api/entries/invoice
-Content-Type: application/json
-
-{"title":"Design deposit","parentId":"78424fc1-a888-4e73-940c-13c90afffc91","amount":250000}
-
-PATCH /api/entries/invoice/{invoiceId}
-Content-Type: application/json
-
-{"status":"Sent"}
+```json
+{"title":"Review campaign","details":"Check client changes","attributes":{"assignee":"78424fc1-a888-4e73-940c-13c90afffc91","priority":"High","due":"2027-01-08"}}
 ```
 
-The example invoice is ₹2,500.00. To record payment send the same PATCH with status Paid. For a timer create a time entry and PATCH its returned ID with status Stopped.
+Replace all example IDs with the returned user or record IDs. POST /api/entries/leave requires start and end inside attributes. POST /api/entries/timesheet also requires positive minutes. Shifts require an employee parent and start and end. Comments require a task parent.
 
-## Failure handling
+## Sales and finance
 
-- 400 invalid field, wrong parent, invalid amount or disallowed transition. Correct the payload.
-- 401 invalid login or expired session. Authenticate again.
-- 403 role or authorship restriction. Do not retry as the same user.
-- 404 unknown kind or record outside the caller's scope.
-- 409 duplicate email, existing running timer or competing update. Refresh before retrying.
-- 415 missing JSON media type on a write. This response can be plain text.
-- 500 unexpected service error. Inspect server logs before resubmitting a write.
+|Endpoint|Role and behavior|
+|---|---|
+|POST /crm/convert/:id|Empty object. Owner or sales converts Won lead to client. Owner or finance converts Accepted estimate to draft invoice. Returns new entry|
+|POST /finance/invoices/:id/receipts|Finance or owner. Positive amount and unique reference. Returns receipt. Invoice must be Sent|
+|GET /finance/receipts|Finance or owner. Receipts with invoiceId, amount, reference and created|
+|GET /finance/summary?month=2026-12|Finance or owner. Returns monthly receipts, income, expenses, payroll and net, plus current outstanding and employees|
+|GET /finance/trial-balance|Finance or owner. Array of account, debit and credit values in paise|
+|GET /overview|Role-specific counts with five latest tasks|
+|GET /reports|Owner. All-time records grouped by kind and status with count, paise and received|
+|GET /activity|Owner. Last 100 business audit events. Each includes actor, entry, action, workspaceId and created|
 
-Nest errors usually include statusCode and message, which can be a string or array. No delete, general editing, file upload, bulk export, password reset or public integration endpoints exist yet.
+To record ₹125.50 against an invoice, POST {"amount":12550,"reference":"RCPT-0021"} to its receipts endpoint. Retry only after looking up the reference. Duplicates return 409 and do not increment balances.
+
+## Payroll
+
+GET /payroll returns company payslips for HR, owner and finance. Other accounts see their own non-draft slips, including cancelled records. POST /payroll is available to HR and owner. Each amount is an integer in paise, maximum 1000000000 per component. Base must be positive. Other components default to zero.
+
+```json
+{"memberId":"78424fc1-a888-4e73-940c-13c90afffc91","month":"2026-12","base":2000000,"allowances":100000,"bonus":50000,"deductions":80000}
+```
+
+The response contains the calculated net of 2070000 paise and Draft status. PATCH /payroll/:id accepts {"status":"Approved"} from owner or {"status":"Cancelled"} from owner or HR for drafts. Only approved slips accept {"status":"Paid","reference":"PAY-0021"} from owner or finance. The system stamps paidAt and records the change. There is no bank API.
+
+## Errors
+
+400 invalid attributes, dates, parent or amount. 401 invalid or suspended account or expired session. 403 insufficient role. 404 unknown resource or missing record within scope. 409 duplicate references, stale revisions or conflicting business state. 415 missing JSON media type. Nest returns a message string or array. Never blindly retry writes after network errors. Check the current state first.

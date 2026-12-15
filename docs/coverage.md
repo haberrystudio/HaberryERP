@@ -1,26 +1,17 @@
-# Scope compared with Gauzy
+# Coverage and release gates
 
-Reference [Gauzy](https://github.com/ever-co/gauzy). This is an independent first implementation based on public functionality. No exhaustive upstream audit, data import or side-by-side acceptance test has been performed.
+This web implementation is under development. Desktop software, AI features, screen capture, idle monitoring and automatic activity tracking are excluded by design.
 
-|Area|In this repository|Outstanding work|
+|Area|Implemented in source|Still missing or requiring validation|
 |---|---|---|
-|Identity|Workspace registration, password sessions, owner and staff|Invitations, password recovery, MFA, permission editor, switching companies|
-|Organisation|Staff directory|Departments, teams, employee profiles, onboarding, contracts|
-|Work|Task and project lists, status changes, goals|Assignments, due dates, boards, subtasks, dependencies, comments, measurable OKRs|
-|Time|Web start and stop, persistent sessions|Pause, manual corrections, timesheet approval, reports, offline sync|
-|Desktop|None|Tauri client, signed installers, opt-in activity capture, retention and privacy controls|
-|CRM|Lead stages and client register|Contact fields, lead conversion, pipeline rules, proposals and estimates|
-|Billing|Client-linked INR invoice and expense registers|Invoice numbering, lines, taxes, PDFs, recurring billing, reconciliation and ledger|
-|People|Leave decisions and candidate stages|Leave dates, balances, calendars, interviews, offers, attendance and payroll|
-|Assets|Equipment status|Custody history, stock levels, vendors, procurement|
-|Analytics|Record counts, recent tasks and activity|Financial and productivity reports, filtering, exports and historical charts|
-|Extensions|None|Plugin contracts, notification services, webhooks and external providers|
+|Company|Profile, workspace boundaries, role assignment and suspension|Multi-company switching, branches, custom permissions, SSO, invitations, recovery and MFA|
+|HR|Profiles, teams, recruiting register, interviews, shifts, reviews and leave approvals|Accrual, balances, attendance policies, offer generation and automated onboarding|
+|Tasks|Assignments, priorities, deadlines, comments and personal task list|Kanban, dependencies, drag and drop, notifications and attachments|
+|Payroll|Monthly drafts, net calculations, approval, payment reference and print view|Recurring salary structures, bulk runs, tax and statutory deductions, reversals and bank payout|
+|CRM|Lead stages, conversion, clients, proposals, appointments and estimates|Pipeline customization, email sync, contact timeline and automated follow-up|
+|Accounting|INR registers, receipts, derived trial balance, current receivables and monthly cash|Itemized tax invoices, journals, payment gateways, refunds, reconciliation, recurring execution and period close|
+|Inventory|Product quantities, supplier, purchase and asset registers|Movement ledger, automatic goods receipt, warehouses and valuation|
+|UI|Grouped sidebar, role-aware views, summary cards, month filter and charts|Browser verification, full Gauzy page comparison, internationalization, accessibility testing|
+|Operations|Migrations, API integration tests, web smoke tests, GitHub Actions definition|Confirmed CI run, reviewed dependency lock, backup rehearsal, observability, security review and load tests|
 
-## Release gates
-
-- Verify a clean remote build, commit a reviewed lockfile, run dependency checks and test a fresh migration.
-- Add login and registration throttling, account verification, secure invitation and recovery flows, session cleanup, origin checks and a tenant permission review.
-- Exercise concurrent writes, cross-tenant access for every endpoint, browser navigation, accessibility and mobile layouts.
-- Add backup and restore drills, structured logging with credential redaction, metrics and incident procedures.
-- Before claiming parity, pin an upstream revision, inventory routes and plugins by role, document expected outputs and run matching acceptance scenarios.
-- Before claiming a lighter runtime, benchmark equivalent datasets, concurrency and workflows on identical hardware. No memory, latency or capacity figures have been measured.
+No deployment, legal compliance or performance result is implied. Use disposable data. Verify access for every role before processing real employee, customer or salary information. Check the 0006 migration against existing duplicate employee links before applying it to populated systems.

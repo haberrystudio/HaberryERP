@@ -6,7 +6,7 @@ Under Actions choose Verify, select Run workflow and target main. Pushes and pul
 
 The runner uses Node 22 and a disposable PostgreSQL 16 service. Its test password is only for the temporary service. No deployment or production secrets are needed. npm install resolves dependencies, npm run build generates the Prisma client, compiles the API and builds Next.js. npm test applies migrations and launches the compiled API for HTTP tests. It leaves synthetic records behind, so use a disposable database exclusively.
 
-Expected checks cover unauthenticated access, separate organisations, role restrictions, cross-workspace links and updates, invoice progression, one active timer, six recorded changes and logout. The suite does not exercise browser rendering. A production build does not prove that the proxy, cookies or UI work end to end.
+The API suite covers registration, foreign workspace isolation, assigned work, payroll, duplicate receipts, CRM conversion, leave overlap and account revocation. The web smoke suite starts Next.js and NestJS and checks production HTML and cookie forwarding. The suite does not exercise browser rendering. A production build does not prove that the proxy, cookies or UI work end to end.
 
 ## Environment
 
