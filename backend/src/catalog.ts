@@ -36,8 +36,8 @@ export const personal=['leave','timesheet']
 const contact={email:'email',phone:'tel',company:'text'}
 const period={start:'date',end:'date'}
 export const fields:Record<string,Record<string,string>>={
-  lead:contact,client:{...contact,address:'text'},vendor:contact,candidate:contact,
-  employee:{...contact,account:'member',joined:'date',designation:'text'},task:{due:'date',priority:'priority',assignee:'member'},
+  lead:{...contact,source:'text',followUp:'date',probabilityPercent:'integer',dealValuePaise:'integer',expectedClose:'date'},client:{...contact,address:'text',billingAddress:'text',shippingAddress:'text',paymentTerms:'text'},vendor:contact,candidate:{...contact,source:'text',education:'text',experience:'text',skills:'text',technologies:'text',resume:'url'},
+  employee:{...contact,account:'member',joined:'date',designation:'text',emergencyContact:'text',skills:'text',education:'text',experience:'text',hourlyRatePaise:'integer',billingRatePaise:'integer',costRatePaise:'integer'},task:{due:'date',priority:'priority',labels:'text',estimateMinutes:'integer',size:'text',issueType:'text',assignee:'member'},
   project:{...period,budgetPaise:'integer'},goal:{target:'integer',progress:'integer',due:'date'},
   initiative:{due:'date'},milestone:{due:'date'},invoice:{reference:'text',due:'date'},
   estimate:{validUntil:'date'},contract:period,leave:{...period,reason:'text'},
@@ -64,6 +64,7 @@ export function validate(kind:string,values:Record<string,string>){
     if(choices[type])ok=ok&&choices[type].includes(v)
     if(!ok)throw new BadRequestException('Invalid field '+key)
   }
+  if(kind==='lead'&&Number(values.probabilityPercent)>100)throw new BadRequestException('Probability cannot exceed 100')
   if(values.start&&values.end&&values.end<values.start)throw new BadRequestException('End before start')
   if(['shift','timesheet','contract','leave'].includes(kind)&&(!values.start||!values.end))throw new BadRequestException('Select both dates')
   if(kind==='leave'&&values.start.slice(0,4)!==values.end.slice(0,4))throw new BadRequestException('Split leave by calendar year')

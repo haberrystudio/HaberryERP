@@ -19,7 +19,7 @@ export class CrmController {
       const row=await tx.entry.create({data:{
         workspaceId,authorId:m.id,title:source.title,details:source.details,
         kind:lead?'client':'invoice',status:lead?'Active':'Draft',parentId:lead?null:source.parentId,
-        amount:source.amount,attributes:lead?(source.attributes as Record<string,string>):{}
+        amount:source.amount,attributes:lead?Object.fromEntries(Object.entries(source.attributes as Record<string,string>).filter(([key])=>['email','phone','company'].includes(key))):{}
       }})
       await tx.entry.update({where:{id},data:{convertedId:row.id}})
       await tx.event.create({data:{workspaceId,actor:m.id,entry:id,action:'Converted to '+row.kind+' '+row.id}})

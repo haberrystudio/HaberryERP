@@ -2,6 +2,8 @@
 import { useEffect, useState } from 'react'
 
 import {MyWork,Company,Balance,Payroll,Cash,Receipts} from './business'
+import {usePathname,useRouter} from 'next/navigation'
+import {Board,CalendarView,TableView,exportRecords} from './views'
 import Security from './security'
 const labels={security:'Account security',self:'My work',company:'Company settings',balance:'Trial balance',home:'Overview',project:'Projects',task:'Tasks',payroll:'Payroll',receipts:'Payments',cash:'Cash flow',goal:'Goals',lead:'Leads',client:'Clients',invoice:'Invoices',expense:'Expenses',members:'User accounts',leave:'Leave requests',candidate:'Recruitment',asset:'Equipment',activity:'Audit history'}
 Object.assign(labels,{department:'Departments',team:'Teams',position:'Positions',employee:'Employee profiles',holiday:'Holidays',appointment:'Appointments',interview:'Interviews',shift:'Shifts',initiative:'Initiatives',milestone:'Milestones',comment:'Task comments',vendor:'Vendors',product:'Inventory',estimate:'Estimates',proposal:'Proposals',income:'Income',document:'Documents',policy:'Policies',tag:'Tags',article:'Help articles',contract:'Contracts',expensePlan:'Recurring expenses',timesheet:'Timesheets',purchase:'Purchase orders',review:'Reviews',eventType:'Event types',employmentType:'Employment types',level:'Employee levels',reports:'Reports'})
@@ -26,7 +28,9 @@ function Credentials(){
     <label>Password<input name="password" type="password" required minLength={12} maxLength={128} placeholder="At least 12 characters"/></label></>
 }
 export default function Page(){
-  const [me,setMe]=useState(),[register,toggle]=useState(false),[error,fail]=useState(''),[kind,go]=useState('home'),[busy,lock]=useState(false)
+  const router=useRouter()
+  const section=usePathname().split('/')[1]||'home'
+  const [me,setMe]=useState(),[register,toggle]=useState(false),[error,fail]=useState(''),[busy,lock]=useState(false)
   useEffect(()=>{request('me').then(setMe).catch(()=>setMe(null))},[])
   async function run(fn){lock(true);fail('');try{await fn()}catch(e){fail(e.message)}finally{lock(false)}}
   if(me===undefined)return <main>Opening workspace…</main>
@@ -40,16 +44,18 @@ export default function Page(){
     <output>{error}</output></form></div>
   const admin=me.role==='owner'
   const allowed=k=>admin||['home','self','payroll','security'].includes(k)||me.read.includes(k)||(me.role==='finance'&&['balance','cash','receipts'].includes(k))
-  function navigate(k){fail('');go(k)}
+  const kind=Object.hasOwn(labels,section)&&allowed(section)?section:'home'
+  function navigate(k){fail('');router.push(k==='home'?'/':'/'+k)}
   return <div className="shell"><aside><strong>haberry<em>.</em> ERP</strong>
     {Object.entries(groups).map(([name,keys])=>keys.some(allowed)&&<details key={name} open={keys.includes(kind)}><summary>{name}</summary><nav>
       {keys.filter(allowed).map(k=><button key={k} className={kind===k?'active':''} onClick={()=>navigate(k)}>{labels[k]}</button>)}</nav></details>)}
     <button onClick={()=>run(async()=>{await request('auth/logout',{});location.reload()})}>Sign out ↗</button></aside>
     <main><header><b>{me.workspace.name}</b><select value={kind} aria-label="Go to page" onChange={e=>navigate(e.target.value)}>{Object.keys(labels).filter(allowed).map(key=><option key={key} value={key}>{labels[key]}</option>)}</select><span>{me.email} · {me.role}</span></header>
-    <h1>{labels[kind]}</h1><output role="alert">{error}</output>
+    {kind!=='home'&&<p><a href="/">Overview</a> / {labels[kind]}</p>}<h1>{labels[kind]}</h1><output role="alert">{error}</output>
     {kind==='security'?<Security {...{request,run,busy,fail}}/>:kind==='self'?<MyWork {...{request,fail,navigate,run,busy}}/>:kind==='company'?<Company {...{me,request,busy,run}}/>:kind==='balance'?<Balance {...{request,fail}}/>:kind==='payroll'?<Payroll {...{request,me,busy,run,fail}}/>:kind==='cash'?<Cash {...{request,fail}}/>:kind==='receipts'?<Receipts {...{request,fail}}/>:<Panel key={kind} {...{me,kind,admin,navigate,busy,run,fail}}/>}</main></div>
 }
 function Panel({me,kind:k,admin,navigate,busy,run,fail}){
+  const [mode,setMode]=useState('List')
   const [data,set]=useState(null),[page,turn]=useState(1),[version,reload]=useState(0),[open,show]=useState(false),[parents,options]=useState([])
   const members=k==='members',log=k==='activity',financial=me.moneyKinds.includes(k)
   const [query,search]=useState(''),[people,directory]=useState([])
@@ -121,7 +127,11 @@ function Panel({me,kind:k,admin,navigate,busy,run,fail}){
     }}><input name="q" maxLength={120} defaultValue={new URLSearchParams(query).get('q')||''} placeholder="Search titles" aria-label="Search titles"/>
       <select name="status" aria-label="Status" defaultValue={new URLSearchParams(query).get('status')||''}><option value="">All statuses</option>{me.flows[k].map(s=><option key={s}>{s}</option>)}</select>
       <button>Filter</button><button className="plain" type="button" onClick={()=>{search('');turn(1);reload(v=>v+1)}}>Reset</button></form>}
-    <section><span>{data.total} records</span>
+    {!members&&!log&&<section className="view-buttons">
+      {['List','Table',...(['task','lead','candidate','project'].includes(k)?['Board']:[]),...(Object.values(spec).some(v=>v.startsWith('date'))?['Calendar']:[])].map(v=><button key={v} className={mode===v?'':'plain'} onClick={()=>setMode(v)}>{v}</button>)}
+      <button className="plain" disabled={busy||!data.total} onClick={()=>run(()=>exportRecords(path,query,k,request))}>Export filtered CSV</button>
+    </section>}
+    <section><span>{data.total} records {mode!=='List'&&data.total>50?' · Showing page '+page:''}</span>
     {!log&&(admin||me.write.includes(k))&&<button onClick={()=>show(!open)}>{open?'Cancel':members?'+ Add staff':'+ New record'}</button>}</section>
     {open&&<form key={edit?.id||"new"} onSubmit={submit}>{members?<><Credentials/><label>Access<select name="role">{["staff","hr","sales","finance"].map(role=><option key={role}>{role}</option>)}</select></label></>:<>
       <label>Title<input name="title" defaultValue={edit?.title} required maxLength={160}/></label>
@@ -136,7 +146,7 @@ function Panel({me,kind:k,admin,navigate,busy,run,fail}){
       <label>Notes<textarea defaultValue={edit?.details} name="details" maxLength={2000}/></label></>}
       <button disabled={busy}>{'Save'}</button></form>}
     {!data.total&&<p>No records yet.</p>}
-    {data.items.map(row=><article key={row.id}><div><b>{row.title||row.email||row.action}</b>
+    {mode==='Table'?<TableView rows={data.items}/>:mode==='Calendar'?<CalendarView rows={data.items}/>:mode==='Board'?<Board rows={data.items} states={me.flows[k]} transitions={transitions} busy={busy} move={(row,status)=>run(async()=>{await request(path+'/'+row.id,{status},'PATCH');reload(v=>v+1)})}/>:data.items.map(row=><article key={row.id}><div><b>{row.title||row.email||row.action}</b>
       {row.created&&<p>{new Date(row.created).toLocaleString()} · {row.authorId===me.id?'You':row.authorId||row.actor}</p>}
       {Object.entries(row.attributes||{}).map(([key,value])=><p key={key}>{pretty(key)} · {people.find(m=>m.id===value)?.email||value}</p>)}
       {row.details&&<p>{row.details}</p>}{log&&<p>Record {row.entry}</p>}</div>
