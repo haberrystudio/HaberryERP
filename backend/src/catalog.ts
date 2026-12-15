@@ -65,7 +65,8 @@ export function validate(kind:string,values:Record<string,string>){
     if(!ok)throw new BadRequestException('Invalid field '+key)
   }
   if(values.start&&values.end&&values.end<values.start)throw new BadRequestException('End before start')
-  if(['shift','timesheet','contract'].includes(kind)&&(!values.start||!values.end))throw new BadRequestException('Select both dates')
+  if(['shift','timesheet','contract','leave'].includes(kind)&&(!values.start||!values.end))throw new BadRequestException('Select both dates')
+  if(kind==='leave'&&values.start.slice(0,4)!==values.end.slice(0,4))throw new BadRequestException('Split leave by calendar year')
   if(kind==='timesheet'&&!(Number(values.minutes)>0))throw new BadRequestException('Enter minutes')
 }
 export function nextStates(kind:string,status:string){

@@ -74,3 +74,24 @@ export function Balance({request,fail}){
     <tbody>{rows.map(r=><tr key={r.account}><td align="left">{r.account}</td><td>{money(r.debit)}</td><td>{money(r.credit)}</td></tr>)}</tbody>
     <tfoot><tr><th align="left">Total</th><th>{total('debit')}</th><th>{total('credit')}</th></tr></tfoot></table></div>
 }
+
+export function MyWork({request,fail,navigate,run,busy}){
+  const [data,set]=useState(null)
+  useEffect(()=>{request('hr/self').then(set).catch(e=>fail(e.message))},[])
+  if(!data)return <p>Loading your work…</p>
+  const {profile,tasks,shifts,leave}=data
+  return <>
+  <section><b>{profile?profile.title+' · '+(profile.attributes.designation||profile.status):'My workspace'}</b><button onClick={()=>navigate('payroll')}>View payslips</button></section>
+  <h3>Assigned to me · {tasks.length}</h3>
+  {tasks.map(row=><article key={row.id}><div><b>{row.title}</b><p>{row.attributes.priority} {row.attributes.due&&'Due '+row.attributes.due}</p></div><mark>{row.status}</mark>
+    <button disabled={busy} onClick={()=>run(async()=>{
+      await request('entries/task/'+row.id,{status:row.status==='To do'?'In progress':'Done'},'PATCH')
+      set(await request('hr/self'))
+    })}>{row.status==='To do'?'Start':'Complete'}</button></article>)}
+  <h3>Shifts</h3>
+  {shifts.length===0&&<p>No shifts scheduled.</p>}
+  {shifts.map((r,i)=><article key={i}>{r.title}<span>{r.attributes.start} – {r.attributes.end}</span><mark>{r.status}</mark></article>)}
+  <section><h3>My leave</h3><button onClick={()=>navigate('leave')}>Request leave</button></section>
+  {leave.map(r=><article key={r.id}>{r.title}<span>{r.attributes.start} – {r.attributes.end}</span><mark>{r.status}</mark></article>)}
+  </>
+}

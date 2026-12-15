@@ -62,6 +62,15 @@ class RecordsController {
       const row=await tx.entry.findFirst({where:{...where,id}});
       if(!row) throw new NotFoundException();
       if(kind==='task'&&m.role!=='owner'&&(row.attributes as any).assignee!==m.id)throw new ForbiddenException()
+      if(['leave','timesheet'].includes(kind)&&m.role==='hr'&&row.authorId===m.id)throw new ForbiddenException()
+      if(kind==='leave'&&status==='Approved'){
+        await tx.$queryRaw`SELECT id FROM "Member" WHERE id=${row.authorId} FOR UPDATE`
+        const {start,end}=row.attributes as Record<string,string>
+        if(!start||!end)throw new BadRequestException('Leave dates required')
+        const conflict=await tx.entry.findFirst({where:{workspaceId:m.workspaceId,kind,authorId:row.authorId,status:'Approved',
+          AND:[{attributes:{path:['start'],lte:end}},{attributes:{path:['end'],gte:start}}]}})
+        if(conflict)throw new ConflictException('Leave dates overlap an existing approval')
+      }
       if(!nextStates(kind,row.status).includes(status)) throw new BadRequestException('Invalid transition');
       const updated=new Date()
       const result=await tx.entry.updateMany({where:{id,...where,revision:row.revision},data:{status,updated,revision:{increment:1}}});
