@@ -1,3 +1,4 @@
+import {items,total} from '../finance/billing'
 import { manages } from '../shared/permissions'
 import { BadRequestException, ConflictException, Controller, ForbiddenException, Get, NotFoundException, Param, Patch, Post, Req } from '@nestjs/common'
 import { Member } from '@prisma/client'
@@ -15,7 +16,7 @@ async function checkFields(workspaceId:string,kind:string,values:Record<string,s
   }
 }
 const entry = z.object({
-  attributes, title, details:z.string().trim().max(2000).default(''),
+  lines:items.optional(), attributes, title, details:z.string().trim().max(2000).default(''),
   amount:z.number().int().min(0).max(2147483647).default(0),
   parentId:z.string().uuid().optional()
 }).strict();
@@ -40,6 +41,12 @@ export class RecordsController {
     const m=await user(req), {workspaceId}=scope(m,kind);
     if(!manages(m.role,kind)&&!write.includes(kind)) throw new ForbiddenException();
     const input=parse(entry,req.body);
+    if(input.lines){
+      if(!['invoice','estimate'].includes(kind))throw new BadRequestException('Unexpected line items')
+      const amount=total(input.lines)
+      if(req.body.amount!==undefined&&input.amount!==amount)throw new BadRequestException('Incorrect invoice total')
+      input.amount=amount
+    }
     if(moneyKinds.includes(kind)!==(input.amount>0)) throw new BadRequestException('Only financial entries require positive paise');
     if(kind==='task'&&m.role!=='owner')input.attributes.assignee=m.id
     await checkFields(workspaceId,kind,input.attributes)

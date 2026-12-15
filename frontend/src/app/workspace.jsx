@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import {MyWork,Company,Balance,Payroll,Cash,Receipts} from './business'
 import {usePathname,useRouter} from 'next/navigation'
 import {Board,CalendarView,TableView,exportRecords} from './views'
+import {Items,PrintDocument} from './billing'
 import Security from './security'
 const labels={security:'Account security',self:'My work',company:'Company settings',balance:'Trial balance',home:'Overview',project:'Projects',task:'Tasks',payroll:'Payroll',receipts:'Payments',cash:'Cash flow',goal:'Goals',lead:'Leads',client:'Clients',invoice:'Invoices',expense:'Expenses',members:'User accounts',leave:'Leave requests',candidate:'Recruitment',asset:'Equipment',activity:'Audit history'}
 Object.assign(labels,{department:'Departments',team:'Teams',position:'Positions',employee:'Employee profiles',holiday:'Holidays',appointment:'Appointments',interview:'Interviews',shift:'Shifts',initiative:'Initiatives',milestone:'Milestones',comment:'Task comments',vendor:'Vendors',product:'Inventory',estimate:'Estimates',proposal:'Proposals',income:'Income',document:'Documents',policy:'Policies',tag:'Tags',article:'Help articles',contract:'Contracts',expensePlan:'Recurring expenses',timesheet:'Timesheets',purchase:'Purchase orders',review:'Reviews',eventType:'Event types',employmentType:'Employment types',level:'Employee levels',reports:'Reports'})
@@ -112,7 +113,8 @@ function Panel({me,kind:k,admin,navigate,busy,run,fail}){
       if(!admin&&edit?.attributes?.assignee)body.attributes.assignee=edit.attributes.assignee
     }
     if(edit)body.revision=edit.revision
-    if(financial&&!edit)body.amount=Math.round(Number(body.amount)*100)
+    if(body.lines)body.lines=JSON.parse(body.lines)
+    else if(financial&&!edit)body.amount=Math.round(Number(body.amount)*100)
     if(!body.parentId)delete body.parentId
     run(async()=>{await request(edit?path+'/'+edit.id+'/content':path,body,edit?'PATCH':'POST');show(false);search('');turn(1);reload(v=>v+1)})
   }
@@ -136,7 +138,7 @@ function Panel({me,kind:k,admin,navigate,busy,run,fail}){
     {open&&<form key={edit?.id||"new"} onSubmit={submit}>{members?<><Credentials/><label>Access<select name="role">{["staff","hr","sales","finance"].map(role=><option key={role}>{role}</option>)}</select></label></>:<>
       <label>Title<input name="title" defaultValue={edit?.title} required maxLength={160}/></label>
       {parent&&!edit&&<label>{labels[parent]}<select name="parentId" required={me.required.includes(k)}><option value="">Select a record</option>{parents.map(r=><option key={r.id} value={r.id}>{r.title}</option>)}</select></label>}
-      {financial&&!edit&&<label>Amount in ₹<input name="amount" type="number" min="0.01" step="0.01" required/></label>}
+      {!edit&&['invoice','estimate'].includes(k)?<Items/>:financial&&!edit&&<label>Amount in ₹<input name="amount" type="number" min="0.01" step="0.01" required/></label>}
       <div className="attributes">{Object.entries(spec).map(([key,type])=>{
         const select=type==='member'||me.choices[type]
         const props={name:'attr-'+key,defaultValue:edit?.attributes[key]||''}
@@ -151,6 +153,8 @@ function Panel({me,kind:k,admin,navigate,busy,run,fail}){
       {Object.entries(row.attributes||{}).map(([key,value])=><p key={key}>{pretty(key)} · {people.find(m=>m.id===value)?.email||value}</p>)}
       {row.details&&<p>{row.details}</p>}{log&&<p>Record {row.entry}</p>}</div>
       {financial&&<b>{money(row.amount)}</b>}
+      {row.documentNumber&&<mark>{row.documentNumber}</mark>}
+      {['invoice','estimate','proposal'].includes(k)&&<PrintDocument row={row} workspace={me.workspace}/>
       {members&&row.role!=='owner'&&<form className="filters" onSubmit={e=>{
         const data=fields(e)
         run(async()=>{await request('company/members/'+row.id,{role:data.role,enabled:data.enabled==='on'},'PATCH');reload(v=>v+1)})

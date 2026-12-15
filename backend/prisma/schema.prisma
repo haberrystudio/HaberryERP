@@ -57,6 +57,9 @@ model Entry {
   attributes Json @default("{}")
   seconds Int @default(0)
   convertedId String?
+  documentNumber String?
+  lines Json @default("[]")
+  customer Json @default("{}")
   received Int @default(0)
   revision Int @default(0)
   amount Int

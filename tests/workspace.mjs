@@ -44,6 +44,16 @@ test('workspace contract', async t=>{
   const task=await staff('entries/task',{title:'Design'})
   await staff('entries/task/'+task.id,{status:'Done'},200,'PATCH')
   assert.equal((await a('activity')).length,6)
+  const draft={title:'Design',parentId:client.id,lines:[{description:'Page',unit:10000,quantity:2,discount:1000,taxBps:1800}]}
+  await a('entries/estimate',{...draft,amount:1000},400)
+  const quote=await a('entries/estimate',draft)
+  assert.equal(quote.amount,22420)
+  assert.match(quote.documentNumber,/^EST-/)
+  assert.equal(quote.customer.name,'Cedar')
+  await a('entries/estimate/'+quote.id,{status:'Accepted'},200,'PATCH')
+  const converted=await a('crm/convert/'+quote.id,{})
+  assert.deepEqual(converted.lines,quote.lines)
+  assert.match(converted.documentNumber,/^INV-/)
   const hr=browser(),finance=browser(),sales=browser()
   for(const [role,actor] of [['hr',hr],['finance',finance],['sales',sales]]){
     const details=credentials()

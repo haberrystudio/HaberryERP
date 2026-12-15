@@ -87,3 +87,8 @@ hr{border:0;border-top:1px solid #edf1f7;margin:20px 0}
 .calendar{display:grid;grid-template-columns:repeat(7,1fr);min-width:700px;gap:3px;margin-top:18px}
 .calendar>div{background:#f3f6fb;min-height:96px;padding:8px;overflow-wrap:anywhere}
 .calendar p{background:#dbebff;color:#23477e;padding:4px;font-size:12px}
+
+article>.paper{flex:0 0 100%;padding:24px;overflow:auto;background:white;color:#162339}
+.paper table{width:100%;text-align:left}
+.paper td,.paper th{border-bottom:1px solid #dfe5ec;padding:8px}
+@media print{.document-print>*:not(.paper),main:has(.document-print)>h1{display:none!important}.document-print>.paper{padding:0;overflow:visible}.paper tr{break-inside:avoid}}
