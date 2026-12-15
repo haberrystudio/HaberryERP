@@ -5,7 +5,7 @@ import { setTimeout as wait } from 'node:timers/promises'
 import { randomUUID } from 'node:crypto'
 
 test('workspace contract', async t=>{
-  const api=spawn(process.execPath,['dist/main.js'],{stdio:'inherit'})
+  const api=spawn(process.execPath,['backend/dist/main.js'],{stdio:'inherit'})
   t.after(()=>api.kill())
   const base='http://127.0.0.1:4000/api/'
   for(let i=0;i<80;i++){

@@ -20,8 +20,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-      - run: npm install
+          node-version: 24
+      - run: npm --prefix backend install
+      - run: npm --prefix frontend install
+      - run: npm --prefix backend run typecheck
+      - run: npm --prefix frontend run typecheck
       - run: npm run build
       - run: npm test
 
@@ -32,7 +35,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
       - run: docker compose config --quiet
       - run: docker compose up --build -d
       - run: node tests/docker/smoke.mjs
