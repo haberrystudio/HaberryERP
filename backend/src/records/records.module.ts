@@ -1,0 +1,95 @@
+import { BadRequestException, ConflictException, Controller, ForbiddenException, Get, Module, NotFoundException, Param, Patch, Post, Req, Res, UnauthorizedException } from '@nestjs/common'
+import { Member } from '@prisma/client'
+import { Request, Response } from 'express'
+import { timingSafeEqual } from 'node:crypto'
+import { z } from 'zod'
+import { db, user, owner, parse, unique, title, credentials, token, hash, random, password } from '../shared/platform'
+import {flows,parents,required,moneyKinds,read,write,personal,fields,choices,validate,nextStates} from '../catalog'
+import {scope} from './access'
+const attributes=z.record(z.string().trim().max(500)).default({})
+async function checkFields(workspaceId:string,kind:string,values:Record<string,string>){
+  validate(kind,values)
+  for(const key of ['assignee','custodian']){
+    if(values[key]&&!await db.member.findFirst({where:{workspaceId,id:values[key]}}))throw new BadRequestException('Invalid member')
+  }
+}
+const entry = z.object({
+  attributes, title, details:z.string().trim().max(2000).default(''),
+  amount:z.number().int().min(0).max(2147483647).default(0),
+  parentId:z.string().uuid().optional()
+}).strict();
+
+@Controller('api')
+class RecordsController {
+  @Get('entries/:kind')
+  async list(@Req() req:Request,@Param('kind') kind:string){
+    const m=await user(req)
+    const {q,status,parentId}=parse(z.object({q:z.string().trim().max(120).optional(),status:title.optional(),parentId:z.string().uuid().optional()}),req.query)
+    const where={...scope(m,kind),status,parentId,...(q?{title:{contains:q,mode:'insensitive' as const}}:{})}
+    const page=parse(z.coerce.number().int().min(1).max(100000),req.query.page??1);
+    const [items,total]=await db.$transaction([
+      db.entry.findMany({where,orderBy:[{created:'desc'},{id:'desc'}],take:50,skip:(page-1)*50}),
+      db.entry.count({where})
+    ]);
+    return {items,total,page};
+  }
+
+  @Post('entries/:kind')
+  async create(@Req() req:Request,@Param('kind') kind:string){
+    const m=await user(req), {workspaceId}=scope(m,kind);
+    if(m.role==='staff'&&!write.includes(kind)) throw new ForbiddenException();
+    const input=parse(entry,req.body);
+    if(moneyKinds.includes(kind)!==(input.amount>0)) throw new BadRequestException('Only financial entries require positive paise');
+    await checkFields(workspaceId,kind,input.attributes)
+    if(required.includes(kind)&&!input.parentId) throw new BadRequestException('Select a parent record');
+    if(input.parentId && (!parents[kind]||!await db.entry.findFirst({where:{id:input.parentId,workspaceId,kind:parents[kind]}})))
+      throw new BadRequestException('Invalid parent');
+    return unique(db.$transaction(async tx=>{
+      const row=await tx.entry.create({data:{...input,workspaceId,kind,authorId:m.id,status:flows[kind][0]}});
+      await tx.event.create({data:{workspaceId,actor:m.id,entry:row.id,action:kind+' created'}});
+      return row;
+    }));
+  }
+
+  @Patch('entries/:kind/:id')
+  async change(@Req() req:Request,@Param('kind') kind:string,@Param('id') id:string){
+    const m=await user(req), where=scope(m,kind);
+    if(m.role==='staff'&&!['task','time'].includes(kind)) throw new ForbiddenException();
+    const {status}=parse(z.object({status:title}).strict(),req.body);
+    return unique(db.$transaction(async tx=>{
+      const row=await tx.entry.findFirst({where:{...where,id}});
+      if(!row) throw new NotFoundException();
+      if(kind==='time'&&row.authorId!==m.id) throw new ForbiddenException();
+      if(!nextStates(kind,row.status).includes(status)) throw new BadRequestException('Invalid transition');
+      const updated=new Date()
+      const elapsed=kind==='time'&&row.status==='Running'?Math.max(0,Math.floor((+updated- +row.updated)/1000)):0
+      const result=await tx.entry.updateMany({where:{id,...where,revision:row.revision},data:{status,updated,revision:{increment:1},seconds:{increment:elapsed}}});
+      if(!result.count) throw new ConflictException('Refresh and retry');
+      await tx.event.create({data:{workspaceId:m.workspaceId,actor:m.id,entry:id,action:kind+' '+row.status+' → '+status}});
+      return tx.entry.findUniqueOrThrow({where:{id}});
+    }));
+  }
+
+  @Patch('entries/:kind/:id/content')
+  async edit(@Req() req:Request,@Param('kind') kind:string,@Param('id') id:string){
+    const m=await user(req),where=scope(m,kind)
+    if(m.role!=='owner'&&kind!=='task')throw new ForbiddenException()
+    if(['time','timesheet','leave','income','expense','comment'].includes(kind))throw new ForbiddenException()
+    const input=parse(z.object({revision:z.number().int().nonnegative(),title,details:z.string().max(2000),attributes}),req.body)
+    await checkFields(m.workspaceId,kind,input.attributes)
+    return db.$transaction(async tx=>{
+      const row=await tx.entry.findFirst({where:{...where,id}})
+      if(!row)throw new NotFoundException()
+      if(moneyKinds.includes(kind)&&row.status!=='Draft')throw new ForbiddenException()
+      const {revision,...values}=input
+      const result=await tx.entry.updateMany({where:{...where,id,revision},data:{...values,revision:{increment:1}}})
+      if(!result.count)throw new ConflictException('Refresh before editing')
+      await tx.event.create({data:{workspaceId:m.workspaceId,actor:m.id,entry:id,action:kind+' edited'}})
+      return tx.entry.findUniqueOrThrow({where:{id}})
+    })
+  }
+
+
+}
+@Module({controllers:[RecordsController]})
+export class RecordsModule {}
