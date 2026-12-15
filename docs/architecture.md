@@ -4,10 +4,11 @@ One NestJS process, one PostgreSQL database and one Next.js application. The bro
 
 ## NestJS composition
 
-backend/src/main.ts registers the modules and HTTP middleware. Each domain folder owns its Nest module and controller. Payroll also has a dedicated injectable service. Controllers still contain application logic in the other modules. There is no separate deployment per domain.
+backend/src/app.module.ts registers the modules and HTTP middleware. Each domain folder owns its Nest module and controller. Payroll also has a dedicated injectable service. Controllers still contain application logic in the other modules. There is no separate deployment per domain.
 
 |Folder|Responsibility|
 |---|---|
+|inventory|Transactional quantity changes and movement history|
 |identity|Sign-in, opaque sessions, registration, directory and user creation|
 |company|Company metadata and user access changes|
 |hr|Employee self-service projections|
@@ -30,6 +31,6 @@ Migration SQL includes indexes and checks outside the Prisma schema. Review sche
 
 ## Web client
 
-frontend/src/app/page.jsx controls authentication, role-aware navigation, generic field forms, search, pagination and CRM actions. business.jsx contains cash, payroll, employee, company and balance panels. One dashboard request returns counts and five tasks. Privileged users also fetch a monthly cash summary. Lists page by 50. Parent directories, payroll and receipts still need bounded pagination for large deployments.
+frontend/src/app/workspace.jsx controls authentication, role-aware navigation, generic field forms, search, pagination and CRM actions. business.jsx contains cash, payroll, employee, company and balance panels. One dashboard request returns counts and five tasks. Privileged users also fetch a monthly cash summary. Lists page by 50. Parent directories, payroll and receipts still need bounded pagination for large deployments.
 
 The design uses the public [Gauzy overview](https://docs.gauzy.co/overview.png) as a layout reference. The implementation uses original Haberry components. No upstream UI code, styles or brand assets are bundled.

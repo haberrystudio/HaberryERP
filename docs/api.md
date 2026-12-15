@@ -110,3 +110,17 @@ The response contains the calculated net of 2070000 paise and Draft status. PATC
 ## Errors
 
 400 invalid attributes, dates, parent or amount. 401 invalid or suspended account or expired session. 403 insufficient role. 404 unknown resource or missing record within scope. 409 duplicate references, stale revisions or conflicting business state. 415 missing JSON media type. Nest returns a message string or array. Never blindly retry writes after network errors. Check the current state first.
+
+## Security and sessions
+
+GET /security returns the caller's sessions with opaque id, created, expires and current flags plus the latest 30 successful sign-in timestamps. POST /security/revoke accepts {"id":"session-uuid"} and revokes another browser belonging to the caller. POST /security/password takes current and replacement passwords and ends all sessions. Registration and login have a per-process limit of ten attempts per minute per path, peer and normalized email. Password changes have the same limit. A 429 means retry later. This does not provide distributed abuse prevention.
+
+## Itemized documents
+
+POST /entries/invoice and POST /entries/estimate accept an optional lines array of 1–100 items instead of amount. Each requires description, integer quantity and unit in paise. Optional discount is a flat deduction per line in paise. taxBps is a user-entered rate in basis points from 0 to 10000. Round tax to the nearest paisa per discounted line. Supplying an inconsistent amount returns 400.
+
+Example line {"description":"Design","quantity":2,"unit":10000,"discount":1000,"taxBps":1800} yields 22420 paise. New invoices, estimates and proposals receive company-specific numbers and a client contact snapshot. Old records retain their previous fields. Converting an accepted estimate copies lines. The print view uses the current company profile. No statutory tax rules, tax filing or automatic emailing are included.
+
+## Inventory
+
+GET /inventory/:id/movements returns up to 100 recent movements for an owner. POST to the same URL takes {"delta":-3,"reason":"Customer sale","reference":"SALE-120"}. Positive values receive stock. The product must be active. Each reference is unique per workspace. A duplicate or concurrent change returns 409 and an invalid quantity returns 400. Ordinary content edits cannot alter quantity. Set reorderAt as an integer string to show low stock at or below that threshold. Purchase orders do not post stock automatically.

@@ -42,7 +42,7 @@ Timesheets are manually entered. There is no background employee monitoring. Sha
 
 ## 4. Estimate, invoice and collect
 
-1. Sales creates an estimate for Cedar Studio for ₹25,000. Enter rupees in the interface. Mark it Accepted.
+1. Sales creates an estimate for Cedar Studio for ₹25,000. Enter rupees per line, quantity, discount and optional tax percentage. Mark it Accepted.
 2. Finance or owner selects **Convert to invoice** on the accepted estimate. The invoice starts as Draft. Verify the amount and client before continuing.
 3. Set the invoice to Sent. This records a status only. Arrange delivery separately.
 4. After receiving money externally, enter ₹10,000 and a unique receipt reference under the sent invoice. Select **Add receipt**. The invoice should show ₹15,000 due.
@@ -81,8 +81,15 @@ No bank transfer, automatic payroll tax calculation or return filing takes place
 |Trial balance|Derived totals for eight accounts, assuming zero opening balances. It is not a full general ledger.|
 |Reports|Owner-only totals by status with CSV export. CSV amounts are in paise. Divide by 100 to obtain rupees.|
 |Audit history|Latest 100 recorded business changes. This is not a complete security audit log.|
-|Inventory and equipment|Maintain quantities, suppliers, purchase orders and custodians manually. Receiving an order does not automatically adjust stock.|
+|Inventory and equipment|Use Stock movements for quantity changes. Maintain suppliers, purchase orders and custodians separately. Receiving an order does not automatically adjust stock.|
 |Documents, policies and help articles|Maintain reference links, notes and publication states. This is not file storage.|
 |Recurring expenses|Record frequency and next due date. Create the actual expense manually when it occurs.|
 
 For the precise permission model and limitations, see [workflows](workflows.md), [API reference](api.md) and [coverage](coverage.md).
+
+## New workspace controls
+
+- Open Account security to review sign-ins, revoke another session or change your password. Changing it signs you out everywhere.
+- Bookmark a register URL such as /task or /lead. Board supports dragging cards and an accessible Move to selector. Calendar and Table show the current page. Choose columns in Table to hide or reveal fields. Export filtered CSV fetches every matching page. Store exports securely.
+- Select Preview / PDF in List view on a proposal, invoice or estimate. Use the browser print dialog to save as PDF. Prices are locked after creation. Check line totals before saving.
+- To issue inventory, use Stock movements with a negative quantity, reason and reference. Use a positive quantity for receipts. Reload after a conflict and check the reference before retrying.

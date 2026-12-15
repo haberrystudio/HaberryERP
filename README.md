@@ -1,6 +1,10 @@
 # Haberry ERP
 
-Web-based company management for agencies. Next.js App Router in frontend/src/app, NestJS modular monolith in backend/src and PostgreSQL migrations under prisma/migrations. This is development software. Use synthetic data until CI, browser checks and accounting review have passed.
+Web-based company management for agencies. Next.js App Router in frontend/src/app, NestJS modular monolith in backend/src and PostgreSQL migrations under backend/prisma/migrations. This is development software. Use synthetic data until CI, browser checks and accounting review have passed.
+
+- [Native Next.js and NestJS installation](docs/framework-setup.md)
+- [Feature register covering all 782 comparison rows](docs/feature-register.md)
+- [Verification workflows](../../actions)
 
 ## Start with Docker
 

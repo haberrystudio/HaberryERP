@@ -48,6 +48,13 @@ jobs:
       - run: docker compose config --quiet
       - run: docker compose up --build -d
       - run: node tests/docker/smoke.mjs
+      - name: Exercise the real workspace in Chromium
+        working-directory: tests/browser
+        run: |
+          npm init -y
+          npm install --ignore-scripts --no-save @playwright/test@1
+          npx playwright install --with-deps chromium
+          npx playwright test workspace.spec.cjs --workers=1
       - if: failure()
         run: |
           docker compose ps -a
