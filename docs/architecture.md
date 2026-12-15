@@ -2,9 +2,9 @@
 
 ## Runtime topology
 
-The browser sends same-origin JSON requests to Next.js. The rewrite in web/next.config.mjs forwards /api/* to the NestJS process on loopback port 4000. Only the web process needs an external listener. This assumes both processes share a network namespace. For separate containers, change the API bind address, restrict ingress to the web service and set API_ORIGIN at build time.
+The browser sends same-origin JSON requests to Next.js. The rewrite in frontend/next.config.mjs forwards /api/* to the NestJS process on loopback port 4000. Only the web process needs an external listener. This assumes both processes share a network namespace. For separate containers, change the API bind address, restrict ingress to the web service and set API_ORIGIN at build time.
 
-The API is a single Nest module in api/main.ts. The Prisma client uses one process-level connection pool. There is no Redis, worker, persistent browser store or polling service. The trade-off is that other users' changes appear on navigation or refresh. The dashboard currently makes four independent list requests. Replace them with an aggregate endpoint before large deployments.
+The API is a single Nest module in backend/src/main.ts. The Prisma client uses one process-level connection pool. There is no Redis, worker, persistent browser store or polling service. The trade-off is that other users' changes appear on navigation or refresh. The dashboard currently makes four independent list requests. Replace them with an aggregate endpoint before large deployments.
 
 ## Data model
 

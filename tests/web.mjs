@@ -10,7 +10,7 @@ test('Next.js forwards requests and cookies to Nest', {timeout:60000}, async t=>
     if(await fetch('http://127.0.0.1:4000/api/health').then(r=>r.ok).catch(()=>false)) break
     await wait(250)
   }
-  const web=spawn(process.execPath,['node_modules/next/dist/bin/next','start','web','-p','3100'],{stdio:'inherit'})
+  const web=spawn(process.execPath,['node_modules/next/dist/bin/next','start','frontend','-p','3100'],{stdio:'inherit'})
   t.after(()=>web.kill())
   const base='http://127.0.0.1:3100'
   for(let i=0;i<100;i++){

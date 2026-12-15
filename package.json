@@ -2,9 +2,9 @@
   "name": "haberry-erp",
   "private": true,
   "scripts": {
-    "build": "prisma generate && tsc -p api && next build web",
+    "build": "prisma generate && tsc -p backend && next build frontend",
     "start": "node dist/main.js",
-    "web": "next start web",
+    "web": "next start frontend",
     "migrate": "prisma migrate deploy",
     "test": "npm run migrate && node --test --test-concurrency=1 tests/*.mjs"
   },
