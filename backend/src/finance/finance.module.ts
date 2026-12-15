@@ -5,6 +5,28 @@ import {db,user,parse,title,unique} from '../shared/platform'
 
 @Controller('api/finance')
 class FinanceController {
+  @Get('trial-balance')
+  async balance(@Req() req:Request){
+    const m=await user(req),workspaceId=m.workspaceId
+    if(!['owner','finance'].includes(m.role))throw new ForbiddenException()
+    const [invoices,other,expenses,approved,paid]=await db.$transaction([
+      db.entry.aggregate({where:{workspaceId,kind:'invoice',status:{in:['Sent','Paid']}},_sum:{amount:true,received:true}}),
+      db.entry.aggregate({where:{workspaceId,kind:'income'},_sum:{amount:true}}),
+      db.entry.aggregate({where:{workspaceId,kind:'expense'},_sum:{amount:true}}),
+      db.payslip.aggregate({where:{workspaceId,status:{in:['Approved','Paid']}},_sum:{base:true,allowances:true,bonus:true,deductions:true,net:true}}),
+      db.payslip.aggregate({where:{workspaceId,status:'Paid'},_sum:{net:true}})
+    ],{isolationLevel:'RepeatableRead'})
+    const sales=invoices._sum.amount??0, receipts=invoices._sum.received??0
+    const income=other._sum.amount??0,cost=expenses._sum.amount??0,wages=paid._sum.net??0
+    const payroll=approved._sum.net??0,held=approved._sum.deductions??0
+    const balances:Record<string,number>={
+      Cash:receipts+income-cost-wages,Receivables:sales-receipts,
+      'Salary payable':wages-payroll,'Deductions payable':-held,
+      Sales:-sales,'Other income':-income,Expenses:cost,'Gross salaries':payroll+held
+    }
+    return Object.entries(balances).map(([account,value])=>({account,debit:Math.max(0,value),credit:Math.max(0,-value)}))
+  }
+
   @Get('receipts')
   async receipts(@Req() req:Request){
     const m=await user(req)

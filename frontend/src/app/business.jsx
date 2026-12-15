@@ -52,3 +52,25 @@ export function Receipts({request,fail}){
   useEffect(()=>{request('finance/receipts').then(set).catch(e=>fail(e.message))},[])
   return <>{!rows.length&&<p>No payments recorded.</p>}{rows.map(r=><article key={r.id}><div><b>{r.reference}</b><p>Invoice {r.invoiceId} · {new Date(r.created).toLocaleDateString()}</p></div>{money(r.amount)}</article>)}</>
 }
+
+export function Company({me,request,run,busy}){
+  const profile=me.workspace.profile
+  return <form onSubmit={e=>{
+    e.preventDefault()
+    const data=Object.fromEntries(new FormData(e.currentTarget))
+    run(async()=>{await request('company',data,'PATCH');location.reload()})
+  }}><label>Company name<input name="name" defaultValue={me.workspace.name} required/></label>
+  {['address','registration','phone','email'].map(key=><label key={key}>{key}<input name={key} defaultValue={profile[key]||''}/></label>)}
+  <label>Fiscal year starts<select name="fiscalStart" defaultValue={profile.fiscalStart||'04'}>
+  {Array.from({length:12},(_,i)=><option key={i} value={String(i+1).padStart(2,'0')}>{new Date(2026,i,1).toLocaleString('en',{month:'long'})}</option>)}
+  </select></label><button disabled={busy}>Save company</button></form>
+}
+export function Balance({request,fail}){
+  const [rows,set]=useState([])
+  useEffect(()=>{request('finance/trial-balance').then(set).catch(e=>fail(e.message))},[])
+  const total=key=>money(rows.reduce((sum,r)=>sum+r[key],0))
+  return <div className="graph"><h3>All-time trial balance</h3><table style={{width:'100%',textAlign:'right'}}>
+    <thead><tr><th align="left">Account</th><th>Debit</th><th>Credit</th></tr></thead>
+    <tbody>{rows.map(r=><tr key={r.account}><td align="left">{r.account}</td><td>{money(r.debit)}</td><td>{money(r.credit)}</td></tr>)}</tbody>
+    <tfoot><tr><th align="left">Total</th><th>{total('debit')}</th><th>{total('credit')}</th></tr></tfoot></table></div>
+}

@@ -8,6 +8,7 @@ datasource db {
 
 model Workspace {
   id String @id @default(uuid())
+  profile Json @default("{}")
   name String
   members Member[]
   entries Entry[]
@@ -15,6 +16,7 @@ model Workspace {
 
 model Member {
   id String @id @default(uuid())
+  enabled Boolean @default(true)
   email String @unique
   password String
   role String

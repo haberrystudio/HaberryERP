@@ -28,7 +28,7 @@ export async function password(value:string, salt=random()) {
 }
 export async function user(req:Request) {
   const session = await db.session.findUnique({where:{digest:hash(token(req))},include:{member:true}});
-  if (!session || session.expires <= new Date()) throw new UnauthorizedException();
+  if (!session || !session.member.enabled || session.expires <= new Date()) throw new UnauthorizedException();
   return session.member;
 }
 export function owner(m:Member) {

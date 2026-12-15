@@ -31,7 +31,7 @@ class IdentityController {
       const input=parse(credentials.strict(),req.body);
       const found=await db.member.findUnique({where:{email:input.email}});
       const check=await password(input.password,found?.password.split('.')[0]);
-      if(!found||!timingSafeEqual(Buffer.from(check),Buffer.from(found.password))) throw new UnauthorizedException();
+      if(!found?.enabled||!timingSafeEqual(Buffer.from(check),Buffer.from(found.password))) throw new UnauthorizedException();
       member=found;
     } else throw new NotFoundException();
     const raw=random(), maxAge=8*3600000;
@@ -51,13 +51,13 @@ class IdentityController {
   async directory(@Req() req:Request){
     const m=await user(req)
     if(!['owner','hr','finance'].includes(m.role)) throw new ForbiddenException()
-    return db.member.findMany({where:{workspaceId:m.workspaceId},select:{id:true,email:true,role:true}})
+    return db.member.findMany({where:{workspaceId:m.workspaceId},select:{id:true,email:true,role:true,enabled:true}})
   }
 
   @Get('members')
   async members(@Req() req:Request){
     const m=await user(req); owner(m);
-    return db.member.findMany({where:{workspaceId:m.workspaceId},select:{id:true,email:true,role:true}});
+    return db.member.findMany({where:{workspaceId:m.workspaceId},select:{id:true,email:true,role:true,enabled:true}});
   }
 
   @Post('members')
@@ -65,7 +65,7 @@ class IdentityController {
     const m=await user(req); owner(m);
     const input=parse(credentials.extend({role:z.enum(['hr','finance','sales','staff']).default('staff')}).strict(),req.body);
     return unique(db.member.create({data:{workspaceId:m.workspaceId,role:input.role,email:input.email,
-      password:await password(input.password)},select:{id:true,email:true,role:true}}));
+      password:await password(input.password)},select:{id:true,email:true,role:true,enabled:true}}));
   }
 
 
