@@ -54,6 +54,16 @@ test('workspace contract', async t=>{
   const converted=await a('crm/convert/'+quote.id,{})
   assert.deepEqual(converted.lines,quote.lines)
   assert.match(converted.documentNumber,/^INV-/)
+  const product=await a('entries/product',{title:'Adapter',attributes:{quantity:'8'}})
+  const movements='inventory/'+product.id+'/movements'
+  const issue={delta:-5,reference:randomUUID(),reason:'Sale'}
+  await staff(movements,issue,403)
+  assert.equal((await a(movements,issue)).balance,3)
+  await a(movements,{...issue,delta:1},409)
+  await a(movements,{...issue,reference:randomUUID()},400)
+  assert.equal((await a(movements)).length,2)
+  assert.equal((await b(movements)).length,0)
+  await a('entries/product/'+product.id+'/content',{title:'Changed',revision:1,details:'',attributes:{quantity:'5'}},400,'PATCH')
   const hr=browser(),finance=browser(),sales=browser()
   for(const [role,actor] of [['hr',hr],['finance',finance],['sales',sales]]){
     const details=credentials()

@@ -55,6 +55,10 @@ export class RecordsController {
       throw new BadRequestException('Invalid parent');
     return unique(db.$transaction(async tx=>{
       const row=await tx.entry.create({data:{...input,workspaceId,kind,authorId:m.id,status:flows[kind][0]}});
+      if(kind==='product'&&Number(input.attributes.quantity)>0){
+        const balance=Number(input.attributes.quantity)
+        await tx.stockMove.create({data:{workspaceId,actor:m.id,productId:row.id,balance,delta:balance,reason:'Opening stock',reference:'initial-'+row.id}})
+      }
       await tx.event.create({data:{workspaceId,actor:m.id,entry:row.id,action:kind+' created'}});
       return row;
     }));
@@ -98,6 +102,11 @@ export class RecordsController {
       const row=await tx.entry.findFirst({where:{...where,id}})
       if(!row)throw new NotFoundException()
       if(kind==='task'&&m.role!=='owner'&&((row.attributes as any).assignee!==m.id||input.attributes.assignee!==m.id))throw new ForbiddenException()
+      if(kind==='product'){
+        const quantity=(row.attributes as Record<string,string>).quantity??'0'
+        if(input.attributes.quantity!==undefined&&input.attributes.quantity!==quantity)throw new BadRequestException('Use a stock movement')
+        input.attributes.quantity=quantity
+      }
       if(row.convertedId)throw new ConflictException('Already converted')
       if(moneyKinds.includes(kind)&&row.status!=='Draft')throw new ForbiddenException()
       const {revision,...values}=input

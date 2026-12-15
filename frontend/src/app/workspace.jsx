@@ -5,6 +5,7 @@ import {MyWork,Company,Balance,Payroll,Cash,Receipts} from './business'
 import {usePathname,useRouter} from 'next/navigation'
 import {Board,CalendarView,TableView,exportRecords} from './views'
 import {Items,PrintDocument} from './billing'
+import Inventory from './inventory'
 import Security from './security'
 const labels={security:'Account security',self:'My work',company:'Company settings',balance:'Trial balance',home:'Overview',project:'Projects',task:'Tasks',payroll:'Payroll',receipts:'Payments',cash:'Cash flow',goal:'Goals',lead:'Leads',client:'Clients',invoice:'Invoices',expense:'Expenses',members:'User accounts',leave:'Leave requests',candidate:'Recruitment',asset:'Equipment',activity:'Audit history'}
 Object.assign(labels,{department:'Departments',team:'Teams',position:'Positions',employee:'Employee profiles',holiday:'Holidays',appointment:'Appointments',interview:'Interviews',shift:'Shifts',initiative:'Initiatives',milestone:'Milestones',comment:'Task comments',vendor:'Vendors',product:'Inventory',estimate:'Estimates',proposal:'Proposals',income:'Income',document:'Documents',policy:'Policies',tag:'Tags',article:'Help articles',contract:'Contracts',expensePlan:'Recurring expenses',timesheet:'Timesheets',purchase:'Purchase orders',review:'Reviews',eventType:'Event types',employmentType:'Employment types',level:'Employee levels',reports:'Reports'})
@@ -142,7 +143,7 @@ function Panel({me,kind:k,admin,navigate,busy,run,fail}){
       <div className="attributes">{Object.entries(spec).map(([key,type])=>{
         const select=type==='member'||me.choices[type]
         const props={name:'attr-'+key,defaultValue:edit?.attributes[key]||''}
-        if(type==='member'&&!manage)return null
+        if((type==='member'&&!manage)||(edit&&k==='product'&&key==='quantity'))return null
         return <label key={key}>{pretty(key)}{select?<select {...props}><option value="">Choose</option>{type==='member'?people.map(m=><option key={m.id} value={m.id}>{m.email}</option>):me.choices[type].map(s=><option key={s}>{s}</option>)}</select>:<input {...props} type={type==='integer'?'number':type} min={type==='integer'?0:undefined} maxLength={500}/>}</label>
       })}</div>
       <label>Notes<textarea defaultValue={edit?.details} name="details" maxLength={2000}/></label></>}
@@ -153,6 +154,7 @@ function Panel({me,kind:k,admin,navigate,busy,run,fail}){
       {Object.entries(row.attributes||{}).map(([key,value])=><p key={key}>{pretty(key)} · {people.find(m=>m.id===value)?.email||value}</p>)}
       {row.details&&<p>{row.details}</p>}{log&&<p>Record {row.entry}</p>}</div>
       {financial&&<b>{money(row.amount)}</b>}
+      {k==='product'&&<Inventory {...{row,request,busy,run}} refresh={()=>reload(v=>v+1)}/>}
       {row.documentNumber&&<mark>{row.documentNumber}</mark>}
       {['invoice','estimate','proposal'].includes(k)&&<PrintDocument row={row} workspace={me.workspace}/>
       {members&&row.role!=='owner'&&<form className="filters" onSubmit={e=>{

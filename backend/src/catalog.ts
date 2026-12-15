@@ -44,7 +44,7 @@ export const fields:Record<string,Record<string,string>>={
   appointment:{at:'datetime-local',location:'text'},interview:{at:'datetime-local',location:'text'},
   shift:{start:'datetime-local',end:'datetime-local'},holiday:{date:'date'},
   expense:{reference:'text',date:'date'},income:{reference:'text',date:'date'},
-  asset:{serial:'text',custodian:'member'},product:{sku:'text',quantity:'integer'},
+  asset:{serial:'text',custodian:'member'},product:{sku:'text',barcode:'text',category:'text',quantity:'integer',reorderAt:'integer',purchasePricePaise:'integer',sellingPricePaise:'integer'},
   document:{link:'url'},expensePlan:{nextDue:'date',frequency:'frequency'},
   timesheet:{...period,minutes:'integer'},review:{date:'date'},purchase:{reference:'text'}
 }

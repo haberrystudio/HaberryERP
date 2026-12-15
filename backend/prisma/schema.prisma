@@ -107,3 +107,17 @@ model Receipt {
   @@unique([workspaceId,reference])
   @@index([workspaceId,invoiceId])
 }
+
+model StockMove {
+  id String @id @default(uuid())
+  workspaceId String
+  productId String
+  actor String
+  delta Int
+  balance Int
+  reason String
+  reference String
+  created DateTime @default(now())
+  @@unique([workspaceId,reference])
+  @@index([workspaceId,productId,created])
+}
