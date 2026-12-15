@@ -6,7 +6,7 @@
     "start": "node dist/main.js",
     "web": "next start web",
     "migrate": "prisma migrate deploy",
-    "test": "npm run migrate && node --test tests/*.mjs"
+    "test": "npm run migrate && node --test --test-concurrency=1 tests/*.mjs"
   },
   "dependencies": {
     "@nestjs/common": "^11.1.0",
