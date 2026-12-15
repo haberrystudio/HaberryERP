@@ -93,3 +93,9 @@ For the precise permission model and limitations, see [workflows](workflows.md),
 - Bookmark a register URL such as /task or /lead. Board supports dragging cards and an accessible Move to selector. Calendar and Table show the current page. Choose columns in Table to hide or reveal fields. Export filtered CSV fetches every matching page. Store exports securely.
 - Select Preview / PDF in List view on a proposal, invoice or estimate. Use the browser print dialog to save as PDF. Prices are locked after creation. Check line totals before saving.
 - To issue inventory, use Stock movements with a negative quantity, reason and reference. Use a positive quantity for receipts. Reload after a conflict and check the reference before retrying.
+
+## Monthly payroll batches
+
+Open Employees → Payroll as owner or HR. Expand Recurring salaries and monthly drafts. Select a login, effective month, basic pay, allowances and deductions. Save one revision per effective month. To apply a raise, create a later revision. Select the salary month at the top and generate missing drafts. Only enabled accounts with applicable rates qualify. The command never approves or pays salaries. Check the draft list before approval. Export visible month downloads the visible salary records in paise. Handle this file as confidential employee data.
+
+Leave types and half-day entries are manual classifications. They do not calculate entitlement, loss of pay or an automatic deduction.

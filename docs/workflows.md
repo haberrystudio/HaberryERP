@@ -20,7 +20,7 @@ Leave dates are inclusive. Split requests across calendar years. The approver ca
 
 ## Salary
 
-Use a new draft for each member and calendar month. Base, allowances and bonus are gross earnings. Net pay equals gross earnings minus deductions entered by HR. A cancelled draft remains in history. Approved and paid slips become visible to the corresponding employee. Record only a reference for a payment already made externally. Payment references must be unique per company. There is no automatic settlement, tax filing, salary proration, reversal or statutory calculation.
+Create one draft per calendar month manually or generate missing drafts from salary revisions. Base, allowances and bonus are gross earnings. Net pay equals gross earnings minus deductions entered by HR. A cancelled draft remains in history. Approved and paid slips become visible to the corresponding employee. Record only a reference for a payment already made externally. Payment references must be unique per company. There is no automatic settlement, tax filing, salary proration, reversal or statutory calculation.
 
 ## Sales and accounting
 

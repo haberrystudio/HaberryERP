@@ -124,3 +124,11 @@ Example line {"description":"Design","quantity":2,"unit":10000,"discount":1000,"
 ## Inventory
 
 GET /inventory/:id/movements returns up to 100 recent movements for an owner. POST to the same URL takes {"delta":-3,"reason":"Customer sale","reference":"SALE-120"}. Positive values receive stock. The product must be active. Each reference is unique per workspace. A duplicate or concurrent change returns 409 and an invalid quantity returns 400. Ordinary content edits cannot alter quantity. Set reorderAt as an integer string to show low stock at or below that threshold. Purchase orders do not post stock automatically.
+
+## Effective salary rates and batch drafts
+
+Only HR and owner accounts may access these endpoints. GET /payroll/rates returns revisions in descending effective month order. POST /payroll/rates accepts {"memberId":"78424fc1-a888-4e73-940c-13c90afffc91","effective":"2027-01","base":2000000,"allowances":100000,"deductions":80000}. Rates are in paise. One entry per account and effective month is allowed. Changing a rate does not rewrite existing payslips.
+
+POST /payroll/generate with {"month":"2027-02"} creates missing drafts for enabled logins with an applicable rate. The latest revision effective on or before the selected month wins. Bonus defaults to zero. Drafts are inserted in one transaction with audit events. The response contains created, an integer. Calling this again skips existing non-cancelled slips. A concurrent duplicate may return 409. Refresh before retrying. Review and settlement remain separate actions.
+
+Leave attributes also accept category (Casual, Sick, Paid, Unpaid or Compensatory) and duration (Full day or Half day). Half day requires matching start and end dates. There is no AM/PM split. Approval still treats the date as occupied.
