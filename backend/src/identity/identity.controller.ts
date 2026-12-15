@@ -14,7 +14,7 @@ export class IdentityController {
 
   @Post('auth/:action')
   async auth(@Param('action') action:string,@Req() req:Request,@Res({passthrough:true}) res:Response){
-    const options={httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'strict' as const,path:'/'};
+    const options={httpOnly:true,secure:process.env.NODE_ENV==='production' && process.env.LOCAL_HTTP!=='1',sameSite:'strict' as const,path:'/'};
     if(action==='logout'){
       await db.session.deleteMany({where:{digest:hash(token(req))}});
       res.clearCookie('erp',options);

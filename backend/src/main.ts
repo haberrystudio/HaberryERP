@@ -20,6 +20,6 @@ async function main(){
     if(req.method!=='GET'&&!req.is('application/json')) return res.sendStatus(415);
     next();
   });
-  await app.listen(4000,'127.0.0.1');
+  await app.listen(4000,process.env.API_BIND || '127.0.0.1');
 }
 void main();

@@ -18,10 +18,10 @@
     "next": "^16.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "zod": "^3.25.0"
+    "zod": "^3.25.0",
+    "prisma": "6.19.0"
   },
   "devDependencies": {
-    "prisma": "6.19.0",
     "typescript": "~5.9.3",
     "@types/node": "^22",
     "@types/react": "^19",

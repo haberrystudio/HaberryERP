@@ -1,0 +1,16 @@
+**
+!package.json
+!package-lock.json
+!prisma/
+!prisma/**
+!backend/
+!backend/**
+!frontend/
+!frontend/**
+**/node_modules
+**/.next
+**/dist
+**/.env*
+**/*.log
+**/*.pem
+**/*.key
