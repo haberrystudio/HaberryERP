@@ -18,14 +18,14 @@ class ReportsController {
   @Get('reports')
   async reports(@Req() req:Request){
     const m=await user(req); owner(m)
-    const groups=await db.entry.groupBy({by:['kind','status'],where:{workspaceId:m.workspaceId},_count:true,_sum:{amount:true,seconds:true}})
+    const groups=await db.entry.groupBy({by:['kind','status'],where:{workspaceId:m.workspaceId,kind:{not:'time'}},_count:true,_sum:{amount:true,seconds:true}})
     return groups.map(g=>({kind:g.kind,status:g.status,count:g._count,paise:g._sum.amount??0,seconds:g._sum.seconds??0}))
   }
 
   @Get('overview')
   async overview(@Req() req:Request){
     const m=await user(req)
-    const kinds=m.role==='staff'?['project','task','time','leave']:['project','task','client','invoice']
+    const kinds=m.role!=='owner'?['project','task','goal','leave']:['project','task','client','invoice']
     const [counts,items]=await db.$transaction([
       db.entry.groupBy({by:['kind'],where:{OR:kinds.map(k=>scope(m,k))},_count:true}),
       db.entry.findMany({where:scope(m,'task'),orderBy:{created:'desc'},take:5})

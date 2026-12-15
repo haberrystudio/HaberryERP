@@ -1,3 +1,4 @@
+import {access} from '../shared/permissions'
 import { BadRequestException, ConflictException, Controller, ForbiddenException, Get, Module, NotFoundException, Param, Patch, Post, Req, Res, UnauthorizedException } from '@nestjs/common'
 import { Member } from '@prisma/client'
 import { Request, Response } from 'express'
@@ -43,7 +44,14 @@ class IdentityController {
   async me(@Req() req:Request){
     const {id,email,role,workspaceId}=await user(req);
     const workspace=await db.workspace.findUniqueOrThrow({where:{id:workspaceId}});
-    return {id,email,role,workspace,flows,parents,fields,choices,read,write,required,moneyKinds,transitions:Object.fromEntries(Object.entries(flows).map(([k,list])=>[k,Object.fromEntries(list.map(s=>[s,nextStates(k,s)]))]))};
+    return {id,email,role,workspace,flows,parents,fields,choices,...access(role),required,moneyKinds,transitions:Object.fromEntries(Object.entries(flows).map(([k,list])=>[k,Object.fromEntries(list.map(s=>[s,nextStates(k,s)]))]))};
+  }
+
+  @Get('directory')
+  async directory(@Req() req:Request){
+    const m=await user(req)
+    if(!['owner','hr','finance'].includes(m.role)) throw new ForbiddenException()
+    return db.member.findMany({where:{workspaceId:m.workspaceId},select:{id:true,email:true,role:true}})
   }
 
   @Get('members')
@@ -55,8 +63,8 @@ class IdentityController {
   @Post('members')
   async add(@Req() req:Request){
     const m=await user(req); owner(m);
-    const input=parse(credentials.strict(),req.body);
-    return unique(db.member.create({data:{workspaceId:m.workspaceId,role:'staff',email:input.email,
+    const input=parse(credentials.extend({role:z.enum(['hr','finance','sales','staff']).default('staff')}).strict(),req.body);
+    return unique(db.member.create({data:{workspaceId:m.workspaceId,role:input.role,email:input.email,
       password:await password(input.password)},select:{id:true,email:true,role:true}}));
   }
 

@@ -37,7 +37,7 @@ export function owner(m:Member) {
 export async function unique<T>(query:Promise<T>) {
   try { return await query; }
   catch(e:any) {
-    if(e.code==='P2002') throw new ConflictException('Email already registered or a timer is running');
+    if(e.code==='P2002') throw new ConflictException('Duplicate record or reference');
     throw e;
   }
 }

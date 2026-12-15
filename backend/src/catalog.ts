@@ -3,7 +3,7 @@ import { BadRequestException } from '@nestjs/common'
 export const flows:Record<string,string[]>={
   lead:['New','Qualified','Won','Lost'],client:['Active','Archived'],
   project:['Planned','Active','Completed'],task:['To do','In progress','Done'],
-  time:['Running','Paused','Stopped'],leave:['Requested','Approved','Rejected'],
+  leave:['Requested','Approved','Rejected'],
   candidate:['Applied','Interview','Hired','Rejected'],invoice:['Draft','Sent','Paid'],
   expense:['Recorded'],asset:['Available','Assigned'],goal:['Open','Achieved'],
   department:['Active','Archived'],team:['Active','Archived'],position:['Open','Closed'],
@@ -21,7 +21,7 @@ export const flows:Record<string,string[]>={
   employmentType:['Active','Archived'],level:['Active','Archived']
 }
 export const parents:Record<string,string>={
-  project:'client',task:'project',time:'task',invoice:'client',expense:'project',
+  project:'client',task:'project',invoice:'client',expense:'project',
   team:'department',employee:'team',position:'department',candidate:'position',
   shift:'employee',interview:'candidate',initiative:'goal',milestone:'project',
   comment:'task',estimate:'client',proposal:'client',product:'vendor',contract:'client',
@@ -30,14 +30,14 @@ export const parents:Record<string,string>={
 }
 export const required=['invoice','comment','shift','interview','initiative','milestone','review','contract','estimate','proposal']
 export const moneyKinds=['invoice','expense','income','estimate','purchase','expensePlan']
-export const read=['project','task','time','leave','goal','holiday','initiative','milestone','comment','timesheet']
-export const write=['task','time','leave','comment','timesheet']
-export const personal=['time','leave','timesheet']
+export const read=['project','task','leave','goal','holiday','initiative','milestone','comment','timesheet']
+export const write=['task','leave','comment','timesheet']
+export const personal=['leave','timesheet']
 const contact={email:'email',phone:'tel',company:'text'}
 const period={start:'date',end:'date'}
 export const fields:Record<string,Record<string,string>>={
   lead:contact,client:{...contact,address:'text'},vendor:contact,candidate:contact,
-  employee:{...contact,joined:'date',designation:'text'},task:{due:'date',priority:'priority',assignee:'member'},
+  employee:{...contact,account:'member',joined:'date',designation:'text'},task:{due:'date',priority:'priority',assignee:'member'},
   project:{...period,budgetPaise:'integer'},goal:{target:'integer',progress:'integer',due:'date'},
   initiative:{due:'date'},milestone:{due:'date'},invoice:{reference:'text',due:'date'},
   estimate:{validUntil:'date'},contract:period,leave:{...period,reason:'text'},
@@ -71,7 +71,6 @@ export function validate(kind:string,values:Record<string,string>){
 export function nextStates(kind:string,status:string){
   const list=flows[kind]
   if(['leave','timesheet'].includes(kind))return status===list[0]?list.slice(1):[]
-  if(kind==='time')return status==='Stopped'?[]:[status==='Running'?'Paused':'Running','Stopped']
   if(['invoice','purchase'].includes(kind))return list.slice(list.indexOf(status)+1,list.indexOf(status)+2)
   return list.filter(s=>s!==status)
 }
