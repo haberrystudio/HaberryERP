@@ -110,6 +110,13 @@ test('workspace contract', async t=>{
   await hr('entries/employee',{title:'Designer',attributes:{account:employee.id}})
   assert.equal((await staff('hr/self')).profile.title,'Designer')
   assert.equal((await sales('hr/self')).profile,null)
+  const rate={effective:'2027-01',base:500000,memberId:employee.id}
+  await staff('payroll/rates',rate,403)
+  await hr('payroll/rates',rate)
+  await hr('payroll/rates',{...rate,effective:'2027-02',base:650000})
+  assert.equal((await hr('payroll/generate',{month:'2027-03'})).created,1)
+  assert.equal((await hr('payroll/generate',{month:'2027-03'})).created,0)
+  assert.equal((await hr('payroll')).find(x=>x.month==='2027-03').net,650000)
   await a('company/members/'+employee.id,{role:'staff',enabled:false},200,'PATCH')
   await staff('me',undefined,401)
   await staff('auth/login',person,401)

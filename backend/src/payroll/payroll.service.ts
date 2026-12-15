@@ -29,6 +29,45 @@ export class PayrollService {
       return row
     }))
   }
+  rates(m:Member){
+    if(!['owner','hr'].includes(m.role))throw new ForbiddenException()
+    return db.salaryRate.findMany({where:{workspaceId:m.workspaceId},orderBy:{effective:'desc'}})
+  }
+
+  async revise(m:Member,input:unknown){
+    if(!['owner','hr'].includes(m.role))throw new ForbiddenException()
+    const data=parse(draft.omit({bonus:true,month:true}).extend({effective:draft.shape.month}).strict(),input)
+    const workspaceId=m.workspaceId
+    if(data.deductions>=data.base+data.allowances)throw new BadRequestException('Invalid salary')
+    if(!await db.member.findFirst({where:{workspaceId,id:data.memberId,enabled:true}}))throw new NotFoundException()
+    return unique(db.$transaction(async tx=>{
+      const rate=await tx.salaryRate.create({data:{workspaceId,...data}})
+      await tx.event.create({data:{workspaceId,actor:m.id,entry:rate.id,action:'Salary rate added'}})
+      return rate
+    }))
+  }
+
+  async generate(m:Member,input:unknown){
+    if(!['owner','hr'].includes(m.role))throw new ForbiddenException()
+    const {month}=parse(draft.pick({month:true}).strict(),input)
+    const workspaceId=m.workspaceId
+    return unique(db.$transaction(async tx=>{
+      const employees=await tx.member.findMany({where:{workspaceId,enabled:true},select:{id:true,email:true}})
+      const rates=await tx.salaryRate.findMany({where:{workspaceId,effective:{lte:month}},orderBy:{effective:'desc'},distinct:['memberId']})
+      const existing=await tx.payslip.findMany({where:{workspaceId,month,status:{not:'Cancelled'}},select:{memberId:true}})
+      const skip=new Set(existing.map(x=>x.memberId))
+      const accounts=new Map(employees.map(x=>[x.id,x.email]))
+      const rows=rates.filter(r=>accounts.has(r.memberId)&&!skip.has(r.memberId)).map(({memberId,base,allowances,deductions})=>({
+        workspaceId,memberId,base,allowances,deductions,bonus:0,month,preparedBy:m.id,
+        email:accounts.get(memberId)!,net:base+allowances-deductions,status:'Draft'
+      }))
+      if(!rows.length)return {created:0}
+      const created=await tx.payslip.createManyAndReturn({data:rows,select:{id:true}})
+      await tx.event.createMany({data:created.map(r=>({workspaceId,actor:m.id,entry:r.id,action:'Payroll drafted from rates'}))})
+      return {created:created.length}
+    }))
+  }
+
   async advance(m:Member,id:string,input:unknown){
     const {status,reference}=parse(z.object({status:z.enum(['Approved','Paid','Cancelled']),reference:z.string().trim().min(1).max(100).optional()}).strict(),input)
     const paid=status==='Paid'

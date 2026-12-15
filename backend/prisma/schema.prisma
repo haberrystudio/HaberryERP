@@ -121,3 +121,14 @@ model StockMove {
   @@unique([workspaceId,reference])
   @@index([workspaceId,productId,created])
 }
+
+model SalaryRate {
+  id String @id @default(uuid())
+  workspaceId String
+  memberId String
+  effective String
+  base Int
+  allowances Int
+  deductions Int
+  @@unique([workspaceId,memberId,effective])
+}

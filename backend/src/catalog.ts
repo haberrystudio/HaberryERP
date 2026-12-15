@@ -40,7 +40,7 @@ export const fields:Record<string,Record<string,string>>={
   employee:{...contact,account:'member',joined:'date',designation:'text',emergencyContact:'text',skills:'text',education:'text',experience:'text',hourlyRatePaise:'integer',billingRatePaise:'integer',costRatePaise:'integer'},task:{due:'date',priority:'priority',labels:'text',estimateMinutes:'integer',size:'text',issueType:'text',assignee:'member'},
   project:{...period,budgetPaise:'integer'},goal:{target:'integer',progress:'integer',due:'date'},
   initiative:{due:'date'},milestone:{due:'date'},invoice:{reference:'text',due:'date'},
-  estimate:{validUntil:'date'},contract:period,leave:{...period,reason:'text'},
+  estimate:{validUntil:'date'},contract:period,leave:{...period,reason:'text',category:'leaveCategory',duration:'leaveDuration'},
   appointment:{at:'datetime-local',location:'text'},interview:{at:'datetime-local',location:'text'},
   shift:{start:'datetime-local',end:'datetime-local'},holiday:{date:'date'},
   expense:{reference:'text',date:'date'},income:{reference:'text',date:'date'},
@@ -48,7 +48,7 @@ export const fields:Record<string,Record<string,string>>={
   document:{link:'url'},expensePlan:{nextDue:'date',frequency:'frequency'},
   timesheet:{...period,minutes:'integer'},review:{date:'date'},purchase:{reference:'text'}
 }
-export const choices:Record<string,string[]>={priority:['Low','Normal','High','Urgent'],frequency:['Weekly','Monthly','Yearly']}
+export const choices:Record<string,string[]>={leaveCategory:['Casual','Sick','Paid','Unpaid','Compensatory'],leaveDuration:['Full day','Half day'],priority:['Low','Normal','High','Urgent'],frequency:['Weekly','Monthly','Yearly']}
 export function validate(kind:string,values:Record<string,string>){
   const spec=fields[kind]??{}
   for(const [key,v] of Object.entries(values)){
@@ -64,6 +64,7 @@ export function validate(kind:string,values:Record<string,string>){
     if(choices[type])ok=ok&&choices[type].includes(v)
     if(!ok)throw new BadRequestException('Invalid field '+key)
   }
+  if(kind==='leave'&&values.duration==='Half day'&&values.start!==values.end)throw new BadRequestException('Choose one date for a half day')
   if(kind==='lead'&&Number(values.probabilityPercent)>100)throw new BadRequestException('Probability cannot exceed 100')
   if(values.start&&values.end&&values.end<values.start)throw new BadRequestException('End before start')
   if(['shift','timesheet','contract','leave'].includes(kind)&&(!values.start||!values.end))throw new BadRequestException('Select both dates')

@@ -3,13 +3,40 @@ const money=v=>new Intl.NumberFormat('en-IN',{currency:'INR',style:'currency'}).
 const monthNow=()=>new Date().toISOString().slice(0,7)
 export function Payroll({request,me,busy,run,fail}){
   const [rows,set]=useState([]),[people,directory]=useState([]),[view,select]=useState(monthNow)
+  const [rates,updateRates]=useState([]),[notice,notify]=useState('')
   const prepare=['owner','hr'].includes(me.role)
   async function refresh(){set(await request('payroll'))}
-  useEffect(()=>{refresh().catch(e=>fail(e.message));if(prepare)request('directory').then(directory).catch(e=>fail(e.message))},[])
+  useEffect(()=>{refresh().catch(e=>fail(e.message));if(prepare){request('directory').then(directory).catch(e=>fail(e.message));request('payroll/rates').then(updateRates).catch(e=>fail(e.message))}},[])
   function update(row,status,reference){
     run(async()=>{await request('payroll/'+row.id,{status,reference},'PATCH');await refresh()})
   }
   return <><section><b>{me.workspace.name} · Monthly payslips</b><input type="month" aria-label="Salary month" value={view} onChange={e=>select(e.target.value)}/></section>
+    {prepare&&<details><summary>Recurring salaries and monthly drafts</summary>
+      <form onSubmit={e=>{
+        e.preventDefault()
+        const form=e.currentTarget
+        const body=Object.fromEntries(new FormData(form))
+        for(const k of ['base','allowances','deductions'])body[k]=Math.round(Number(body[k])*100)
+        run(async()=>{await request('payroll/rates',body);updateRates(await request('payroll/rates'));form.reset()})
+      }}>
+        <label>Employee<select name="memberId" required><option value="">Select account</option>{people.filter(m=>m.enabled).map(m=><option key={m.id} value={m.id}>{m.email}</option>)}</select></label>
+        <label>Effective month<input name="effective" type="month" required defaultValue={view}/></label>
+        <div className="attributes">{['base','allowances','deductions'].map(k=><label key={k}>{k} (₹)<input name={k} type="number" step="0.01" min={k==='base'?0.01:0} required defaultValue={k==='base'?'':0}/></label>)}</div>
+        <button disabled={busy}>Save salary revision</button>
+      </form>
+      {rates.map(r=><article key={r.id}>{people.find(p=>p.id===r.memberId)?.email} · {r.effective}<b>{money(r.base+r.allowances-r.deductions)} net</b></article>)}
+      <button disabled={busy||!view} onClick={()=>run(async()=>{
+        const result=await request('payroll/generate',{month:view})
+        notify(result.created+' new drafts for '+view)
+        await refresh()
+      })}>Generate missing drafts for {view}</button><p>{notice}</p>
+    </details>}
+    <button className="plain" onClick={()=>{
+      const data=rows.filter(r=>r.month===view).map(r=>[r.memberId,r.month,r.status,r.base,r.allowances,r.bonus,r.deductions,r.net].join(','))
+      const link=document.createElement('a')
+      link.href=URL.createObjectURL(new Blob([['Member ID,Month,Status,Base paise,Allowance paise,Bonus paise,Deduction paise,Net paise',...data].join('\n')],{type:'text/csv'}))
+      link.download='payroll-'+view+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+    }}>Export visible month</button>
     {prepare&&<details><summary>Prepare salary for {view}</summary>
       <form onSubmit={e=>{
         e.preventDefault()
