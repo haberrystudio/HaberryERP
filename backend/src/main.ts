@@ -41,23 +41,23 @@ async function unique<T>(query:Promise<T>) {
     throw e;
   }
 }
-const flows:Record<string,string[]> = {
-  lead:['New','Qualified','Won','Lost'], client:['Active','Archived'],
-  project:['Planned','Active','Completed'], task:['To do','In progress','Done'],
-  time:['Running','Stopped'], leave:['Requested','Approved','Rejected'],
-  candidate:['Applied','Interview','Hired','Rejected'], invoice:['Draft','Sent','Paid'],
-  expense:['Recorded'], asset:['Available','Assigned'], goal:['Open','Achieved']
-};
-const parents:Record<string,string> = {project:'client',task:'project',time:'task',invoice:'client',expense:'project'};
+import {flows,parents,required,moneyKinds,read,write,personal,fields,choices,validate,nextStates} from './catalog'
+const attributes=z.record(z.string().trim().max(500)).default({})
+async function checkFields(workspaceId:string,kind:string,values:Record<string,string>){
+  validate(kind,values)
+  for(const key of ['assignee','custodian']){
+    if(values[key]&&!await db.member.findFirst({where:{workspaceId,id:values[key]}}))throw new BadRequestException('Invalid member')
+  }
+}
 const entry = z.object({
-  title, details:z.string().trim().max(2000).default(''),
+  attributes, title, details:z.string().trim().max(2000).default(''),
   amount:z.number().int().min(0).max(2147483647).default(0),
   parentId:z.string().uuid().optional()
 }).strict();
 function scope(m:Member,kind:string) {
   if(!Object.hasOwn(flows,kind)) throw new NotFoundException();
-  if(!['project','task','time','leave','goal'].includes(kind)) owner(m);
-  return {workspaceId:m.workspaceId,kind,...(m.role==='staff' && ['time','leave'].includes(kind)?{authorId:m.id}:{})};
+  if(!read.includes(kind)) owner(m);
+  return {workspaceId:m.workspaceId,kind,...(m.role==='staff' && personal.includes(kind)?{authorId:m.id}:{})};
 }
 
 @Controller('api')
@@ -97,7 +97,7 @@ class Api {
   async me(@Req() req:Request){
     const {id,email,role,workspaceId}=await user(req);
     const workspace=await db.workspace.findUniqueOrThrow({where:{id:workspaceId}});
-    return {id,email,role,workspace,flows,parents};
+    return {id,email,role,workspace,flows,parents,fields,choices,read,write,required,moneyKinds,transitions:Object.fromEntries(Object.entries(flows).map(([k,list])=>[k,Object.fromEntries(list.map(s=>[s,nextStates(k,s)]))]))};
   }
 
   @Get('members')
@@ -122,7 +122,9 @@ class Api {
 
   @Get('entries/:kind')
   async list(@Req() req:Request,@Param('kind') kind:string){
-    const m=await user(req), where=scope(m,kind);
+    const m=await user(req)
+    const {q,status,parentId}=parse(z.object({q:z.string().trim().max(120).optional(),status:title.optional(),parentId:z.string().uuid().optional()}),req.query)
+    const where={...scope(m,kind),status,parentId,...(q?{title:{contains:q,mode:'insensitive' as const}}:{})}
     const page=parse(z.coerce.number().int().min(1).max(100000),req.query.page??1);
     const [items,total]=await db.$transaction([
       db.entry.findMany({where,orderBy:[{created:'desc'},{id:'desc'}],take:50,skip:(page-1)*50}),
@@ -134,10 +136,11 @@ class Api {
   @Post('entries/:kind')
   async create(@Req() req:Request,@Param('kind') kind:string){
     const m=await user(req), {workspaceId}=scope(m,kind);
-    if(m.role==='staff'&&!['task','time','leave'].includes(kind)) throw new ForbiddenException();
+    if(m.role==='staff'&&!write.includes(kind)) throw new ForbiddenException();
     const input=parse(entry,req.body);
-    if(['invoice','expense'].includes(kind)!==(input.amount>0)) throw new BadRequestException('Only financial entries require positive paise');
-    if(kind==='invoice'&&!input.parentId) throw new BadRequestException('Select a client');
+    if(moneyKinds.includes(kind)!==(input.amount>0)) throw new BadRequestException('Only financial entries require positive paise');
+    await checkFields(workspaceId,kind,input.attributes)
+    if(required.includes(kind)&&!input.parentId) throw new BadRequestException('Select a parent record');
     if(input.parentId && (!parents[kind]||!await db.entry.findFirst({where:{id:input.parentId,workspaceId,kind:parents[kind]}})))
       throw new BadRequestException('Invalid parent');
     return unique(db.$transaction(async tx=>{
@@ -152,20 +155,55 @@ class Api {
     const m=await user(req), where=scope(m,kind);
     if(m.role==='staff'&&!['task','time'].includes(kind)) throw new ForbiddenException();
     const {status}=parse(z.object({status:title}).strict(),req.body);
-    return db.$transaction(async tx=>{
+    return unique(db.$transaction(async tx=>{
       const row=await tx.entry.findFirst({where:{...where,id}});
       if(!row) throw new NotFoundException();
       if(kind==='time'&&row.authorId!==m.id) throw new ForbiddenException();
-      const states=flows[kind], index=states.indexOf(status);
-      if(index<0||status===row.status||
-        (kind==='leave'&&row.status!=='Requested')||
-        (['invoice','time'].includes(kind)&&index!==states.indexOf(row.status)+1))
-        throw new BadRequestException('Invalid transition');
-      const result=await tx.entry.updateMany({where:{id,...where,status:row.status},data:{status}});
+      if(!nextStates(kind,row.status).includes(status)) throw new BadRequestException('Invalid transition');
+      const updated=new Date()
+      const elapsed=kind==='time'&&row.status==='Running'?Math.max(0,Math.floor((+updated- +row.updated)/1000)):0
+      const result=await tx.entry.updateMany({where:{id,...where,revision:row.revision},data:{status,updated,revision:{increment:1},seconds:{increment:elapsed}}});
       if(!result.count) throw new ConflictException('Refresh and retry');
       await tx.event.create({data:{workspaceId:m.workspaceId,actor:m.id,entry:id,action:kind+' '+row.status+' → '+status}});
       return tx.entry.findUniqueOrThrow({where:{id}});
-    });
+    }));
+  }
+
+  @Patch('entries/:kind/:id/content')
+  async edit(@Req() req:Request,@Param('kind') kind:string,@Param('id') id:string){
+    const m=await user(req),where=scope(m,kind)
+    if(m.role!=='owner'&&kind!=='task')throw new ForbiddenException()
+    if(['time','timesheet','leave','income','expense','comment'].includes(kind))throw new ForbiddenException()
+    const input=parse(z.object({revision:z.number().int().nonnegative(),title,details:z.string().max(2000),attributes}),req.body)
+    await checkFields(m.workspaceId,kind,input.attributes)
+    return db.$transaction(async tx=>{
+      const row=await tx.entry.findFirst({where:{...where,id}})
+      if(!row)throw new NotFoundException()
+      if(moneyKinds.includes(kind)&&row.status!=='Draft')throw new ForbiddenException()
+      const {revision,...values}=input
+      const result=await tx.entry.updateMany({where:{...where,id,revision},data:{...values,revision:{increment:1}}})
+      if(!result.count)throw new ConflictException('Refresh before editing')
+      await tx.event.create({data:{workspaceId:m.workspaceId,actor:m.id,entry:id,action:kind+' edited'}})
+      return tx.entry.findUniqueOrThrow({where:{id}})
+    })
+  }
+
+  @Get('reports')
+  async reports(@Req() req:Request){
+    const m=await user(req); owner(m)
+    const groups=await db.entry.groupBy({by:['kind','status'],where:{workspaceId:m.workspaceId},_count:true,_sum:{amount:true,seconds:true}})
+    return groups.map(g=>({kind:g.kind,status:g.status,count:g._count,paise:g._sum.amount??0,seconds:g._sum.seconds??0}))
+  }
+
+  @Get('overview')
+  async overview(@Req() req:Request){
+    const m=await user(req)
+    const kinds=m.role==='staff'?['project','task','time','leave']:['project','task','client','invoice']
+    const [counts,items]=await db.$transaction([
+      db.entry.groupBy({by:['kind'],where:{OR:kinds.map(k=>scope(m,k))},_count:true}),
+      db.entry.findMany({where:scope(m,'task'),orderBy:{created:'desc'},take:5})
+    ])
+    return kinds.map(kind=>({kind,total:counts.find(c=>c.kind===kind)?._count??0,items:kind==='task'?items:[]}))
   }
 }
 @Module({controllers:[Api]})
