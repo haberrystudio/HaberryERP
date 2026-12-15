@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+
+model Workspace {
+  id String @id @default(uuid())
+  name String
+  members Member[]
+  entries Entry[]
+}
+
+model Member {
+  id String @id @default(uuid())
+  email String @unique
+  password String
+  role String
+  workspaceId String
+  workspace Workspace @relation(fields:[workspaceId], references:[id])
+  sessions Session[]
+  entries Entry[]
+  @@unique([workspaceId,id])
+}
+
+model Session {
+  digest String @id
+  memberId String
+  member Member @relation(fields:[memberId], references:[id])
+  expires DateTime
+}
+
+model Entry {
+  id String @id @default(uuid())
+  workspaceId String
+  workspace Workspace @relation(fields:[workspaceId], references:[id])
+  authorId String
+  author Member @relation(fields:[workspaceId,authorId], references:[workspaceId,id])
+  kind String
+  title String
+  details String
+  status String
+  parentId String?
+  amount Int
+  created DateTime @default(now())
+  updated DateTime @updatedAt
+  @@index([workspaceId,kind,created])
+}
+
+model Event {
+  id String @id @default(uuid())
+  workspaceId String
+  actor String
+  entry String
+  action String
+  created DateTime @default(now())
+  @@index([workspaceId,created])
+}

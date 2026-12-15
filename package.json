@@ -1,0 +1,31 @@
+{
+  "name": "haberry-erp",
+  "private": true,
+  "scripts": {
+    "build": "prisma generate && tsc -p api && next build web",
+    "start": "node dist/main.js",
+    "web": "next start web",
+    "migrate": "prisma migrate deploy",
+    "test": "npm run migrate && node --test tests/*.mjs"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/platform-express": "^11.1.0",
+    "@prisma/client": "6.19.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "next": "^16.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "prisma": "6.19.0",
+    "typescript": "~5.9.3",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/express": "^5"
+  }
+}
