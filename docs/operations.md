@@ -1,5 +1,7 @@
 # Operations and verification
 
+For the container stack, use the [Docker guide](docker.md). The manual staging sequence below assumes processes sharing a host.
+
 ## GitHub-only verification
 
 Under Actions choose Verify, select Run workflow and target main. Pushes and pull requests also match the workflow. Check the exact commit SHA and both build and test steps. A committed workflow alone does not indicate success.

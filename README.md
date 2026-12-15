@@ -2,6 +2,20 @@
 
 Web-based company management for agencies. Next.js App Router in frontend/src/app, NestJS modular monolith in backend/src and PostgreSQL migrations under prisma/migrations. This is development software. Use synthetic data until CI, browser checks and accounting review have passed.
 
+## Start with Docker
+
+Start Docker Desktop in Linux container mode. From the repository root run
+
+```sh
+docker compose up --build -d
+docker compose ps -a
+```
+
+Open [localhost:3000](http://localhost:3000) when the frontend is healthy. Create your first workspace. The migration container should exit with code 0. The development database persists across docker compose down. Use sample data only.
+
+- [Docker setup, updates, backups and troubleshooting](docs/docker.md)
+- [Application guide with sales, HR, payroll and finance examples](docs/user-guide.md)
+
 ## First walkthrough
 
 1. Create a workspace. In Company settings enter the company address, registration and fiscal start month.
