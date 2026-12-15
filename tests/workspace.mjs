@@ -39,7 +39,7 @@ test('workspace contract', async t=>{
   const url='entries/invoice/'+invoice.id
   await a(url,{status:'Paid'},400,'PATCH')
   await a(url,{status:'Sent'},200,'PATCH')
-  await a(url,{status:'Paid'},200,'PATCH')
+  await a('finance/invoices/'+invoice.id+'/receipts',{amount:250000,reference:randomUUID()})
   await staff('entries/time',undefined,404)
   const task=await staff('entries/task',{title:'Design'})
   await staff('entries/task/'+task.id,{status:'Done'},200,'PATCH')

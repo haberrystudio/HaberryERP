@@ -45,6 +45,8 @@ model Entry {
   parentId String?
   attributes Json @default("{}")
   seconds Int @default(0)
+  convertedId String?
+  received Int @default(0)
   revision Int @default(0)
   amount Int
   created DateTime @default(now())
@@ -60,4 +62,34 @@ model Event {
   action String
   created DateTime @default(now())
   @@index([workspaceId,created])
+}
+
+model Payslip {
+  id String @id @default(uuid())
+  workspaceId String
+  memberId String
+  preparedBy String
+  email String
+  month String
+  base Int
+  allowances Int
+  bonus Int
+  deductions Int
+  net Int
+  status String
+  reference String?
+  paidAt DateTime?
+  @@unique([workspaceId,reference])
+  @@index([workspaceId,month])
+}
+
+model Receipt {
+  id String @id @default(uuid())
+  workspaceId String
+  invoiceId String
+  reference String
+  amount Int
+  created DateTime @default(now())
+  @@unique([workspaceId,reference])
+  @@index([workspaceId,invoiceId])
 }

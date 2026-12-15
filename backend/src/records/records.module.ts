@@ -82,6 +82,7 @@ class RecordsController {
       const row=await tx.entry.findFirst({where:{...where,id}})
       if(!row)throw new NotFoundException()
       if(kind==='task'&&m.role!=='owner'&&((row.attributes as any).assignee!==m.id||input.attributes.assignee!==m.id))throw new ForbiddenException()
+      if(row.convertedId)throw new ConflictException('Already converted')
       if(moneyKinds.includes(kind)&&row.status!=='Draft')throw new ForbiddenException()
       const {revision,...values}=input
       const result=await tx.entry.updateMany({where:{...where,id,revision},data:{...values,revision:{increment:1}}})

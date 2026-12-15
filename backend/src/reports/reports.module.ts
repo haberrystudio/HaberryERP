@@ -18,8 +18,8 @@ class ReportsController {
   @Get('reports')
   async reports(@Req() req:Request){
     const m=await user(req); owner(m)
-    const groups=await db.entry.groupBy({by:['kind','status'],where:{workspaceId:m.workspaceId,kind:{not:'time'}},_count:true,_sum:{amount:true,seconds:true}})
-    return groups.map(g=>({kind:g.kind,status:g.status,count:g._count,paise:g._sum.amount??0,seconds:g._sum.seconds??0}))
+    const groups=await db.entry.groupBy({by:['kind','status'],where:{workspaceId:m.workspaceId,kind:{not:'time'}},_count:true,_sum:{amount:true,received:true}})
+    return groups.map(g=>({kind:g.kind,status:g.status,count:g._count,paise:g._sum.amount??0,received:g._sum.received??0}))
   }
 
   @Get('overview')

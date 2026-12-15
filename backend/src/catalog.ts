@@ -69,6 +69,8 @@ export function validate(kind:string,values:Record<string,string>){
   if(kind==='timesheet'&&!(Number(values.minutes)>0))throw new BadRequestException('Enter minutes')
 }
 export function nextStates(kind:string,status:string){
+  if(status==='Converted')return []
+  if(kind==='invoice')return status==='Draft'?['Sent']:[]
   const list=flows[kind]
   if(['leave','timesheet'].includes(kind))return status===list[0]?list.slice(1):[]
   if(['invoice','purchase'].includes(kind))return list.slice(list.indexOf(status)+1,list.indexOf(status)+2)

@@ -6,7 +6,10 @@ import { IdentityModule } from './identity/identity.module'
 import { RecordsModule } from './records/records.module'
 import { ReportsModule } from './reports/reports.module'
 
-@Module({imports:[IdentityModule, RecordsModule, ReportsModule]})
+import { PayrollModule } from './payroll/payroll.module'
+import { FinanceModule } from './finance/finance.module'
+import { CrmModule } from './crm/crm.module'
+@Module({imports:[PayrollModule, FinanceModule, CrmModule, IdentityModule, RecordsModule, ReportsModule]})
 class AppModule {}
 async function main(){
   const app=await NestFactory.create(AppModule);
