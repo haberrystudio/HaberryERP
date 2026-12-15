@@ -27,6 +27,15 @@ jobs:
       - run: npm --prefix frontend run typecheck
       - run: npm run build
       - run: npm test
+      - name: Verify independent development commands and API forwarding
+        run: |
+          npm --prefix backend run start:dev > /tmp/erp-api.log 2>&1 &
+          npm --prefix frontend run dev > /tmp/erp-ui.log 2>&1 &
+          curl -fsS --retry 25 --retry-delay 2 --retry-all-errors http://127.0.0.1:4000/api/health
+          curl -fsS --retry 25 --retry-delay 2 --retry-all-errors http://127.0.0.1:3000/api/health
+          curl -fsS http://127.0.0.1:3000/ | grep -q 'Haberry ERP'
+      - if: failure()
+        run: cat /tmp/erp-*.log || true
 
   docker:
     runs-on: ubuntu-latest

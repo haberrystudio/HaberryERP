@@ -1,0 +1,27 @@
+name: Framework scaffolds
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/scaffolds.yml','frontend/package.json','backend/package.json']
+permissions:
+  contents: read
+jobs:
+  scaffolds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Generate fresh applications outside the working tree
+        working-directory: ${{ runner.temp }}
+        run: |
+          mkdir framework-check
+          cd framework-check
+          npx --yes create-next-app@latest frontend --yes --src-dir --use-npm --disable-git
+          npm install -g @nestjs/cli
+          nest new backend --package-manager npm --skip-git
+          test -f frontend/src/app/page.tsx
+          test -f backend/src/app.module.ts
+          npm --prefix backend run build
+          cat frontend/package.json backend/package.json >> "$GITHUB_STEP_SUMMARY"
