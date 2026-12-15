@@ -1,13 +1,14 @@
 'use client'
 import { useEffect, useState } from 'react'
 
-const labels={home:'Overview',project:'Projects',task:'Tasks',time:'Time tracker',goal:'Goals',lead:'Leads',client:'Clients',invoice:'Invoices',expense:'Expenses',members:'Team',leave:'Leave requests',candidate:'Recruitment',asset:'Equipment',activity:'Activity'}
+import {Payroll,Cash,Receipts} from './business'
+const labels={home:'Overview',project:'Projects',task:'Tasks',payroll:'Payroll',receipts:'Payments',cash:'Cash flow',goal:'Goals',lead:'Leads',client:'Clients',invoice:'Invoices',expense:'Expenses',members:'User accounts',leave:'Leave requests',candidate:'Recruitment',asset:'Equipment',activity:'Audit history'}
 Object.assign(labels,{department:'Departments',team:'Teams',position:'Positions',employee:'Employee profiles',holiday:'Holidays',appointment:'Appointments',interview:'Interviews',shift:'Shifts',initiative:'Initiatives',milestone:'Milestones',comment:'Task comments',vendor:'Vendors',product:'Inventory',estimate:'Estimates',proposal:'Proposals',income:'Income',document:'Documents',policy:'Policies',tag:'Tags',article:'Help articles',contract:'Contracts',expensePlan:'Recurring expenses',timesheet:'Timesheets',purchase:'Purchase orders',review:'Reviews',eventType:'Event types',employmentType:'Employment types',level:'Employee levels',reports:'Reports'})
 const groups={
- Workspace:['home','project','task','milestone','comment','time','timesheet','goal','initiative','reports'],
+ Workspace:['home','project','task','milestone','comment','timesheet','goal','initiative','reports'],
  Sales:['lead','client','proposal','estimate','contract','appointment','eventType'],
- Finance:['invoice','income','expense','expensePlan','purchase'],
- People:['members','employee','department','team','position','level','employmentType','candidate','interview','review','leave','shift','holiday'],
+ Accounting:['cash','invoice','receipts','income','expense','expensePlan','purchase'],
+ Employees:['payroll','members','employee','department','team','position','level','employmentType','candidate','interview','review','leave','shift','holiday'],
  Resources:['asset','vendor','product','document','policy','tag','article','activity']
 }
 const money=value=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format(value/100)
@@ -23,12 +24,6 @@ function Credentials(){
   return <><label>Email<input name="email" type="email" required autoComplete="username"/></label>
     <label>Password<input name="password" type="password" required minLength={12} maxLength={128} placeholder="At least 12 characters"/></label></>
 }
-function Duration({row}){
-  const [now,set]=useState(Date.now())
-  useEffect(()=>{if(row.status==='Running'){const id=setInterval(()=>set(Date.now()),1000);return ()=>clearInterval(id)}},[row.status])
-  const s=row.seconds+(row.status==='Running'?Math.max(0,Math.floor((now-Date.parse(row.updated))/1000)):0)
-  return <b>{[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(v=>String(v).padStart(2,'0')).join(':')}</b>
-}
 export default function Page(){
   const [me,setMe]=useState(),[register,toggle]=useState(false),[error,fail]=useState(''),[kind,go]=useState('home'),[busy,lock]=useState(false)
   useEffect(()=>{request('me').then(setMe).catch(()=>setMe(null))},[])
@@ -43,15 +38,15 @@ export default function Page(){
     <button type="button" className="plain" onClick={()=>{toggle(!register);fail('')}}>{register?'Use an existing account':'Create your first workspace'}</button>
     <output>{error}</output></form></div>
   const admin=me.role==='owner'
-  const allowed=k=>admin||k==='home'||me.read.includes(k)
+  const allowed=k=>admin||['home','payroll'].includes(k)||me.read.includes(k)||(me.role==='finance'&&['cash','receipts'].includes(k))
   function navigate(k){fail('');go(k)}
   return <div className="shell"><aside><strong>haberry<em>.</em> ERP</strong>
-    {Object.entries(groups).map(([name,keys])=>keys.some(allowed)&&<nav key={name}><small>{name}</small>
-      {keys.filter(allowed).map(k=><button key={k} className={kind===k?'active':''} onClick={()=>navigate(k)}>{labels[k]}</button>)}</nav>)}
+    {Object.entries(groups).map(([name,keys])=>keys.some(allowed)&&<details key={name} open={keys.includes(kind)}><summary>{name}</summary><nav>
+      {keys.filter(allowed).map(k=><button key={k} className={kind===k?'active':''} onClick={()=>navigate(k)}>{labels[k]}</button>)}</nav></details>)}
     <button onClick={()=>run(async()=>{await request('auth/logout',{});location.reload()})}>Sign out ↗</button></aside>
-    <main><header><b>{me.workspace.name}</b><span>{me.email} · {me.role}</span></header>
+    <main><header><b>{me.workspace.name}</b><select value={kind} aria-label="Go to page" onChange={e=>navigate(e.target.value)}>{Object.keys(labels).filter(allowed).map(key=><option key={key} value={key}>{labels[key]}</option>)}</select><span>{me.email} · {me.role}</span></header>
     <h1>{labels[kind]}</h1><output role="alert">{error}</output>
-    <Panel key={kind} {...{me,kind,admin,navigate,busy,run,fail}}/></main></div>
+    {kind==='payroll'?<Payroll {...{request,me,busy,run,fail}}/>:kind==='cash'?<Cash {...{request,fail}}/>:kind==='receipts'?<Receipts {...{request,fail}}/>:<Panel key={kind} {...{me,kind,admin,navigate,busy,run,fail}}/>}</main></div>
 }
 function Panel({me,kind:k,admin,navigate,busy,run,fail}){
   const [data,set]=useState(null),[page,turn]=useState(1),[version,reload]=useState(0),[open,show]=useState(false),[parents,options]=useState([])
@@ -59,9 +54,11 @@ function Panel({me,kind:k,admin,navigate,busy,run,fail}){
   const [query,search]=useState(''),[people,directory]=useState([])
   const edit=open&&open.id?open:null
   const spec=me.fields[k]||{}
-  useEffect(()=>{if(admin&&Object.values(spec).includes('member'))request('members').then(directory).catch(e=>fail(e.message))},[])
+  const manage=admin||(me.write.includes(k)&&(!['task','comment','leave','timesheet'].includes(k)||me.role==='hr'&&['leave','timesheet'].includes(k)))
+  const canEdit=row=>manage||k==='task'&&row.attributes.assignee===me.id
+  useEffect(()=>{if(manage&&Object.values(spec).includes('member'))request('directory').then(directory).catch(e=>fail(e.message))},[])
   const parent=me.parents[k],path=members||log?k:'entries/'+k
-  const cards=admin?['project','task','client','invoice']:['project','task','time','leave']
+  const cards=admin?['project','task','client','invoice']:['project','task','goal','leave']
   useEffect(()=>{
     let valid=true
     set(null)
@@ -93,7 +90,7 @@ function Panel({me,kind:k,admin,navigate,busy,run,fail}){
   if(k==='reports')return <Reports rows={data}/>
 
   if(k==='home')return <><section className="cards">{cards.map((key,i)=><button key={key} onClick={()=>navigate(key)}>{labels[key]} ↗<h2>{data[i].total}</h2></button>)}</section>
-    <div className="banner"><small>TIME TRACKER</small><h2>Track your next work session.</h2><button onClick={()=>navigate('time')}>Open tracker →</button></div>
+    {(admin||me.role==='finance')&&<Cash {...{request,fail}}/>}
     <h3>Latest tasks</h3>{data[1].items.slice(0,5).map(row=><article key={row.id}>{row.title}<mark>{row.status}</mark></article>)}
     {!data[1].total&&<button className="plain" onClick={()=>navigate('task')}>Create your first task →</button>}</>
   function submit(e){
@@ -113,8 +110,8 @@ function Panel({me,kind:k,admin,navigate,busy,run,fail}){
     run(async()=>{await request(edit?path+'/'+edit.id+'/content':path,body,edit?'PATCH':'POST');show(false);search('');turn(1);reload(v=>v+1)})
   }
   function transitions(row){
-    if(log||members||(!admin&&!['task','time'].includes(k))||(k==='time'&&row.authorId!==me.id))return []
-    return me.transitions[k][row.status]||[]
+    if(log||members||!canEdit(row))return []
+    return me.transitions[k]?.[row.status]||[]
   }
   return <>{!log&&!members&&<form className="filters" onSubmit={e=>{
       const params=new URLSearchParams(fields(e))
@@ -124,27 +121,32 @@ function Panel({me,kind:k,admin,navigate,busy,run,fail}){
       <select name="status" aria-label="Status" defaultValue={new URLSearchParams(query).get('status')||''}><option value="">All statuses</option>{me.flows[k].map(s=><option key={s}>{s}</option>)}</select>
       <button>Filter</button><button className="plain" type="button" onClick={()=>{search('');turn(1);reload(v=>v+1)}}>Reset</button></form>}
     <section><span>{data.total} records</span>
-    {!log&&(admin||me.write.includes(k))&&<button onClick={()=>show(!open)}>{open?'Cancel':k==='time'?'+ Start timer':members?'+ Add staff':'+ New record'}</button>}</section>
-    {open&&<form key={edit?.id||"new"} onSubmit={submit}>{members?<Credentials/>:<>
+    {!log&&(admin||me.write.includes(k))&&<button onClick={()=>show(!open)}>{open?'Cancel':members?'+ Add staff':'+ New record'}</button>}</section>
+    {open&&<form key={edit?.id||"new"} onSubmit={submit}>{members?<><Credentials/><label>Access<select name="role">{["staff","hr","sales","finance"].map(role=><option key={role}>{role}</option>)}</select></label></>:<>
       <label>Title<input name="title" defaultValue={edit?.title} required maxLength={160}/></label>
       {parent&&!edit&&<label>{labels[parent]}<select name="parentId" required={me.required.includes(k)}><option value="">Select a record</option>{parents.map(r=><option key={r.id} value={r.id}>{r.title}</option>)}</select></label>}
       {financial&&!edit&&<label>Amount in ₹<input name="amount" type="number" min="0.01" step="0.01" required/></label>}
       <div className="attributes">{Object.entries(spec).map(([key,type])=>{
         const select=type==='member'||me.choices[type]
         const props={name:'attr-'+key,defaultValue:edit?.attributes[key]||''}
-        if(type==='member'&&!admin)return null
+        if(type==='member'&&!manage)return null
         return <label key={key}>{pretty(key)}{select?<select {...props}><option value="">Choose</option>{type==='member'?people.map(m=><option key={m.id} value={m.id}>{m.email}</option>):me.choices[type].map(s=><option key={s}>{s}</option>)}</select>:<input {...props} type={type==='integer'?'number':type} min={type==='integer'?0:undefined} maxLength={500}/>}</label>
       })}</div>
       <label>Notes<textarea defaultValue={edit?.details} name="details" maxLength={2000}/></label></>}
-      <button disabled={busy}>{k==='time'?'Start tracking':'Save'}</button></form>}
+      <button disabled={busy}>{'Save'}</button></form>}
     {!data.total&&<p>No records yet.</p>}
     {data.items.map(row=><article key={row.id}><div><b>{row.title||row.email||row.action}</b>
       {row.created&&<p>{new Date(row.created).toLocaleString()} · {row.authorId===me.id?'You':row.authorId||row.actor}</p>}
       {Object.entries(row.attributes||{}).map(([key,value])=><p key={key}>{pretty(key)} · {people.find(m=>m.id===value)?.email||value}</p>)}
       {row.details&&<p>{row.details}</p>}{log&&<p>Record {row.entry}</p>}</div>
-      {financial&&<b>{money(row.amount)}</b>}{k==='time'&&<Duration row={row}/>}
+      {financial&&<b>{money(row.amount)}</b>}
       {!log&&<mark>{row.status||row.role}</mark>}
-      {!members&&!log&&!open&&(admin||k==='task')&&!['time','timesheet','leave','income','expense','comment'].includes(k)&&(!financial||row.status==='Draft')&&<button className="plain" onClick={()=>{show(row);window.scrollTo(0,0)}}>Edit</button>}
+      {!members&&!log&&!open&&canEdit(row)&&!row.convertedId&&!['timesheet','leave','income','expense','comment'].includes(k)&&(!financial||row.status==='Draft')&&<button className="plain" onClick={()=>{show(row);window.scrollTo(0,0)}}>Edit</button>}
+      {((k==='lead'&&row.status==='Won'&&['owner','sales'].includes(me.role))||(k==='estimate'&&row.status==='Accepted'&&['owner','finance'].includes(me.role)))&&<button disabled={busy} onClick={()=>run(async()=>{await request('crm/convert/'+row.id,{});navigate(k==='lead'?'client':'invoice')})}>Convert to {k==='lead'?'client':'invoice'}</button>}
+      {k==='invoice'&&row.status==='Sent'&&<form className="filters" onSubmit={e=>{
+        const body=fields(e);body.amount=Math.round(Number(body.amount)*100)
+        run(async()=>{await request('finance/invoices/'+row.id+'/receipts',body);reload(v=>v+1)})
+      }}><b>Due {money(row.amount-row.received)}</b><input aria-label="Received rupees" name="amount" type="number" min="0.01" max={(row.amount-row.received)/100} step="0.01" required placeholder="Amount ₹"/><input name="reference" placeholder="Receipt reference" required/><button disabled={busy}>Add receipt</button></form>}
       {transitions(row).length>0&&<select disabled={busy} aria-label={'Change status of '+row.title} value="" onChange={e=>{
         const status=e.target.value
         run(async()=>{await request(path+'/'+row.id,{status},'PATCH');reload(v=>v+1)})
@@ -156,15 +158,15 @@ function pretty(key){return key.replace(/([A-Z])/g,' $1').replace(/^./,s=>s.toUp
 function Reports({rows}){
   const total=(kind,status)=>rows.filter(r=>r.kind===kind&&(!status||r.status===status)).reduce((a,b)=>a+b.paise,0)
   function download(){
-    const csv=['Kind,Status,Count,Paise,Seconds',...rows.map(r=>[r.kind,r.status,r.count,r.paise,r.seconds].join(','))].join('\n')
+    const csv=['Kind,Status,Count,Paise,ReceivedPaise',...rows.map(r=>[r.kind,r.status,r.count,r.paise,r.received].join(','))].join('\n')
     const link=document.createElement('a')
     link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}))
     link.download='workspace-summary.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),500)
   }
   return <><section><b>All-time totals</b><button onClick={download}>Export CSV ↓</button></section>
     <article>Paid invoices <b>{money(total('invoice','Paid'))}</b></article>
-    <article>Outstanding sent invoices <b>{money(total('invoice','Sent'))}</b></article>
+    <article>Outstanding sent invoices <b>{money(total('invoice','Sent')-rows.filter(r=>r.kind==='invoice'&&r.status==='Sent').reduce((sum,r)=>sum+r.received,0))}</b></article>
     <article>Recorded expenses <b>{money(total('expense'))}</b></article>
     <h3>Breakdown by status</h3>
-    {rows.map(r=><article key={r.kind+r.status}><b>{labels[r.kind]}</b><mark>{r.status}</mark>{r.count} records {r.paise>0&&money(r.paise)}{r.kind==='time'&&Math.floor(r.seconds/60)+' min banked'}</article>)}</>
+    {rows.map(r=><article key={r.kind+r.status}><b>{labels[r.kind]}</b><mark>{r.status}</mark>{r.count} records {r.paise>0&&money(r.paise)}</article>)}</>
 }
