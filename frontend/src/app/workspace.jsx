@@ -156,7 +156,7 @@ function Panel({me,kind:k,admin,navigate,busy,run,fail}){
       {financial&&<b>{money(row.amount)}</b>}
       {k==='product'&&<Inventory {...{row,request,busy,run}} refresh={()=>reload(v=>v+1)}/>}
       {row.documentNumber&&<mark>{row.documentNumber}</mark>}
-      {['invoice','estimate','proposal'].includes(k)&&<PrintDocument row={row} workspace={me.workspace}/>
+      {['invoice','estimate','proposal'].includes(k)&&<PrintDocument row={row} workspace={me.workspace}/>}
       {members&&row.role!=='owner'&&<form className="filters" onSubmit={e=>{
         const data=fields(e)
         run(async()=>{await request('company/members/'+row.id,{role:data.role,enabled:data.enabled==='on'},'PATCH');reload(v=>v+1)})
