@@ -24,7 +24,9 @@ const indexes={
 async function setup(){
   const url=new URL(process.env.DATABASE_URL)
   if(!['mongodb:','mongodb+srv:'].includes(url.protocol)||!/^\/[\w-]+$/.test(url.pathname)||['/admin','/local','/config'].includes(url.pathname)) throw Error('Use a dedicated MongoDB database')
+  const existing=await db.$runCommandRaw({listCollections:1,nameOnly:true,authorizedCollections:true})
   for(const [collection,list] of Object.entries(indexes)){
+    if(!list.length&&existing.cursor.firstBatch.some(c=>c.name===collection))continue
     const result=await db.$runCommandRaw(list.length?{createIndexes:collection,indexes:list}:{create:collection})
     if(result.ok!==1&&result.code!==48)throw Error('Index setup failed on '+collection)
   }

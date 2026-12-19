@@ -1,39 +1,20 @@
-# Haberry ERP
+# Haberry ERP · MongoDB Atlas
 
-Web-based company management for agencies. Next.js App Router in frontend/src/app, NestJS modular monolith in backend/src and PostgreSQL migrations under backend/prisma/migrations. This is development software. Use synthetic data until CI, browser checks and accounting review have passed.
+This branch uses MongoDB 7+ with replica set transactions. Start with a fresh development database. No PostgreSQL data is copied. SQL migrations and PostgreSQL instructions elsewhere in the repository describe the main branch only.
 
-- [Native Next.js and NestJS installation](docs/framework-setup.md)
-- [Feature register covering all 782 comparison rows](docs/feature-register.md)
-- [Verification workflows](../../actions)
+## Windows setup
 
-## Start with Docker
+1. In Atlas create a database user with readWrite access to the dedicated haberryerp database. Add your current public IP to Network Access. Copy the Drivers connection URI, URL-encode special characters in the credentials and set the database name to haberryerp.
+2. In the repository root create .env using .env.example as a template. Set DATABASE_URL. Never commit credentials or share expanded Compose configuration.
+3. Start Docker Desktop and run these commands.
 
-Start Docker Desktop in Linux container mode. From the repository root run
-
-```sh
-docker compose up --build -d
-docker compose ps -a
+```powershell
+docker compose -p haberryatlas up --build -d
+docker compose -p haberryatlas ps -a
 ```
 
-Open [localhost:3000](http://localhost:3000) when the frontend is healthy. Create your first workspace. The migration container should exit with code 0. The development database persists across docker compose down. Use sample data only.
+The migrate job creates collections and indexes without dropping data and exits with code 0. It uses a custom setup script to preserve partial unique indexes. Do not run prisma migrate or db push. The backend and frontend should become healthy. Open http://localhost:3000 and create a workspace using sample data. Check http://localhost:3000/api/health if startup fails. Stop with docker compose -p haberryatlas down. The Atlas data stays in your cluster.
 
-- [Docker setup, updates, backups and troubleshooting](docs/docker.md)
-- [Application guide with sales, HR, payroll and finance examples](docs/user-guide.md)
+For native development with Node 24 set DATABASE_URL and LOCAL_HTTP=1 in backend/.env, then run npm install, npm run migrate and npm run start:dev inside backend. In frontend run npm install and npm run dev. Run tests only against a separate disposable replica set.
 
-## First walkthrough
-
-1. Create a workspace. In Company settings enter the company address, registration and fiscal start month.
-2. Under User accounts create separate HR, sales, finance and staff accounts. HR can link an employee profile to a user, then add a shift for that profile.
-3. Use the owner account to assign a task. Sign in as staff to work through My work, request leave and review published payslips.
-4. Sign in as sales, mark a lead Won and convert it into a client. Create an estimate and mark it Accepted. Finance can convert it to an invoice, mark it Sent and add partial receipts.
-5. Have HR prepare a monthly payslip. Review as owner and approve. Record an external payment reference as finance. Inspect the monthly cash view and all-time trial balance.
-
-## Documentation
-
-- [Backend modules and integrity boundaries](docs/architecture.md)
-- [HTTP endpoints and examples](docs/api.md)
-- [Roles, HR, payroll and financial interpretation](docs/workflows.md)
-- [Operations and GitHub verification](docs/operations.md)
-- [Coverage and remaining gaps](docs/coverage.md)
-
-No desktop client, employee monitoring or AI features. Manual timesheets are submitted by users. The audit history records business changes. No bank transfers or automatic email delivery occur.
+[Application guide](docs/user-guide.md) · [API](docs/api.md) · [Verification](../../actions)
