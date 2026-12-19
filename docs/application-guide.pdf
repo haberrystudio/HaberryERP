@@ -1,0 +1,943 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 15 /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R 27 0 R 29 0 R 31 0 R 33 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 2103 >>
+stream
+0.06 0.13 0.22 rg 0 0 595 842 re f
+0.24 0.84 0.72 rg 40 783 38 6 re f
+BT /F2 12 Tf 1 1 1 rg 40 742 Td (HABERRY STUDIO    /    OPERATIONS) Tj ET
+BT /F2 46 Tf 1 1 1 rg 40 660 Td (Haberry ERP) Tj ET
+BT /F1 30 Tf 0.36 0.88 0.77 rg 40 617 Td (Application guide) Tj ET
+BT /F1 13 Tf 1 1 1 rg 40 573 Td (A practical walkthrough for owners, HR, sales, finance and staff.) Tj ET
+BT /F2 11 Tf 0.36 0.88 0.77 rg 43 510 Td (01) Tj ET
+BT /F1 13 Tf 1 1 1 rg 85 510 Td (Run Haberry ERP locally) Tj ET
+BT /F2 11 Tf 0.36 0.88 0.77 rg 43 478 Td (02) Tj ET
+BT /F1 13 Tf 1 1 1 rg 85 478 Td (Find your way around) Tj ET
+BT /F2 11 Tf 0.36 0.88 0.77 rg 43 446 Td (03) Tj ET
+BT /F1 13 Tf 1 1 1 rg 85 446 Td (Who can do what) Tj ET
+BT /F2 11 Tf 0.36 0.88 0.77 rg 43 414 Td (04) Tj ET
+BT /F1 13 Tf 1 1 1 rg 85 414 Td (Build the team) Tj ET
+BT /F2 11 Tf 0.36 0.88 0.77 rg 43 382 Td (05) Tj ET
+BT /F1 13 Tf 1 1 1 rg 85 382 Td (From enquiry to client) Tj ET
+BT /F2 11 Tf 0.36 0.88 0.77 rg 43 350 Td (06) Tj ET
+BT /F1 13 Tf 1 1 1 rg 85 350 Td (Quote, invoice and collect) Tj ET
+BT /F2 11 Tf 0.36 0.88 0.77 rg 43 318 Td (07) Tj ET
+BT /F1 13 Tf 1 1 1 rg 85 318 Td (Projects, tasks and staff work) Tj ET
+BT /F2 11 Tf 0.36 0.88 0.77 rg 43 286 Td (08) Tj ET
+BT /F1 13 Tf 1 1 1 rg 85 286 Td (Hiring, shifts and leave) Tj ET
+BT /F2 11 Tf 0.36 0.88 0.77 rg 43 254 Td (09) Tj ET
+BT /F1 13 Tf 1 1 1 rg 85 254 Td (Prepare and settle salaries) Tj ET
+BT /F2 11 Tf 0.36 0.88 0.77 rg 43 222 Td (10) Tj ET
+BT /F1 13 Tf 1 1 1 rg 85 222 Td (Understand monthly cash flow) Tj ET
+BT /F2 11 Tf 0.36 0.88 0.77 rg 43 190 Td (11) Tj ET
+BT /F1 13 Tf 1 1 1 rg 85 190 Td (Inventory, goals and knowledge) Tj ET
+BT /F2 11 Tf 0.36 0.88 0.77 rg 43 158 Td (12) Tj ET
+BT /F1 13 Tf 1 1 1 rg 85 158 Td (Reports and account security) Tj ET
+BT /F2 11 Tf 0.36 0.88 0.77 rg 43 126 Td (13) Tj ET
+BT /F1 13 Tf 1 1 1 rg 85 126 Td (An INR 85,000 client project) Tj ET
+BT /F2 11 Tf 0.36 0.88 0.77 rg 43 94 Td (14) Tj ET
+BT /F1 13 Tf 1 1 1 rg 85 94 Td (Current limits and future roles) Tj ET
+BT /F2 10 Tf 1 1 1 rg 40 41 Td (19 DECEMBER 2026     /     MONGODB ATLAS EDITION) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 3745 >>
+stream
+0.00 0.38 0.38 rg 0 836 595 6 re f
+BT /F2 10 Tf 0.00 0.38 0.38 rg 40 802 Td (HABERRY ERP     /     GETTING STARTED) Tj ET
+BT /F2 25 Tf 0.06 0.13 0.22 rg 40 759 Td (Run Haberry ERP locally) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 728 Td (Use this guide to set up Haberry Studio, test each role and follow a client job from) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 713 Td (enquiry to payment. The examples use fictional records. Start with a separate test) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 698 Td (database and sample accounts.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 669 Td (01   Connect the backend) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 651 Td (In backend/.env, set DATABASE_URL to your MongoDB Atlas URI with the database name,) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 636 Td (PORT=4000 and LOCAL_HTTP=1. Use a database user with read/write access and allow your) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 621 Td (current IP in Atlas. Keep the URI private. The application uses Mongoose and) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 606 Td (initializes indexes at startup.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 585 Td (From the project root, open PowerShell in two terminals. Use Node.js 22 or 24. Run npm) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 570 Td (install on first setup and after dependency changes.) Tj ET
+0.06 0.13 0.22 rg 40 542 515 18 re f
+BT /F2 10 Tf 1 1 1 rg 48 548 Td (Terminal) Tj ET
+BT /F2 10 Tf 1 1 1 rg 237 548 Td (Commands in order) Tj ET
+0.92 0.96 0.96 rg 40 512 515 30 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 530 Td (1 / Backend) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 530 Td (cd backend   then   npm install   then   npm run) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 518 Td (start:dev) Tj ET
+0.975 0.98 0.99 rg 40 494 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 500 Td (2 / Frontend) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 500 Td (cd frontend   then   npm install   then   npm run dev) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 474 Td (Check http://127.0.0.1:4000/api/health for {"ok":true}. Open http://localhost:3000.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 459 Td (The frontend forwards /api to port 4000 by default. Only set API_ORIGIN in) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 444 Td (frontend/.env.local if that address changes.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 415 Td (02   Create the workspace) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 397 Td (Choose Create your first workspace. Enter Haberry Studio, an owner email and a unique) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 382 Td (password of 12 to 128 characters. Registration creates a separate company and its) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 367 Td (owner. Add colleagues through Employees > User accounts so they join the same company.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 338 Td (03   Complete the company profile) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 320 Td (In Resources > Company settings, enter the name, address, registration details, phone) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 305 Td (and email. Select April for the example fiscal start month. This field is) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 290 Td (informational.) Tj ET
+0.92 0.96 0.96 rg 40 215 515 61 re f
+0.00 0.38 0.38 rg 40 215 3 61 re f
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 259 Td (If startup fails, check backend/.env, Atlas access, credentials and the database) Tj ET
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 244 Td (name. Restart the backend after editing environment variables. Stop either) Tj ET
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 229 Td (server with Ctrl+C.) Tj ET
+0.92 0.96 0.96 rg 40 53 515 1 re f
+BT /F2 9 Tf 0.25 0.33 0.40 rg 40 32 Td (HABERRY STUDIO     /     APPLICATION GUIDE) Tj ET
+BT /F2 10 Tf 0.00 0.38 0.38 rg 507 32 Td (01  /  14) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 3137 >>
+stream
+0.00 0.38 0.38 rg 0 836 595 6 re f
+BT /F2 10 Tf 0.00 0.38 0.38 rg 40 802 Td (HABERRY ERP     /     NAVIGATION) Tj ET
+BT /F2 25 Tf 0.06 0.13 0.22 rg 40 759 Td (Find your way around) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 728 Td (Use the sidebar or the Go to page selector. Your account role determines which) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 713 Td (sections appear. The owner sees all five groups.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 684 Td (Workspace) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 666 Td (Overview, My work, Projects, Tasks, Milestones, Task comments, Timesheets, Goals,) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 651 Td (Initiatives and Reports.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 622 Td (Sales) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 604 Td (Leads, Clients, Proposals, Estimates, Contracts, Appointments and Event types.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 575 Td (Accounting) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 557 Td (Trial balance, Cash flow, Invoices, Payments, Income, Expenses, Recurring expenses and) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 542 Td (Purchase orders.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 513 Td (Employees) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 495 Td (Payroll, User accounts, Employee profiles, Departments, Teams, Positions, Employee) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 480 Td (levels, Employment types, Recruitment, Interviews, Reviews, Leave requests, Shifts and) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 465 Td (Holidays.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 436 Td (Resources) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 418 Td (Account security, Company settings, Equipment, Vendors, Inventory, Documents,) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 403 Td (Policies, Tags, Help articles and Audit history.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 374 Td (Working with records) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 356 Td (Open a register and choose New record. Fill in the title, linked record and relevant) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 341 Td (fields. Save, then use Move to for status changes. Search by title or filter by) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 326 Td (status. Reset filters if a saved item seems missing.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 305 Td (Use List for record actions, Board for moving cards, Calendar for dates and Table to) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 290 Td (choose columns where available. Views show the current page of up to 50 records.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 275 Td (Filtered CSV export retrieves matching pages. Bookmark routes such as /task and /lead.) Tj ET
+0.92 0.96 0.96 rg 40 215 515 46 re f
+0.00 0.38 0.38 rg 40 215 3 46 re f
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 244 Td (Overview shows counts for your role and five recent tasks. Owners and finance) Tj ET
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 229 Td (users also see monthly cash figures. My work focuses on your own assignments.) Tj ET
+0.92 0.96 0.96 rg 40 53 515 1 re f
+BT /F2 9 Tf 0.25 0.33 0.40 rg 40 32 Td (HABERRY STUDIO     /     APPLICATION GUIDE) Tj ET
+BT /F2 10 Tf 0.00 0.38 0.38 rg 507 32 Td (02  /  14) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 5167 >>
+stream
+0.00 0.38 0.38 rg 0 836 595 6 re f
+BT /F2 10 Tf 0.00 0.38 0.38 rg 40 802 Td (HABERRY ERP     /     ACCESS) Tj ET
+BT /F2 25 Tf 0.06 0.13 0.22 rg 40 759 Td (Who can do what) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 728 Td (One web application serves five account roles. A job title such as Team Lead does not) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 713 Td (change permissions. Use different browser profiles to test users without sharing) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 698 Td (sessions.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 669 Td (Role responsibilities) Tj ET
+0.06 0.13 0.22 rg 40 644 515 18 re f
+BT /F2 10 Tf 1 1 1 rg 48 650 Td (Role) Tj ET
+BT /F2 10 Tf 1 1 1 rg 237 650 Td (Main responsibilities) Tj ET
+0.92 0.96 0.96 rg 40 614 515 30 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 632 Td (Owner) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 632 Td (Company, accounts, projects, delegation, approvals and) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 620 Td (reports) Tj ET
+0.975 0.98 0.99 rg 40 584 515 30 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 602 Td (HR) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 602 Td (Hiring, profiles, shifts, reviews, leave, timesheets and) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 590 Td (payroll drafts) Tj ET
+0.92 0.96 0.96 rg 40 554 515 30 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 572 Td (Sales) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 572 Td (Leads, clients, proposals, estimates, meetings and) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 560 Td (contracts) Tj ET
+0.975 0.98 0.99 rg 40 524 515 30 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 542 Td (Finance) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 542 Td (Clients, estimates, invoices, receipts, costs and salary) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 530 Td (settlement) Tj ET
+0.92 0.96 0.96 rg 40 494 515 30 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 512 Td (Staff) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 512 Td (Personal work, comments, timesheets, leave and own) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 500 Td (payslips) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 466 Td (Decision rights) Tj ET
+0.06 0.13 0.22 rg 40 441 515 18 re f
+BT /F2 10 Tf 1 1 1 rg 48 447 Td (Action) Tj ET
+BT /F2 10 Tf 1 1 1 rg 237 447 Td (Who can perform it) Tj ET
+0.92 0.96 0.96 rg 40 423 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 429 Td (User access and settings) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 429 Td (Owner) Tj ET
+0.975 0.98 0.99 rg 40 405 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 411 Td (Manage projects and milestones) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 411 Td (Owner) Tj ET
+0.92 0.96 0.96 rg 40 387 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 393 Td (Assign work to other people) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 393 Td (Owner) Tj ET
+0.975 0.98 0.99 rg 40 369 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 375 Td (Manage employee records) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 375 Td (Owner and HR) Tj ET
+0.92 0.96 0.96 rg 40 351 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 357 Td (Convert a won lead) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 357 Td (Owner and sales) Tj ET
+0.975 0.98 0.99 rg 40 333 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 339 Td (Convert an accepted estimate) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 339 Td (Owner and finance) Tj ET
+0.92 0.96 0.96 rg 40 315 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 321 Td (Review leave and timesheets) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 321 Td (Owner and HR. HR cannot review its own submissions.) Tj ET
+0.975 0.98 0.99 rg 40 297 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 303 Td (Prepare salary drafts) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 303 Td (Owner and HR) Tj ET
+0.92 0.96 0.96 rg 40 279 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 285 Td (Approve salaries) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 285 Td (Owner) Tj ET
+0.975 0.98 0.99 rg 40 261 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 267 Td (Record salary payment) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 267 Td (Owner and finance) Tj ET
+0.92 0.96 0.96 rg 40 243 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 249 Td (Inventory, equipment and audit) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 249 Td (Owner) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 215 Td (Shared visibility) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 197 Td (Every role can see shared projects, tasks, milestones, goals, initiatives, holidays) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 182 Td (and task comments. All can create personal tasks, post comments and submit leave and) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 167 Td (timesheets. Only the owner or assignee can change an assigned task.) Tj ET
+0.92 0.96 0.96 rg 40 92 515 61 re f
+0.00 0.38 0.38 rg 40 92 3 61 re f
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 136 Td (HR and finance can see company-wide payroll. Other employees see their own) Tj ET
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 121 Td (published pay information. Keep sensitive pay and client details out of shared) Tj ET
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 106 Td (task notes.) Tj ET
+0.92 0.96 0.96 rg 40 53 515 1 re f
+BT /F2 9 Tf 0.25 0.33 0.40 rg 40 32 Td (HABERRY STUDIO     /     APPLICATION GUIDE) Tj ET
+BT /F2 10 Tf 0.00 0.38 0.38 rg 507 32 Td (03  /  14) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 4409 >>
+stream
+0.00 0.38 0.38 rg 0 836 595 6 re f
+BT /F2 10 Tf 0.00 0.38 0.38 rg 40 802 Td (HABERRY ERP     /     PEOPLE) Tj ET
+BT /F2 25 Tf 0.06 0.13 0.22 rg 40 759 Td (Build the team) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 728 Td (Set up the organization before assigning the first project. A login controls access.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 713 Td (An employee profile holds employment details. Link the two so personal schedules) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 698 Td (appear correctly.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 669 Td (01   Departments and teams) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 651 Td (Under Employees, create departments, then create teams linked to them. A small agency) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 636 Td (can start with one team per department.) Tj ET
+0.06 0.13 0.22 rg 40 608 515 18 re f
+BT /F2 10 Tf 1 1 1 rg 48 614 Td (Department) Tj ET
+BT /F2 10 Tf 1 1 1 rg 237 614 Td (Example teams or responsibilities) Tj ET
+0.92 0.96 0.96 rg 40 590 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 596 Td (Management) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 596 Td (Operations and business planning) Tj ET
+0.975 0.98 0.99 rg 40 572 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 578 Td (Software Development) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 578 Td (Frontend, backend and mobile apps) Tj ET
+0.92 0.96 0.96 rg 40 554 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 560 Td (Digital Marketing) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 560 Td (SEO, social media and performance marketing) Tj ET
+0.975 0.98 0.99 rg 40 536 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 542 Td (Creative) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 542 Td (Graphic design and video editing) Tj ET
+0.92 0.96 0.96 rg 40 518 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 524 Td (Sales) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 524 Td (Business development and client relations) Tj ET
+0.975 0.98 0.99 rg 40 500 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 506 Td (Human Resources) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 506 Td (Recruitment and employee support) Tj ET
+0.92 0.96 0.96 rg 40 482 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 488 Td (Finance) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 488 Td (Billing, collections and salaries) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 454 Td (02   Positions and employment categories) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 436 Td (Create positions such as Full Stack Developer, Designer, Marketing Executive,) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 421 Td (Accountant and Intern. Link positions to departments. Record employment types such as) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 406 Td (full-time, part-time, contract or freelance. Levels might include Intern, Junior,) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 391 Td (Senior and Team Lead.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 362 Td (03   Accounts and employee profiles) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 344 Td (The owner creates logins in Employees > User accounts. For a trial, create HR, sales,) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 329 Td (finance and staff logins in addition to the owner. Give each a separate email,) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 314 Td (password and role.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 293 Td (HR or the owner opens Employee profiles. Add the name, team, contact details, login in) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 278 Td (Account, joining date, designation, emergency contact, skills, education and) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 263 Td (experience. Check units before entering hourly, billing or cost rates.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 242 Td (Move the profile from Onboarding to Active. Link shifts and reviews to that profile.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 227 Td (Assign tasks to the login account.) Tj ET
+0.92 0.96 0.96 rg 40 152 515 61 re f
+0.00 0.38 0.38 rg 40 152 3 61 re f
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 196 Td (On departure, mark the profile Offboarded and disable the login separately.) Tj ET
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 181 Td (Changing account access ends existing sessions. Check that future work has been) Tj ET
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 166 Td (reassigned.) Tj ET
+0.92 0.96 0.96 rg 40 53 515 1 re f
+BT /F2 9 Tf 0.25 0.33 0.40 rg 40 32 Td (HABERRY STUDIO     /     APPLICATION GUIDE) Tj ET
+BT /F2 10 Tf 0.00 0.38 0.38 rg 507 32 Td (04  /  14) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 16 0 R >>
+endobj
+16 0 obj
+<< /Length 3617 >>
+stream
+0.00 0.38 0.38 rg 0 836 595 6 re f
+BT /F2 10 Tf 0.00 0.38 0.38 rg 40 802 Td (HABERRY ERP     /     SALES) Tj ET
+BT /F2 25 Tf 0.06 0.13 0.22 rg 40 759 Td (From enquiry to client) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 728 Td (Suppose Example Eye Hospital requests an INR 80,000 website. Sales owns the enquiry) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 713 Td (until it becomes a client. The owner and finance team then handle delivery and) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 698 Td (billing.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 669 Td (01   Record and qualify the lead) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 651 Td (Open Sales > Leads > New record. Enter contact name, company, email, phone,) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 636 Td (requirement and source, such as Instagram. Record the follow-up date, expected close) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 621 Td (and probability, for example 75%.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 600 Td (If the field is labelled dealValuePaise, INR 80,000 equals 8,000,000 paise. Follow the) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 585 Td (units on the form.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 564 Td (Move New to Qualified after confirming scope and budget. If the opportunity falls) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 549 Td (through, mark Lost. If confirmed, mark Won and select Convert to client. Verify the) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 534 Td (client appears in Clients and the lead shows Converted.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 505 Td (02   Schedule client conversations) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 487 Td (Use Event types to define Discovery call, Consultation, Proposal review or Payment) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 472 Td (follow-up. Create an Appointment and choose the event type. Track Scheduled, Completed) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 457 Td (or Cancelled. Record follow-ups manually.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 428 Td (03   Complete the client record) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 410 Td (Check the company, contact information, billing and shipping addresses and payment) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 395 Td (terms. Confirm these before preparing documents. Client records can be Active or) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 380 Td (Archived.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 351 Td (04   Prepare the proposal and contract) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 333 Td (Create a proposal linked to the client. Describe scope, deliverables and terms. Record) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 318 Td (Draft, Sent, Accepted or Declined according to the decision.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 297 Td (Under Contracts, select the client, enter start and end dates and record the) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 282 Td (agreement. Typical examples include a website build, annual maintenance, monthly) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 267 Td (marketing or software support. Track Draft, Signed and Expired.) Tj ET
+0.92 0.96 0.96 rg 40 192 515 61 re f
+0.00 0.38 0.38 rg 40 192 3 61 re f
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 236 Td (The team handles sending documents and collecting signatures externally. A) Tj ET
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 221 Td (status change records the business event. It does not email a document or sign a) Tj ET
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 206 Td (contract.) Tj ET
+0.92 0.96 0.96 rg 40 53 515 1 re f
+BT /F2 9 Tf 0.25 0.33 0.40 rg 40 32 Td (HABERRY STUDIO     /     APPLICATION GUIDE) Tj ET
+BT /F2 10 Tf 0.00 0.38 0.38 rg 507 32 Td (05  /  14) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 18 0 R >>
+endobj
+18 0 obj
+<< /Length 4266 >>
+stream
+0.00 0.38 0.38 rg 0 836 595 6 re f
+BT /F2 10 Tf 0.00 0.38 0.38 rg 40 802 Td (HABERRY ERP     /     BILLING) Tj ET
+BT /F2 25 Tf 0.06 0.13 0.22 rg 40 759 Td (Quote, invoice and collect) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 728 Td (Sales or finance creates an estimate against the client. Enter quantities, rupee unit) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 713 Td (prices, discounts and optional tax percentages. Check the total before saving.) Tj ET
+0.06 0.13 0.22 rg 40 685 515 18 re f
+BT /F2 10 Tf 1 1 1 rg 48 691 Td (Illustrative website estimate) Tj ET
+BT /F2 10 Tf 1 1 1 rg 237 691 Td (INR) Tj ET
+0.92 0.96 0.96 rg 40 667 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 673 Td (UI/UX design) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 673 Td (15,000) Tj ET
+0.975 0.98 0.99 rg 40 649 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 655 Td (Frontend development) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 655 Td (25,000) Tj ET
+0.92 0.96 0.96 rg 40 631 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 637 Td (Backend development) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 637 Td (25,000) Tj ET
+0.975 0.98 0.99 rg 40 613 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 619 Td (SEO setup) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 619 Td (5,000) Tj ET
+0.92 0.96 0.96 rg 40 595 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 601 Td (Deployment) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 601 Td (10,000) Tj ET
+0.975 0.98 0.99 rg 40 565 515 30 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 583 Td (Total before any discounts or) Tj ET
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 571 Td (tax) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 583 Td (80,000) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 537 Td (01   Confirm the estimate) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 519 Td (Move the estimate from Draft to Sent and record Accepted or Declined. In List view use) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 504 Td (Preview / PDF and the browser print dialog to save a copy. Billing documents receive) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 489 Td (numbers automatically. Check client details, linked records and prices before saving) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 474 Td (because ordinary edits cannot change all of them.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 445 Td (02   Create the invoice) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 427 Td (Finance or the owner selects Convert to invoice on the accepted estimate. Open) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 412 Td (Accounting > Invoices and review the new Draft. Alternatively, create an invoice) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 397 Td (directly for a client. Send it externally and mark it Sent in the ERP.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 368 Td (03   Record each receipt) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 350 Td (Enter the amount received under the sent invoice, supply a unique receipt reference) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 335 Td (and choose Add receipt. Check Accounting > Payments after each entry.) Tj ET
+0.06 0.13 0.22 rg 40 307 515 18 re f
+BT /F2 10 Tf 1 1 1 rg 48 313 Td (Receipt) Tj ET
+BT /F2 10 Tf 1 1 1 rg 237 313 Td (Remaining balance) Tj ET
+0.92 0.96 0.96 rg 40 289 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 295 Td (INR 30,000 advance / UPI-001) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 295 Td (INR 50,000) Tj ET
+0.975 0.98 0.99 rg 40 271 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 277 Td (INR 20,000 instalment / BANK-002) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 277 Td (INR 30,000) Tj ET
+0.92 0.96 0.96 rg 40 253 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 259 Td (INR 30,000 final / BANK-003) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 259 Td (INR 0. The invoice becomes Paid automatically.) Tj ET
+0.92 0.96 0.96 rg 40 179 515 61 re f
+0.00 0.38 0.38 rg 40 179 3 61 re f
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 223 Td (After a network error, check Payments before trying again. Never duplicate an) Tj ET
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 208 Td (invoice receipt under Income. Refunds and automatic delivery are outside the) Tj ET
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 193 Td (current workflow.) Tj ET
+0.92 0.96 0.96 rg 40 53 515 1 re f
+BT /F2 9 Tf 0.25 0.33 0.40 rg 40 32 Td (HABERRY STUDIO     /     APPLICATION GUIDE) Tj ET
+BT /F2 10 Tf 0.00 0.38 0.38 rg 507 32 Td (06  /  14) Tj ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 20 0 R >>
+endobj
+20 0 obj
+<< /Length 4168 >>
+stream
+0.00 0.38 0.38 rg 0 836 595 6 re f
+BT /F2 10 Tf 0.00 0.38 0.38 rg 40 802 Td (HABERRY ERP     /     DELIVERY) Tj ET
+BT /F2 25 Tf 0.06 0.13 0.22 rg 40 759 Td (Projects, tasks and staff work) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 728 Td (For a website build, the owner creates a project, links it to the client and adds the) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 713 Td (scope. Move Planned to Active when work starts. Close it as Completed after reviewing) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 698 Td (delivery.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 669 Td (01   Define milestones) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 651 Td (Open Workspace > Milestones. Select the project and create a record for each) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 636 Td (checkpoint. Mark milestones Completed once reviewed.) Tj ET
+0.06 0.13 0.22 rg 40 608 515 18 re f
+BT /F2 10 Tf 1 1 1 rg 48 614 Td (Example target) Tj ET
+BT /F2 10 Tf 1 1 1 rg 237 614 Td (Checkpoint) Tj ET
+0.92 0.96 0.96 rg 40 590 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 596 Td (Day 2 / Day 7) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 596 Td (Requirements collected / UI design approved) Tj ET
+0.975 0.98 0.99 rg 40 572 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 578 Td (Day 14 / Day 21) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 578 Td (Frontend ready / backend ready) Tj ET
+0.92 0.96 0.96 rg 40 554 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 560 Td (Day 26 / Day 30) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 560 Td (Testing complete / deployment complete) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 526 Td (02   Assign the work) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 508 Td (In Tasks, select New record. Choose the project and employee login. Add the) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 493 Td (description, due date, priority, labels, estimated minutes, size and issue type where) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 478 Td (relevant. The owner can assign work to others.) Tj ET
+0.06 0.13 0.22 rg 40 450 515 18 re f
+BT /F2 10 Tf 1 1 1 rg 48 456 Td (Example task) Tj ET
+BT /F2 10 Tf 1 1 1 rg 237 456 Td (Assignee and priority) Tj ET
+0.92 0.96 0.96 rg 40 432 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 438 Td (Design homepage) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 438 Td (Designer / High) Tj ET
+0.975 0.98 0.99 rg 40 414 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 420 Td (Build homepage and service pages) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 420 Td (Developer / High) Tj ET
+0.92 0.96 0.96 rg 40 384 515 30 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 402 Td (Write content and research) Tj ET
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 390 Td (keywords) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 402 Td (Content writer and SEO specialist, one task each) Tj ET
+0.975 0.98 0.99 rg 40 366 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 372 Td (Configure deployment and run QA) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 372 Td (Owner and developer, one task each) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 338 Td (03   Work as the employee) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 320 Td (Open My work to check the profile, open assignments, shifts and leave. Move an) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 305 Td (assigned task from To do to In progress. Under Task comments, select the task and post) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 290 Td (an update such as "Homepage ready. Waiting for final banners." Move it to Done when) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 275 Td (delivered. It leaves the personal open list and stays in Tasks.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 246 Td (04   Submit time) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 228 Td (In Timesheets, select the project, start and end dates and minutes worked. Four hours) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 213 Td (equals 240 minutes. HR or the owner approves or rejects the submission. Time is) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 198 Td (entered manually. There is no screenshot, idle-time or desktop monitoring.) Tj ET
+0.92 0.96 0.96 rg 40 53 515 1 re f
+BT /F2 9 Tf 0.25 0.33 0.40 rg 40 32 Td (HABERRY STUDIO     /     APPLICATION GUIDE) Tj ET
+BT /F2 10 Tf 0.00 0.38 0.38 rg 507 32 Td (07  /  14) Tj ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 22 0 R >>
+endobj
+22 0 obj
+<< /Length 3748 >>
+stream
+0.00 0.38 0.38 rg 0 836 595 6 re f
+BT /F2 10 Tf 0.00 0.38 0.38 rg 40 802 Td (HABERRY ERP     /     HUMAN RESOURCES) Tj ET
+BT /F2 25 Tf 0.06 0.13 0.22 rg 40 759 Td (Hiring, shifts and leave) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 728 Td (HR manages employee records. The owner controls login creation and access. Complete) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 713 Td (both parts when onboarding a hire.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 684 Td (Recruitment) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 666 Td (1. Open Employees > Positions. Create an opening linked to a department.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 645 Td (2. In Recruitment, add the candidate, contact details, application source, education,) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 630 Td (experience, skills, technologies and resume URL.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 609 Td (3. Move Applied to Interview. Create an interview linked to the candidate, then record) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 594 Td (Scheduled, Passed or Rejected.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 573 Td (4. Mark the candidate Hired or Rejected. For a hire, ask the owner to create the) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 558 Td (login. HR then creates and links the employee profile.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 529 Td (Shifts and reviews) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 511 Td (Link each shift to an employee profile and enter the applicable dates. Record working) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 496 Td (hours in the available schedule details. Track Scheduled, Completed or Missed.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 481 Td (Employees can check their shifts in My work.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 460 Td (Create reviews against employees. Schedule the discussion, record feedback and mark it) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 445 Td (Completed. Maintain the holiday calendar under Holidays and cancel entries when plans) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 430 Td (change.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 401 Td (Leave requests) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 383 Td (Employees open Leave requests, enter inclusive start and end dates and provide the) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 368 Td (reason. Split a request across calendar years into separate entries. A request) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 353 Td (covering 30 December to 2 January needs one entry for each year.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 332 Td (HR or the owner checks Requested entries, then chooses Approved or Rejected. The) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 317 Td (system checks overlapping approved leave. HR must send its own requests to the owner) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 302 Td (for review.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 273 Td (Manual checks) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 255 Td (Leave categories and half days are manual classifications. Track allowances, monthly) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 240 Td (credits, holidays and any loss of pay separately. The shift register does not) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 225 Td (calculate biometric attendance, late arrivals or salary deductions.) Tj ET
+0.92 0.96 0.96 rg 40 165 515 46 re f
+0.00 0.38 0.38 rg 40 165 3 46 re f
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 194 Td (A login alone does not create an employee profile. If My work shows no shift,) Tj ET
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 179 Td (check the profile's Account link and confirm the shift belongs to that profile.) Tj ET
+0.92 0.96 0.96 rg 40 53 515 1 re f
+BT /F2 9 Tf 0.25 0.33 0.40 rg 40 32 Td (HABERRY STUDIO     /     APPLICATION GUIDE) Tj ET
+BT /F2 10 Tf 0.00 0.38 0.38 rg 507 32 Td (08  /  14) Tj ET
+endstream
+endobj
+23 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 24 0 R >>
+endobj
+24 0 obj
+<< /Length 4042 >>
+stream
+0.00 0.38 0.38 rg 0 836 595 6 re f
+BT /F2 10 Tf 0.00 0.38 0.38 rg 40 802 Td (HABERRY ERP     /     PAYROLL) Tj ET
+BT /F2 25 Tf 0.06 0.13 0.22 rg 40 759 Td (Prepare and settle salaries) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 728 Td (Open Employees > Payroll and select the salary month. HR or the owner prepares drafts.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 713 Td (The owner approves them, and finance or the owner records external payments.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 684 Td (Set recurring rates) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 666 Td (Expand Recurring salaries and monthly drafts. Select the employee login, effective) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 651 Td (month, basic pay, allowances and deductions. Save a revision for each change. To give) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 636 Td (a raise, create a new revision effective in a later month.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 615 Td (Generate missing drafts for the selected month. The latest applicable rate is used for) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 600 Td (each enabled account. Check the list before proceeding. One active slip is allowed per) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 585 Td (employee per month.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 556 Td (Prepare an individual salary) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 538 Td (Use Prepare salary to enter an individual draft. The following amounts are in rupees.) Tj ET
+0.06 0.13 0.22 rg 40 510 515 18 re f
+BT /F2 10 Tf 1 1 1 rg 48 516 Td (Component) Tj ET
+BT /F2 10 Tf 1 1 1 rg 237 516 Td (Example calculation) Tj ET
+0.92 0.96 0.96 rg 40 492 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 498 Td (Basic pay) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 498 Td (20,000) Tj ET
+0.975 0.98 0.99 rg 40 474 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 480 Td (Allowances) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 480 Td (+ 2,000) Tj ET
+0.92 0.96 0.96 rg 40 456 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 462 Td (Bonus) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 462 Td (+ 3,000) Tj ET
+0.975 0.98 0.99 rg 40 438 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 444 Td (Deductions) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 444 Td (- 1,000) Tj ET
+0.92 0.96 0.96 rg 40 420 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 426 Td (Net salary) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 426 Td (24,000) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 392 Td (Approve and record payment) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 374 Td (The owner checks the month, employee and amounts. Cancel an incorrect draft before) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 359 Td (preparing a replacement. Once approved, pay through the bank or UPI outside the ERP.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 344 Td (Record the payment reference to mark the slip Paid.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 323 Td (Employees select the same month to view and print approved or paid slips. Use the) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 308 Td (browser print dialog for PDF. Treat salary exports as confidential. Export visible) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 293 Td (month uses paise.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 264 Td (Monthly reconciliation) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 246 Td (A developer at INR 24,000, designer at INR 18,000, marketer at INR 20,000 and intern) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 231 Td (at INR 12,000 total INR 74,000. Compare the paid slips with actual transfers.) Tj ET
+0.92 0.96 0.96 rg 40 156 515 61 re f
+0.00 0.38 0.38 rg 40 156 3 61 re f
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 200 Td (Check before approval. The ERP has no approved-payment reversal, automatic bank) Tj ET
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 185 Td (transfer, unattended payroll run, statutory PF/ESI/TDS calculation or return) Tj ET
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 170 Td (filing.) Tj ET
+0.92 0.96 0.96 rg 40 53 515 1 re f
+BT /F2 9 Tf 0.25 0.33 0.40 rg 40 32 Td (HABERRY STUDIO     /     APPLICATION GUIDE) Tj ET
+BT /F2 10 Tf 0.00 0.38 0.38 rg 507 32 Td (09  /  14) Tj ET
+endstream
+endobj
+25 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 26 0 R >>
+endobj
+26 0 obj
+<< /Length 4334 >>
+stream
+0.00 0.38 0.38 rg 0 836 595 6 re f
+BT /F2 10 Tf 0.00 0.38 0.38 rg 40 802 Td (HABERRY ERP     /     ACCOUNTING) Tj ET
+BT /F2 25 Tf 0.06 0.13 0.22 rg 40 759 Td (Understand monthly cash flow) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 728 Td (Finance or the owner maintains receipts, other income, expenses and payroll payments.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 713 Td (Choose the month in Accounting > Cash flow. The monthly calculation uses UTC.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 684 Td (Record money once) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 666 Td (Payments lists invoice receipts. Use Income only for additional funds such as) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 651 Td (consulting fees that have not been counted as invoice receipts. Link relevant expenses) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 636 Td (to the project.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 615 Td (Under Recurring expenses, maintain the supplier, frequency and next due date. Create) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 600 Td (the actual expense manually when it occurs. A planned subscription does not) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 585 Td (automatically post an expense.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 556 Td (Example expense breakdown) Tj ET
+0.06 0.13 0.22 rg 40 531 515 18 re f
+BT /F2 10 Tf 1 1 1 rg 48 537 Td (Monthly cost) Tj ET
+BT /F2 10 Tf 1 1 1 rg 237 537 Td (INR) Tj ET
+0.92 0.96 0.96 rg 40 501 515 30 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 519 Td (Hosting and software) Tj ET
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 507 Td (subscriptions) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 519 Td (3,000 + 4,000) Tj ET
+0.975 0.98 0.99 rg 40 483 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 489 Td (Internet and office rent) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 489 Td (1,500 + 12,000) Tj ET
+0.92 0.96 0.96 rg 40 465 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 471 Td (Marketing and travel) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 471 Td (10,000 + 3,500) Tj ET
+0.975 0.98 0.99 rg 40 447 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 453 Td (Total expenses) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 453 Td (34,000) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 419 Td (Reconcile the month) Tj ET
+0.06 0.13 0.22 rg 40 394 515 18 re f
+BT /F2 10 Tf 1 1 1 rg 48 400 Td (Cash flow item) Tj ET
+BT /F2 10 Tf 1 1 1 rg 237 400 Td (INR) Tj ET
+0.92 0.96 0.96 rg 40 376 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 382 Td (Invoice collections) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 382 Td (2,00,000) Tj ET
+0.975 0.98 0.99 rg 40 358 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 364 Td (Other income) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 364 Td (20,000) Tj ET
+0.92 0.96 0.96 rg 40 340 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 346 Td (Cash received) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 346 Td (2,20,000) Tj ET
+0.975 0.98 0.99 rg 40 322 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 328 Td (Operating expenses) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 328 Td (- 34,000) Tj ET
+0.92 0.96 0.96 rg 40 304 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 310 Td (Net salaries paid) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 310 Td (- 74,000) Tj ET
+0.975 0.98 0.99 rg 40 286 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 292 Td (Net cash flow) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 292 Td (1,12,000) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 258 Td (Read the figures correctly) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 240 Td (Outstanding invoices and active employee counts are current snapshots. A positive cash) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 225 Td (balance for the month does not establish accounting profit. Trial balance derives) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 210 Td (eight account balances with zero opening balances.) Tj ET
+0.92 0.96 0.96 rg 40 135 515 61 re f
+0.00 0.38 0.38 rg 40 135 3 61 re f
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 179 Td (Use separate accounting review for opening balances, journals, tax invoices, GST) Tj ET
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 164 Td (filing, reconciliation and period close. The ERP does not provide a full general) Tj ET
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 149 Td (ledger.) Tj ET
+0.92 0.96 0.96 rg 40 53 515 1 re f
+BT /F2 9 Tf 0.25 0.33 0.40 rg 40 32 Td (HABERRY STUDIO     /     APPLICATION GUIDE) Tj ET
+BT /F2 10 Tf 0.00 0.38 0.38 rg 507 32 Td (10  /  14) Tj ET
+endstream
+endobj
+27 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 28 0 R >>
+endobj
+28 0 obj
+<< /Length 4113 >>
+stream
+0.00 0.38 0.38 rg 0 836 595 6 re f
+BT /F2 10 Tf 0.00 0.38 0.38 rg 40 802 Td (HABERRY ERP     /     RESOURCES) Tj ET
+BT /F2 25 Tf 0.06 0.13 0.22 rg 40 759 Td (Inventory, goals and knowledge) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 728 Td (Finance manages vendors and purchases with the owner. The owner records inventory and) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 713 Td (equipment movements.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 684 Td (Purchasing and stock) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 666 Td (Create a supplier under Resources > Vendors. Record contact details. Link a purchase) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 651 Td (order to the vendor and move Draft to Ordered to Received. Record the stock separately) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 636 Td (in Inventory.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 615 Td (Add products with opening quantities. In Stock movements use a positive quantity for) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 600 Td (receipts and a negative quantity for issues. Supply the reason and a unique reference.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 585 Td (After a conflict, reload and check the reference before repeating the action.) Tj ET
+0.06 0.13 0.22 rg 40 557 515 18 re f
+BT /F2 10 Tf 1 1 1 rg 48 563 Td (Product) Tj ET
+BT /F2 10 Tf 1 1 1 rg 237 563 Td (Opening / issued / remaining) Tj ET
+0.92 0.96 0.96 rg 40 539 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 545 Td (Mouse) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 545 Td (10 / 4 / 6) Tj ET
+0.975 0.98 0.99 rg 40 521 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 527 Td (Keyboard) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 527 Td (8 / 3 / 5) Tj ET
+0.92 0.96 0.96 rg 40 503 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 509 Td (Headphones) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 509 Td (6 / 2 / 4) Tj ET
+0.975 0.98 0.99 rg 40 485 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 491 Td (Monitor) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 491 Td (5 / 2 / 3) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 457 Td (Equipment) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 439 Td (Track individual items under Equipment. Assign a laptop to a developer, a camera to a) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 424 Td (video editor or a monitor to a designer. Keep a spare laptop Available. Record the) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 409 Td (custodian separately from product stock.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 380 Td (Goals and initiatives) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 362 Td (In Workspace > Goals, set a target such as INR 5,00,000 revenue, ten new clients, five) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 347 Td (website projects, five marketing retainers or twenty PlayLedger customers.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 326 Td (Create initiatives linked to the goal. For ten new clients, contact 100 businesses,) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 311 Td (run Meta campaigns, publish case studies and arrange meetings. Update progress) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 296 Td (manually and mark the goal Achieved after checking results.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 267 Td (Documents, policies and help) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 249 Td (Use Documents for agreements and proposal references. HR or the owner maintains) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 234 Td (policies such as leave, confidentiality, remote work and internships. Use Help) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 219 Td (articles for submission instructions and development procedures. Maintain tags as) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 204 Td (needed.) Tj ET
+0.92 0.96 0.96 rg 40 144 515 46 re f
+0.00 0.38 0.38 rg 40 144 3 46 re f
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 173 Td (These registers hold links, notes and publication states. Store the underlying) Tj ET
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 158 Td (files separately and check who has access to each shared link.) Tj ET
+0.92 0.96 0.96 rg 40 53 515 1 re f
+BT /F2 9 Tf 0.25 0.33 0.40 rg 40 32 Td (HABERRY STUDIO     /     APPLICATION GUIDE) Tj ET
+BT /F2 10 Tf 0.00 0.38 0.38 rg 507 32 Td (11  /  14) Tj ET
+endstream
+endobj
+29 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 30 0 R >>
+endobj
+30 0 obj
+<< /Length 4582 >>
+stream
+0.00 0.38 0.38 rg 0 836 595 6 re f
+BT /F2 10 Tf 0.00 0.38 0.38 rg 40 802 Td (HABERRY ERP     /     OWNER REVIEW) Tj ET
+BT /F2 25 Tf 0.06 0.13 0.22 rg 40 759 Td (Reports and account security) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 728 Td (Use the owner account for company-wide checks. Give each colleague an individual login) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 713 Td (so business updates can be attributed to the person who made them.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 684 Td (Reports and exports) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 666 Td (Workspace > Reports groups records by type and status. Export CSV to review totals.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 651 Td (Report amounts are in paise. Divide by 100 for rupees. For example, 8500000 paise) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 636 Td (equals INR 85,000.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 615 Td (Resources > Audit history shows the latest 100 recorded business changes, including) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 600 Td (creation, status changes, access updates, payroll activity and payments. It is a) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 585 Td (recent activity view with limited history.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 556 Td (Account security) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 538 Td (Each user opens Resources > Account security to review recent sign-ins and sessions.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 523 Td (Revoke an unfamiliar session. Changing the password signs the account out everywhere.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 508 Td (Sessions expire after eight hours.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 487 Td (Keep access credentials separate. There is no self-service password recovery, MFA or) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 472 Td (single sign-on in this version.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 443 Td (Suggested operating day) Tj ET
+0.06 0.13 0.22 rg 40 418 515 18 re f
+BT /F2 10 Tf 1 1 1 rg 48 424 Td (Time) Tj ET
+BT /F2 10 Tf 1 1 1 rg 237 424 Td (Owner or team action) Tj ET
+0.92 0.96 0.96 rg 40 400 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 406 Td (09:00) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 406 Td (Owner checks outstanding work and dashboard totals.) Tj ET
+0.975 0.98 0.99 rg 40 382 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 388 Td (09:15) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 388 Td (HR reviews shifts, leave and pending timesheets.) Tj ET
+0.92 0.96 0.96 rg 40 364 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 370 Td (09:30) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 370 Td (Owner assigns work and confirms priorities.) Tj ET
+0.975 0.98 0.99 rg 40 346 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 352 Td (10:00) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 352 Td (Staff starts assigned tasks and flags blockers.) Tj ET
+0.92 0.96 0.96 rg 40 328 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 334 Td (10:30) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 334 Td (Sales checks follow-ups and schedules meetings.) Tj ET
+0.975 0.98 0.99 rg 40 310 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 316 Td (11:00) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 316 Td (Finance reviews unpaid invoices and incoming receipts.) Tj ET
+0.92 0.96 0.96 rg 40 292 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 298 Td (14:00) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 298 Td (Sales updates proposals and the pipeline.) Tj ET
+0.975 0.98 0.99 rg 40 274 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 280 Td (16:00) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 280 Td (Owner checks milestones and delivery risks.) Tj ET
+0.92 0.96 0.96 rg 40 256 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 262 Td (17:30) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 262 Td (Staff posts updates and submits timesheets.) Tj ET
+0.975 0.98 0.99 rg 40 238 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 244 Td (18:00) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 244 Td (HR reviews employee submissions.) Tj ET
+0.92 0.96 0.96 rg 40 220 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 226 Td (18:30) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 226 Td (Owner checks completed work and cash flow.) Tj ET
+0.92 0.96 0.96 rg 40 161 515 46 re f
+0.00 0.38 0.38 rg 40 161 3 46 re f
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 190 Td (This schedule is an example for Haberry Studio. The ERP does not automatically) Tj ET
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 175 Td (schedule these reviews.) Tj ET
+0.92 0.96 0.96 rg 40 53 515 1 re f
+BT /F2 9 Tf 0.25 0.33 0.40 rg 40 32 Td (HABERRY STUDIO     /     APPLICATION GUIDE) Tj ET
+BT /F2 10 Tf 0.00 0.38 0.38 rg 507 32 Td (12  /  14) Tj ET
+endstream
+endobj
+31 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 32 0 R >>
+endobj
+32 0 obj
+<< /Length 3725 >>
+stream
+0.00 0.38 0.38 rg 0 836 595 6 re f
+BT /F2 10 Tf 0.00 0.38 0.38 rg 40 802 Td (HABERRY ERP     /     PRACTICE RUN) Tj ET
+BT /F2 25 Tf 0.06 0.13 0.22 rg 40 759 Td (An INR 85,000 client project) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 728 Td (Use a sample skincare brand to test the full workflow. Start with one owner and four) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 713 Td (test accounts covering HR, sales, finance and staff. Keep a separate browser profile) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 698 Td (for each role.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 669 Td (01   Win the work) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 651 Td (Sales records the enquiry in Leads, schedules a discovery appointment and records the) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 636 Td (outcome. Mark the deal Won and convert it to a client. Confirm the billing address and) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 621 Td (payment terms.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 600 Td (Prepare a proposal and an INR 85,000 estimate for the e-commerce website. Record) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 585 Td (acceptance and save the contract against the client.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 556 Td (02   Collect the advance) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 538 Td (Finance converts the accepted estimate into an invoice. Check the client and amount,) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 523 Td (send it externally and mark Sent. Record an INR 35,000 receipt with a unique) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 508 Td (reference. Verify INR 50,000 remains due.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 479 Td (03   Deliver the website) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 461 Td (The owner creates the project and milestones. Assign three tasks covering UI design,) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 446 Td (frontend and backend development. For a single test employee, assign all three to that) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 431 Td (login.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 410 Td (Sign in as staff. Check My work, move a task into progress, comment on it, complete it) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 395 Td (and reload the page. Confirm it remains Done in Tasks and leaves the personal open) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 380 Td (list. Submit project time and have HR approve it.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 351 Td (04   Close and reconcile) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 333 Td (Finance records the project hosting expense. The owner reviews delivery and marks the) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 318 Td (project Completed. Finance records the remaining INR 50,000 with a different) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 303 Td (reference. Confirm the invoice shows Paid and Payments lists both receipts.) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 282 Td (HR prepares a draft payslip. The owner approves it. Finance records the external) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 267 Td (payment reference. Staff checks the personal payslip. The owner checks cash flow,) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 252 Td (reports and audit history.) Tj ET
+0.92 0.96 0.96 rg 40 177 515 61 re f
+0.00 0.38 0.38 rg 40 177 3 61 re f
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 221 Td (Expected outcome: one client, one project, three tasks, one paid invoice, two) Tj ET
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 206 Td (receipts totalling INR 85,000 and one paid salary. Leave Income unchanged for) Tj ET
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 191 Td (this invoice.) Tj ET
+0.92 0.96 0.96 rg 40 53 515 1 re f
+BT /F2 9 Tf 0.25 0.33 0.40 rg 40 32 Td (HABERRY STUDIO     /     APPLICATION GUIDE) Tj ET
+BT /F2 10 Tf 0.00 0.38 0.38 rg 507 32 Td (13  /  14) Tj ET
+endstream
+endobj
+33 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 34 0 R >>
+endobj
+34 0 obj
+<< /Length 5078 >>
+stream
+0.00 0.38 0.38 rg 0 836 595 6 re f
+BT /F2 10 Tf 0.00 0.38 0.38 rg 40 802 Td (HABERRY ERP     /     REFERENCE) Tj ET
+BT /F2 25 Tf 0.06 0.13 0.22 rg 40 759 Td (Current limits and future roles) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 728 Td (The current workspace has five roles. The following additions are planning) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 713 Td (suggestions. They are not available as selectable account roles or guaranteed release) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 698 Td (commitments.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 669 Td (Proposed additions) Tj ET
+0.06 0.13 0.22 rg 40 644 515 18 re f
+BT /F2 10 Tf 1 1 1 rg 48 650 Td (Possible role) Tj ET
+BT /F2 10 Tf 1 1 1 rg 237 650 Td (Purpose) Tj ET
+0.92 0.96 0.96 rg 40 626 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 632 Td (Platform super admin) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 632 Td (Manage companies, subscriptions and platform settings.) Tj ET
+0.975 0.98 0.99 rg 40 596 515 30 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 614 Td (Project manager) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 614 Td (Delegate work, coordinate delivery and manage) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 602 Td (dependencies.) Tj ET
+0.92 0.96 0.96 rg 40 578 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 584 Td (Client) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 584 Td (View project progress, approve work and make payments.) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 550 Td (Capabilities still to plan) Tj ET
+0.06 0.13 0.22 rg 40 525 515 18 re f
+BT /F2 10 Tf 1 1 1 rg 48 531 Td (Area) Tj ET
+BT /F2 10 Tf 1 1 1 rg 237 531 Td (Remaining work) Tj ET
+0.92 0.96 0.96 rg 40 495 515 30 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 513 Td (Organization) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 513 Td (Multiple branches, company switching and custom) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 501 Td (permissions) Tj ET
+0.975 0.98 0.99 rg 40 477 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 483 Td (Projects) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 483 Td (Dependencies, advanced scheduling and file attachments) Tj ET
+0.92 0.96 0.96 rg 40 459 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 465 Td (People) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 465 Td (Offer letters, automated onboarding and leave accrual) Tj ET
+0.975 0.98 0.99 rg 40 429 515 30 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 447 Td (Attendance) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 447 Td (Clock-in, breaks, late attendance and automatic) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 435 Td (deductions) Tj ET
+0.92 0.96 0.96 rg 40 411 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 417 Td (Payroll) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 417 Td (Statutory deductions, payouts and payment reversals) Tj ET
+0.975 0.98 0.99 rg 40 393 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 399 Td (Finance) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 399 Td (GST workflows, journals, bank reconciliation and refunds) Tj ET
+0.92 0.96 0.96 rg 40 375 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 381 Td (Sales) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 381 Td (Email and WhatsApp sync, automatic follow-ups) Tj ET
+0.975 0.98 0.99 rg 40 357 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 363 Td (Communication) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 363 Td (Notifications, internal chat and mentions) Tj ET
+0.92 0.96 0.96 rg 40 339 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 345 Td (Files) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 345 Td (Upload, storage and document sharing) Tj ET
+0.975 0.98 0.99 rg 40 321 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 327 Td (Automation) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 327 Td (Scheduled invoices, expenses and recurring tasks) Tj ET
+0.92 0.96 0.96 rg 40 303 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 309 Td (Analytics) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 309 Td (Project profitability, utilization and automated KPIs) Tj ET
+0.975 0.98 0.99 rg 40 285 515 18 re f
+BT /F2 10 Tf 0.06 0.13 0.22 rg 48 291 Td (Security) Tj ET
+BT /F1 10 Tf 0.06 0.13 0.22 rg 237 291 Td (MFA, password recovery and single sign-on) Tj ET
+BT /F2 14 Tf 0.00 0.38 0.38 rg 40 257 Td (Before using live data) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 239 Td (Review permissions using separate accounts. Check the database backup and recovery) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 224 Td (process, verify exported amounts and have payroll and accounting reviewed. Keep live) Tj ET
+BT /F1 11 Tf 0.25 0.33 0.40 rg 40 209 Td (client and salary data out of test environments.) Tj ET
+0.92 0.96 0.96 rg 40 134 515 61 re f
+0.00 0.38 0.38 rg 40 134 3 61 re f
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 178 Td (Guide scope: HaberryERP main at 3fd352c, 19 December 2026. Examples illustrate) Tj ET
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 163 Td (manual actions and expected outcomes. Feature availability can change in later) Tj ET
+BT /F1 11 Tf 0.06 0.13 0.22 rg 52 148 Td (revisions.) Tj ET
+0.92 0.96 0.96 rg 40 53 515 1 re f
+BT /F2 9 Tf 0.25 0.33 0.40 rg 40 32 Td (HABERRY STUDIO     /     APPLICATION GUIDE) Tj ET
+BT /F2 10 Tf 0.00 0.38 0.38 rg 507 32 Td (14  /  14) Tj ET
+endstream
+endobj
+xref
+0 35
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000212 00000 n 
+0000000282 00000 n 
+0000000357 00000 n 
+0000000493 00000 n 
+0000002647 00000 n 
+0000002783 00000 n 
+0000006579 00000 n 
+0000006716 00000 n 
+0000009905 00000 n 
+0000010043 00000 n 
+0000015262 00000 n 
+0000015400 00000 n 
+0000019861 00000 n 
+0000019999 00000 n 
+0000023668 00000 n 
+0000023806 00000 n 
+0000028124 00000 n 
+0000028262 00000 n 
+0000032482 00000 n 
+0000032620 00000 n 
+0000036420 00000 n 
+0000036558 00000 n 
+0000040652 00000 n 
+0000040790 00000 n 
+0000045176 00000 n 
+0000045314 00000 n 
+0000049479 00000 n 
+0000049617 00000 n 
+0000054251 00000 n 
+0000054389 00000 n 
+0000058166 00000 n 
+0000058304 00000 n 
+trailer
+<< /Size 35 /Root 1 0 R >>
+startxref
+63434
+%%EOF
