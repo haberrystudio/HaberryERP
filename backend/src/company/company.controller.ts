@@ -1,3 +1,4 @@
+import {transaction} from '../shared/database'
 import { Controller, Patch, Param, Req, NotFoundException } from '@nestjs/common'
 import { Request } from 'express'
 import { z } from 'zod'
@@ -13,9 +14,9 @@ export class CompanyController {
       phone:z.string().max(40),email:z.union([z.literal(''),z.string().email()]),
       fiscalStart:z.string().regex(/^(0[1-9]|1[0-2])$/)
     }).strict(),req.body)
-    return db.$transaction(async tx=>{
-      const row=await tx.workspace.update({where:{id:m.workspaceId},data:{name,profile}})
-      await tx.event.create({data:{workspaceId:m.workspaceId,entry:m.workspaceId,actor:m.id,action:'Company profile changed'}})
+    return transaction(async ()=>{
+      const row=await db.workspace.findByIdAndUpdate(m.workspaceId,{name,profile},{new:true}).orFail()
+      await db.event.create({workspaceId:m.workspaceId,entry:m.workspaceId,actor:m.id,action:'Company profile changed'})
       return row
     })
   }
@@ -24,11 +25,11 @@ export class CompanyController {
   async change(@Req() req:Request,@Param('id') id:string){
     const m=await user(req);owner(m)
     const data=parse(z.object({role:z.enum(['staff','hr','sales','finance']),enabled:z.boolean()}).strict(),req.body)
-    return db.$transaction(async tx=>{
-      const changed=await tx.member.updateMany({where:{workspaceId:m.workspaceId,id,role:{not:'owner'}},data})
-      if(!changed.count)throw new NotFoundException()
-      await tx.session.deleteMany({where:{memberId:id}})
-      await tx.event.create({data:{workspaceId:m.workspaceId,entry:id,actor:m.id,action:'Access '+data.role+' '+(data.enabled?'enabled':'disabled')}})
+    return transaction(async ()=>{
+      const changed=await db.member.updateOne({workspaceId:m.workspaceId,_id:id,role:{$ne:'owner'}},data)
+      if(!changed.matchedCount)throw new NotFoundException()
+      await db.session.deleteMany({memberId:id})
+      await db.event.create({workspaceId:m.workspaceId,entry:id,actor:m.id,action:'Access '+data.role+' '+(data.enabled?'enabled':'disabled')})
       return {ok:true}
     })
   }

@@ -1,6 +1,6 @@
 import { manages } from '../shared/permissions'
 import { ForbiddenException, NotFoundException } from '@nestjs/common'
-import { Member } from '@prisma/client'
+import {Member} from '../shared/database'
 
 import { flows, read, personal } from '../catalog'
 export function scope(m:Member,kind:string) {

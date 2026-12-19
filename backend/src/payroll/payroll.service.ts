@@ -1,7 +1,8 @@
+import {transaction} from '../shared/database'
 import {randomUUID} from 'node:crypto'
 import { Controller, Get, Post, Patch, Param, Req, ForbiddenException, BadRequestException, ConflictException, NotFoundException, Injectable } from '@nestjs/common'
 import { Request } from 'express'
-import { Member } from '@prisma/client'
+import {Member} from '../shared/database'
 import { z } from 'zod'
 import { db, user, parse, unique } from '../shared/platform'
 
@@ -14,7 +15,7 @@ const draft=z.object({
 export class PayrollService {
   list(m:Member){
     const manager=['owner','hr','finance'].includes(m.role)
-    return db.payslip.findMany({where:{workspaceId:m.workspaceId,...(manager?{}:{memberId:m.id,status:{not:'Draft'}})},orderBy:[{month:'desc'},{id:'asc'}]})
+    return db.payslip.find({workspaceId:m.workspaceId,...(manager?{}:{memberId:m.id,status:{$ne:'Draft'}})}).sort({month:-1,_id:1})
   }
   async prepare(m:Member,input:unknown){
     if(!['owner','hr'].includes(m.role))throw new ForbiddenException()
@@ -22,17 +23,17 @@ export class PayrollService {
     const net=data.base+data.allowances+data.bonus-data.deductions
     if(net<=0||net>2147483647)throw new BadRequestException('Invalid net pay')
     const workspaceId=m.workspaceId
-    return unique(db.$transaction(async tx=>{
-      const employee=await tx.member.findFirst({where:{id:data.memberId,workspaceId}})
+    return unique(transaction(async ()=>{
+      const employee=await db.member.findOne({_id:data.memberId,workspaceId})
       if(!employee)throw new NotFoundException()
-      const row=await tx.payslip.create({data:{...data,workspaceId,net,email:employee.email,status:'Draft',preparedBy:m.id}})
-      await tx.event.create({data:{workspaceId,actor:m.id,entry:row.id,action:'Payroll drafted'}})
+      const row=await db.payslip.create({...data,workspaceId,net,email:employee.email,status:'Draft',preparedBy:m.id})
+      await db.event.create({workspaceId,actor:m.id,entry:row.id,action:'Payroll drafted'})
       return row
     }))
   }
   rates(m:Member){
     if(!['owner','hr'].includes(m.role))throw new ForbiddenException()
-    return db.salaryRate.findMany({where:{workspaceId:m.workspaceId},orderBy:{effective:'desc'}})
+    return db.salaryRate.find({workspaceId:m.workspaceId}).sort({effective:-1})
   }
 
   async revise(m:Member,input:unknown){
@@ -40,10 +41,10 @@ export class PayrollService {
     const data=parse(draft.omit({bonus:true,month:true}).extend({effective:draft.shape.month}).strict(),input)
     const workspaceId=m.workspaceId
     if(data.deductions>=data.base+data.allowances)throw new BadRequestException('Invalid salary')
-    if(!await db.member.findFirst({where:{workspaceId,id:data.memberId,enabled:true}}))throw new NotFoundException()
-    return unique(db.$transaction(async tx=>{
-      const rate=await tx.salaryRate.create({data:{workspaceId,...data}})
-      await tx.event.create({data:{workspaceId,actor:m.id,entry:rate.id,action:'Salary rate added'}})
+    if(!await db.member.findOne({workspaceId,_id:data.memberId,enabled:true}))throw new NotFoundException()
+    return unique(transaction(async ()=>{
+      const rate=await db.salaryRate.create({workspaceId,...data})
+      await db.event.create({workspaceId,actor:m.id,entry:rate.id,action:'Salary rate added'})
       return rate
     }))
   }
@@ -52,10 +53,10 @@ export class PayrollService {
     if(!['owner','hr'].includes(m.role))throw new ForbiddenException()
     const {month}=parse(draft.pick({month:true}).strict(),input)
     const workspaceId=m.workspaceId
-    return unique(db.$transaction(async tx=>{
-      const employees=await tx.member.findMany({where:{workspaceId,enabled:true},select:{id:true,email:true}})
-      const rates=await tx.salaryRate.findMany({where:{workspaceId,effective:{lte:month}},orderBy:{effective:'desc'},distinct:['memberId']})
-      const existing=await tx.payslip.findMany({where:{workspaceId,month,status:{not:'Cancelled'}},select:{memberId:true}})
+    return unique(transaction(async ()=>{
+      const employees=await db.member.find({workspaceId,enabled:true},'email')
+      const rates=await db.salaryRate.aggregate<{memberId:string,base:number,allowances:number,deductions:number}>([{$match:{workspaceId,effective:{$lte:month}}},{$sort:{effective:-1}},{$group:{_id:'$memberId',rate:{$first:'$ROOT'}}},{$replaceWith:'$rate'}])
+      const existing=await db.payslip.find({workspaceId,month,status:{$ne:'Cancelled'}},'memberId')
       const skip=new Set(existing.map(x=>x.memberId))
       const accounts=new Map(employees.map(x=>[x.id,x.email]))
       const rows=rates.filter(r=>accounts.has(r.memberId)&&!skip.has(r.memberId)).map(({memberId,base,allowances,deductions})=>({
@@ -63,9 +64,9 @@ export class PayrollService {
         email:accounts.get(memberId)!,net:base+allowances-deductions,status:'Draft'
       }))
       if(!rows.length)return {created:0}
-      const created=rows.map(row=>({...row,id:randomUUID()}))
-      await tx.payslip.createMany({data:created})
-      await tx.event.createMany({data:created.map(r=>({workspaceId,actor:m.id,entry:r.id,action:'Payroll drafted from rates'}))})
+      const created=rows.map(row=>({...row,_id:randomUUID()}))
+      await db.payslip.insertMany(created)
+      await db.event.insertMany(created.map(r=>({workspaceId,actor:m.id,entry:r._id,action:'Payroll drafted from rates'})))
       return {created:created.length}
     }))
   }
@@ -76,11 +77,11 @@ export class PayrollService {
     if(m.role!=='owner'&&!(paid&&m.role==='finance')&&!(status==='Cancelled'&&m.role==='hr'))throw new ForbiddenException()
     if(paid&&!reference)throw new BadRequestException('Supply payment reference')
     const workspaceId=m.workspaceId
-    return unique(db.$transaction(async tx=>{
-      const result=await tx.payslip.updateMany({where:{id,workspaceId,status:paid?'Approved':'Draft'},data:{status,...(paid?{reference,paidAt:new Date()}: {})}})
-      if(!result.count)throw new ConflictException('Invalid payroll transition')
-      await tx.event.create({data:{workspaceId,actor:m.id,entry:id,action:'Payroll '+status}})
-      return tx.payslip.findUniqueOrThrow({where:{id}})
+    return unique(transaction(async ()=>{
+      const result=await db.payslip.updateOne({_id:id,workspaceId,status:paid?'Approved':'Draft'},{status,...(paid?{reference,paidAt:new Date()}: {})})
+      if(!result.matchedCount)throw new ConflictException('Invalid payroll transition')
+      await db.event.create({workspaceId,actor:m.id,entry:id,action:'Payroll '+status})
+      return db.payslip.findById(id).orFail()
     }))
   }
 }

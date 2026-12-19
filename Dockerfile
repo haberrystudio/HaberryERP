@@ -5,16 +5,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-cert
 
 FROM base AS api-build
 COPY backend/package*.json ./
-COPY backend/prisma/schema.prisma ./prisma/schema.prisma
 RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
 COPY backend/ ./
-RUN npm run build && test -f dist/main.js && npm prune --omit=dev --ignore-scripts && ./node_modules/.bin/prisma generate
+RUN npm run build && test -f dist/main.js && npm prune --omit=dev --ignore-scripts
 
 FROM base AS backend
 ENV NODE_ENV=production API_BIND=0.0.0.0
 COPY --from=api-build /app/node_modules ./node_modules
 COPY --from=api-build /app/dist ./dist
-COPY --from=api-build /app/prisma/setup.cjs ./prisma/setup.cjs
 COPY backend/package.json ./
 USER node
 EXPOSE 4000
