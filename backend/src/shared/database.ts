@@ -1,4 +1,4 @@
-import mongoose, {Schema, InferSchemaType} from 'mongoose'
+import mongoose, {Schema} from 'mongoose'
 import {randomUUID} from 'node:crypto'
 
 mongoose.set('transactionAsyncLocalStorage',true)
@@ -155,7 +155,7 @@ const documentCounterSchema = new Schema({
 }, {...options,id:true,collection:'DocumentCounter'})
 const documentCounter = mongoose.model('DocumentCounter',documentCounterSchema)
 
-export type Member = InferSchemaType<typeof memberSchema> & {id:string}
+export type Member = InstanceType<typeof member>
 export const db = {workspace, member, loginRecord, session, entry, event, payslip, receipt, stockMove, salaryRate, documentCounter}
 export async function connectDatabase(){
   const uri=process.env.DATABASE_URL
