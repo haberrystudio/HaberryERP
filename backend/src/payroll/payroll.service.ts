@@ -55,7 +55,7 @@ export class PayrollService {
     const workspaceId=m.workspaceId
     return unique(transaction(async ()=>{
       const employees=await db.member.find({workspaceId,enabled:true},'email')
-      const rates=await db.salaryRate.aggregate<{memberId:string,base:number,allowances:number,deductions:number}>([{$match:{workspaceId,effective:{$lte:month}}},{$sort:{effective:-1}},{$group:{_id:'$memberId',rate:{$first:'$ROOT'}}},{$replaceWith:'$rate'}])
+      const rates=await db.salaryRate.aggregate<{memberId:string,base:number,allowances:number,deductions:number}>([{$match:{workspaceId,effective:{$lte:month}}},{$sort:{effective:-1}},{$group:{_id:'$memberId',rate:{$first:'$$ROOT'}}},{$replaceWith:'$rate'}])
       const existing=await db.payslip.find({workspaceId,month,status:{$ne:'Cancelled'}},'memberId')
       const skip=new Set(existing.map(x=>x.memberId))
       const accounts=new Map(employees.map(x=>[x.id,x.email]))
