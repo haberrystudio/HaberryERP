@@ -5,37 +5,19 @@ x-api: &api
     context: .
     target: backend
   environment:
-    DATABASE_URL: postgresql://haberry:${HABERRY_DB_PASSWORD:-haberry-local-only}@db:5432/haberry?schema=public
+    DATABASE_URL: "${DATABASE_URL:?Set DATABASE_URL in root .env}"
     LOCAL_HTTP: "${HABERRY_LOCAL_HTTP:-1}"
-  networks: [data]
+  networks: [web]
 
 services:
-  db:
-    image: postgres:16-bookworm
-    restart: unless-stopped
-    environment:
-      POSTGRES_USER: haberry
-      POSTGRES_DB: haberry
-      POSTGRES_PASSWORD: "${HABERRY_DB_PASSWORD:-haberry-local-only}"
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-    networks: [data]
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U haberry -d haberry"]
-      interval: 5s
-      timeout: 5s
-      retries: 30
   migrate:
     <<: *api
-    command: ["./node_modules/.bin/prisma", "migrate", "deploy"]
-    depends_on:
-      db:
-        condition: service_healthy
+    command: ["node", "prisma/setup.cjs"]
     restart: "no"
   backend:
     <<: *api
     restart: unless-stopped
-    networks: [data, web]
+    networks: [web]
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -61,9 +43,5 @@ services:
       timeout: 5s
       retries: 25
 
-volumes:
-  pgdata:
 networks:
-  data:
-    internal: true
   web:

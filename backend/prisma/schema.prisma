@@ -2,12 +2,12 @@ generator client {
   provider = "prisma-client-js"
 }
 datasource db {
-  provider = "postgresql"
+  provider = "mongodb"
   url = env("DATABASE_URL")
 }
 
 model Workspace {
-  id String @id @default(uuid())
+  id String @id @map("_id") @default(uuid())
   profile Json @default("{}")
   name String
   members Member[]
@@ -15,7 +15,8 @@ model Workspace {
 }
 
 model Member {
-  id String @id @default(uuid())
+  id String @id @map("_id") @default(uuid())
+  lockVersion Int @default(0)
   enabled Boolean @default(true)
   email String @unique
   password String
@@ -28,7 +29,7 @@ model Member {
 }
 
 model LoginRecord {
-  id String @id @default(uuid())
+  id String @id @map("_id") @default(uuid())
   memberId String
   created DateTime @default(now())
   @@index([memberId,created])
@@ -37,14 +38,14 @@ model LoginRecord {
 model Session {
   id String @unique @default(uuid())
   created DateTime @default(now())
-  digest String @id
+  digest String @id @map("_id")
   memberId String
   member Member @relation(fields:[memberId], references:[id])
   expires DateTime
 }
 
 model Entry {
-  id String @id @default(uuid())
+  id String @id @map("_id") @default(uuid())
   workspaceId String
   workspace Workspace @relation(fields:[workspaceId], references:[id])
   authorId String
@@ -54,6 +55,10 @@ model Entry {
   details String
   status String
   parentId String?
+  accountId String?
+  assignedTo String?
+  leaveStart String?
+  leaveEnd String?
   attributes Json @default("{}")
   seconds Int @default(0)
   convertedId String?
@@ -69,7 +74,7 @@ model Entry {
 }
 
 model Event {
-  id String @id @default(uuid())
+  id String @id @map("_id") @default(uuid())
   workspaceId String
   actor String
   entry String
@@ -79,7 +84,7 @@ model Event {
 }
 
 model Payslip {
-  id String @id @default(uuid())
+  id String @id @map("_id") @default(uuid())
   workspaceId String
   memberId String
   preparedBy String
@@ -93,12 +98,12 @@ model Payslip {
   status String
   reference String?
   paidAt DateTime?
-  @@unique([workspaceId,reference])
+  // Partial unique reference index is created by setup.cjs
   @@index([workspaceId,month])
 }
 
 model Receipt {
-  id String @id @default(uuid())
+  id String @id @map("_id") @default(uuid())
   workspaceId String
   invoiceId String
   reference String
@@ -109,7 +114,7 @@ model Receipt {
 }
 
 model StockMove {
-  id String @id @default(uuid())
+  id String @id @map("_id") @default(uuid())
   workspaceId String
   productId String
   actor String
@@ -123,7 +128,7 @@ model StockMove {
 }
 
 model SalaryRate {
-  id String @id @default(uuid())
+  id String @id @map("_id") @default(uuid())
   workspaceId String
   memberId String
   effective String
@@ -131,4 +136,9 @@ model SalaryRate {
   allowances Int
   deductions Int
   @@unique([workspaceId,memberId,effective])
+}
+
+model DocumentCounter {
+  id String @id @map("_id")
+  counter Int
 }

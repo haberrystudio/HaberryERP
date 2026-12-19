@@ -6,21 +6,22 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    services:
-      db:
-        image: postgres:16
-        env:
-          POSTGRES_PASSWORD: test
-        ports: ['5432:5432']
-        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
     env:
-      DATABASE_URL: postgresql://postgres:test@localhost:5432/postgres
+      DATABASE_URL: mongodb://127.0.0.1:27017/haberrytest?directConnection=true&replicaSet=rs0
       NEXT_TELEMETRY_DISABLED: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Initialize disposable replica set
+        run: |
+          docker run -d --name mongo -p 127.0.0.1:27017:27017 mongo:7 --replSet rs0 --bind_ip_all
+          for i in {1..40}; do
+            docker exec mongo mongosh --quiet --eval 'rs.initiate({_id:"rs0",members:[{_id:0,host:"localhost:27017"}]})' && break
+            sleep 1
+          done
+          docker exec mongo mongosh --quiet --eval 'assert.soon(()=>db.hello().isWritablePrimary)'
       - run: npm --prefix backend install
       - run: npm --prefix frontend install
       - run: npm --prefix backend run typecheck
@@ -45,6 +46,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Initialize disposable replica set
+        run: |
+          docker run -d --name mongo -p 127.0.0.1:27017:27017 mongo:7 --replSet rs0 --bind_ip_all
+          for i in {1..40}; do
+            docker exec mongo mongosh --quiet --eval 'rs.initiate({_id:"rs0",members:[{_id:0,host:"localhost:27017"}]})' && break
+            sleep 1
+          done
+          docker exec mongo mongosh --quiet --eval 'assert.soon(()=>db.hello().isWritablePrimary)'
+          docker network create erptest
+          docker network connect erptest mongo
+          echo 'DATABASE_URL=mongodb://mongo:27017/haberrytest?directConnection=true&replicaSet=rs0' >> "$GITHUB_ENV"
+          echo 'COMPOSE_FILE=compose.yaml:tests/docker/mongo.yaml' >> "$GITHUB_ENV"
       - run: docker compose config --quiet
       - run: docker compose up --build -d
       - run: node tests/docker/smoke.mjs

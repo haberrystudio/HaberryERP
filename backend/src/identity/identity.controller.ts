@@ -10,7 +10,7 @@ import { flows, parents, required, moneyKinds, fields, choices, nextStates } fro
 @Controller('api')
 export class IdentityController {
   @Get('health')
-  async health(){ await db.$queryRawUnsafe('SELECT 1'); return {ok:true}; }
+  async health(){ await db.$runCommandRaw({ping:1}); return {ok:true}; }
 
   @Post('auth/:action')
   async auth(@Param('action') action:string,@Req() req:Request,@Res({passthrough:true}) res:Response){
@@ -36,7 +36,7 @@ export class IdentityController {
     } else throw new NotFoundException();
     const raw=random(), maxAge=8*3600000;
     await db.$transaction(async tx=>{
-      await tx.$queryRaw`SELECT id FROM "Member" WHERE id=${member.id} FOR UPDATE`
+      await tx.member.update({where:{id:member.id},data:{lockVersion:{increment:1}}})
       const current=await tx.member.findUnique({where:{id:member.id}})
       if(!current?.enabled||current.password!==member.password)throw new UnauthorizedException()
       await tx.session.deleteMany({where:{memberId:member.id,expires:{lte:new Date()}}})

@@ -1,3 +1,4 @@
+import {documentFields,indexed} from '../shared/documents'
 import {items,total} from '../finance/billing'
 import { manages } from '../shared/permissions'
 import { BadRequestException, ConflictException, Controller, ForbiddenException, Get, NotFoundException, Param, Patch, Post, Req } from '@nestjs/common'
@@ -54,7 +55,7 @@ export class RecordsController {
     if(input.parentId && (!parents[kind]||!await db.entry.findFirst({where:{id:input.parentId,workspaceId,kind:parents[kind]}})))
       throw new BadRequestException('Invalid parent');
     return unique(db.$transaction(async tx=>{
-      const row=await tx.entry.create({data:{...input,workspaceId,kind,authorId:m.id,status:flows[kind][0]}});
+      const row=await tx.entry.create({data:{...input,...indexed(kind,input.attributes),...await documentFields(tx,workspaceId,kind,input.parentId),workspaceId,kind,authorId:m.id,status:flows[kind][0]}});
       if(kind==='product'&&Number(input.attributes.quantity)>0){
         const balance=Number(input.attributes.quantity)
         await tx.stockMove.create({data:{workspaceId,actor:m.id,productId:row.id,balance,delta:balance,reason:'Opening stock',reference:'initial-'+row.id}})
@@ -75,11 +76,11 @@ export class RecordsController {
       if(kind==='task'&&m.role!=='owner'&&(row.attributes as any).assignee!==m.id)throw new ForbiddenException()
       if(['leave','timesheet'].includes(kind)&&m.role==='hr'&&row.authorId===m.id)throw new ForbiddenException()
       if(kind==='leave'&&status==='Approved'){
-        await tx.$queryRaw`SELECT id FROM "Member" WHERE id=${row.authorId} FOR UPDATE`
+        await tx.member.update({where:{id:row.authorId},data:{lockVersion:{increment:1}}})
         const {start,end}=row.attributes as Record<string,string>
         if(!start||!end)throw new BadRequestException('Leave dates required')
         const conflict=await tx.entry.findFirst({where:{workspaceId:m.workspaceId,kind,authorId:row.authorId,status:'Approved',
-          AND:[{attributes:{path:['start'],lte:end}},{attributes:{path:['end'],gte:start}}]}})
+          leaveStart:{lte:end},leaveEnd:{gte:start}}})
         if(conflict)throw new ConflictException('Leave dates overlap an existing approval')
       }
       if(!nextStates(kind,row.status).includes(status)) throw new BadRequestException('Invalid transition');
@@ -110,7 +111,7 @@ export class RecordsController {
       if(row.convertedId)throw new ConflictException('Already converted')
       if(moneyKinds.includes(kind)&&row.status!=='Draft')throw new ForbiddenException()
       const {revision,...values}=input
-      const result=await tx.entry.updateMany({where:{...where,id,revision},data:{...values,revision:{increment:1}}})
+      const result=await tx.entry.updateMany({where:{...where,id,revision},data:{...values,...indexed(kind,values.attributes),revision:{increment:1}}})
       if(!result.count)throw new ConflictException('Refresh before editing')
       await tx.event.create({data:{workspaceId:m.workspaceId,actor:m.id,entry:id,action:kind+' edited'}})
       return tx.entry.findUniqueOrThrow({where:{id}})

@@ -1,3 +1,4 @@
+import {randomUUID} from 'node:crypto'
 import { Controller, Get, Post, Patch, Param, Req, ForbiddenException, BadRequestException, ConflictException, NotFoundException, Injectable } from '@nestjs/common'
 import { Request } from 'express'
 import { Member } from '@prisma/client'
@@ -62,7 +63,8 @@ export class PayrollService {
         email:accounts.get(memberId)!,net:base+allowances-deductions,status:'Draft'
       }))
       if(!rows.length)return {created:0}
-      const created=await tx.payslip.createManyAndReturn({data:rows,select:{id:true}})
+      const created=rows.map(row=>({...row,id:randomUUID()}))
+      await tx.payslip.createMany({data:created})
       await tx.event.createMany({data:created.map(r=>({workspaceId,actor:m.id,entry:r.id,action:'Payroll drafted from rates'}))})
       return {created:created.length}
     }))

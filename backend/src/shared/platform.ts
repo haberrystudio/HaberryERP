@@ -41,6 +41,7 @@ export function owner(m:Member) {
 export async function unique<T>(query:Promise<T>) {
   try { return await query; }
   catch(e:any) {
+    if(e.code==='P2034') throw new ConflictException('Concurrent change. Refresh and retry.');
     if(e.code==='P2002') throw new ConflictException('Duplicate record or reference');
     throw e;
   }

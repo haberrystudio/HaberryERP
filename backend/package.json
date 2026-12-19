@@ -9,7 +9,7 @@
     "start:dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main.js",
-    "migrate": "prisma migrate deploy",
+    "migrate": "node prisma/setup.cjs",
     "db:generate": "prisma generate",
     "typecheck": "tsc --noEmit"
   },

@@ -15,7 +15,7 @@ export class FinanceController {
       db.entry.aggregate({where:{workspaceId,kind:'expense'},_sum:{amount:true}}),
       db.payslip.aggregate({where:{workspaceId,status:{in:['Approved','Paid']}},_sum:{base:true,allowances:true,bonus:true,deductions:true,net:true}}),
       db.payslip.aggregate({where:{workspaceId,status:'Paid'},_sum:{net:true}})
-    ],{isolationLevel:'RepeatableRead'})
+    ])
     const sales=invoices._sum.amount??0, receipts=invoices._sum.received??0
     const income=other._sum.amount??0,cost=expenses._sum.amount??0,wages=paid._sum.net??0
     const payroll=approved._sum.net??0,held=approved._sum.deductions??0
