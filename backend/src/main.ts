@@ -1,5 +1,6 @@
 import 'dotenv/config'
 import 'reflect-metadata'
+import {startupMessage} from './shared/startup'
 import { AppModule } from './app.module'
 import { NestFactory } from '@nestjs/core'
 import { Request, Response } from 'express'
@@ -15,6 +16,6 @@ async function main(){
   await app.listen(Number(process.env.PORT || 4000),process.env.API_BIND || '127.0.0.1');
 }
 main().catch(error=>{
-  console.error('Startup failed. Check backend/.env, Atlas network access and database permissions.',error.name,error.code??'')
+  console.error('Startup failed.', startupMessage(error, 'API startup'))
   process.exit(1)
 })

@@ -1,3 +1,4 @@
+import {databaseOptions, startupMessage, StartupError} from './startup'
 import mongoose, {Schema} from 'mongoose'
 import {randomUUID} from 'node:crypto'
 
@@ -158,10 +159,17 @@ const documentCounter = mongoose.model('DocumentCounter',documentCounterSchema)
 export type Member = InstanceType<typeof member>
 export const db = {workspace, member, loginRecord, session, entry, event, payslip, receipt, stockMove, salaryRate, documentCounter}
 export async function connectDatabase(){
-  const uri=process.env.DATABASE_URL
-  if(!uri || !/^mongodb(\+srv)?:\/\/[^/]+\/[\w-]+(?:\?|$)/.test(uri))throw new Error('Set DATABASE_URL with a MongoDB database name in backend/.env')
-  await mongoose.connect(uri,{serverSelectionTimeoutMS:15000})
-  await Promise.all(Object.values(db).map(model=>model.init()))
+  const {uri, options} = databaseOptions(process.env.DATABASE_URL)
+  if ('dbName' in options) console.info('No database name in URI. Using haberryerp.')
+  try {
+    await mongoose.connect(uri, options)
+  } catch (error) {
+    throw new StartupError(startupMessage(error, 'MongoDB connection'))
+  }
+  await Promise.all(Object.entries(db).map(async ([name, model]) => {
+    try { await model.init() }
+    catch (error) { throw new StartupError(name + ': ' + startupMessage(error, 'Index setup')) }
+  }))
 }
 export function transaction<T>(work:()=>Promise<T>){
   return mongoose.connection.transaction(work,{readConcern:{level:'snapshot'},writeConcern:{w:'majority'}})
