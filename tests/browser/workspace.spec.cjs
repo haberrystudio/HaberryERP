@@ -16,7 +16,7 @@ test('owner can register, switch views, move a task and revisit it',async({page}
   await expect(page.getByText('Review the brief',{exact:true})).toBeVisible()
   await page.getByRole('button',{name:'Board',exact:true}).click()
   await page.getByLabel('Move Review the brief').selectOption({label:'Done'})
-  await expect(page.locator('.lane').filter({hasText:'Done'})).toContainText('Review the brief')
+  await expect(page.locator('.lane').filter({hasText:/^Done/})).toContainText('Review the brief')
   await page.reload()
   await expect(page.locator('article').filter({hasText:'Review the brief'})).toContainText('Done')
   await page.getByLabel('Go to page').selectOption('security')
