@@ -23,7 +23,7 @@ export class ReportsController {
     const m=await user(req)
     const kinds=m.role!=='owner'?['project','task','goal','leave']:['project','task','client','invoice']
     const [counts,items]=await db.$transaction([
-      db.entry.groupBy({by:['kind'],where:{OR:kinds.map(k=>scope(m,k))},_count:true}),
+      db.entry.groupBy({by:['kind'],orderBy:{kind:'asc'},where:{OR:kinds.map(k=>scope(m,k))},_count:true}),
       db.entry.findMany({where:scope(m,'task'),orderBy:{created:'desc'},take:5})
     ])
     return kinds.map(kind=>({kind,total:counts.find(c=>c.kind===kind)?._count??0,items:kind==='task'?items:[]}))
